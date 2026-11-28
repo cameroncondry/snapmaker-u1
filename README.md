@@ -10,6 +10,24 @@ This project provides a bridge between **Klipper** and **Spoolman**, allowing fo
 * **Automated State Restoration**: Includes a delayed initialization sequence (`RESTORE_SELECTED_SPOOLS`) to ensure the printer state matches the physical reality upon startup.
 * **Clean & Modular Config**: The Spoolman logic is isolated into a dedicated `spoolman_multi_tool.cfg`, making it easy to include in your main `printer.cfg` without cluttering your primary configuration.
 
+## Check the loaded U1 spools (read-only)
+
+On the local network, open Cameron's [Spoolman dashboard](http://192.168.4.22:7912/dashboard?by=location) and look under **Snappy** (the U1). To list its non-archived spools, colors, materials and estimated grams remaining:
+
+```sh
+curl -fsS 'http://192.168.4.22:7912/api/v1/spool?location=Snappy&allow_archived=false' |
+  jq -r '.[] | [.id, .filament.name, .filament.material, .remaining_weight] | @tsv'
+```
+
+The location list is unordered. To map spool IDs to T0–T3, read the live Moonraker macro status and match the IDs to the first column above:
+
+```sh
+curl -fsS 'http://192.168.4.42:7125/printer/objects/query?gcode_macro%20T0=spool_id&gcode_macro%20T1=spool_id&gcode_macro%20T2=spool_id&gcode_macro%20T3=spool_id' |
+  jq -r '.result.status | to_entries | sort_by(.key)[] | [.key, .value.spool_id] | @tsv'
+```
+
+Both calls are GETs. The single active spool tracks the selected tool only. If a tool ID is missing or the two lists disagree, report that discrepancy rather than assuming a physical load. Refresh the live data for each recommendation; the inventory exports are historical.
+
 ## Interface Preview
 
 | Spoolman Management | Fluidd Interface |

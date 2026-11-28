@@ -1,0 +1,975 @@
+{
+  "approved_batch": "2026-10-27 stock photos and spreadsheet",
+  "expected_new_spools": 15,
+  "expected_added_net_g": 14500,
+  "expected_active_spools": 34,
+  "source_sheet": "https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit",
+  "pending": [
+    "Obscured box between TPU 90A Black and PLA Tough+ Cyan in photo 4",
+    "Unmatched loose rolls: identify material/product and measure current net weight",
+    "Duplicate Polymaker manufacturer cleanup",
+    "Marble White product/PA mapping ambiguity"
+  ],
+  "actions": [
+    {
+      "key": "server-backup",
+      "method": "POST",
+      "path": "/backup"
+    },
+    {
+      "key": "filament-polymax-black",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Black",
+        "material": "PETG PolyMax",
+        "vendor_id": 3,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 750,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. PolyMax PETG. Density 1.25 g/cm3 from manufacturer PIS (overrides SpoolmanDB 1.24): https://polymaker.com/wp-content/tech-docs/PolyMax_PETG_PIS_EN_V1.3.pdf . Catalog tare 125 g is unverified and not imported.",
+        "article_number": "PB02001",
+        "color_hex": "101820",
+        "external_id": "polymaker_petg_polymaxpetgblack_750_175_c"
+      }
+    },
+    {
+      "key": "spool-polymax-black-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-polymax-black",
+      "payload": {
+        "initial_weight": 750,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation."
+      }
+    },
+    {
+      "key": "spool-polymax-black-2",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-polymax-black",
+      "payload": {
+        "initial_weight": 750,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation."
+      }
+    },
+    {
+      "key": "filament-ht-yellow",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Power Tool Yellow",
+        "material": "HT-PLA-GF",
+        "vendor_id": 3,
+        "density": 1.337,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.337 g/cm3 matches manufacturer HT-PLA-GF specifications and existing Red/Green definitions. https://shop.polymaker.com/products/polymaker-ht-pla-gf . Exact color hex and tare unverified.",
+        "article_number": "PA18006"
+      }
+    },
+    {
+      "key": "spool-ht-yellow-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-ht-yellow",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation."
+      }
+    },
+    {
+      "key": "filament-ht-blue",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Blue",
+        "material": "HT-PLA-GF",
+        "vendor_id": 3,
+        "density": 1.337,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.337 g/cm3 matches manufacturer HT-PLA-GF specifications and existing Red/Green definitions. https://shop.polymaker.com/products/polymaker-ht-pla-gf . Exact color hex and tare unverified.",
+        "article_number": "PA18004"
+      }
+    },
+    {
+      "key": "spool-ht-blue-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-ht-blue",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation."
+      }
+    },
+    {
+      "key": "filament-galaxy-black",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Galaxy Black",
+        "material": "PLA Galaxy",
+        "vendor_id": 1,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.24 g/cm3 is a generic PLA estimate, not a verified Galaxy PLA measurement. Empty spool tare and exact color hex unverified."
+      }
+    },
+    {
+      "key": "spool-galaxy-black-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-galaxy-black",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation."
+      }
+    },
+    {
+      "key": "spool-bone-white-1",
+      "method": "POST",
+      "path": "/spool",
+      "payload": {
+        "filament_id": 2,
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "spool_weight": 222,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. New physical spool; archived spool #2 retained. Tare 222 g uses measured Inland PLA+ cardboard-spool default from Weight Defaults (D8); not an individual measurement. Purchase price not supplied."
+      }
+    },
+    {
+      "key": "filament-wood-walnut",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Black Walnut",
+        "material": "PLA Wood",
+        "vendor_id": 2,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Wood. Density/color from exact SpoolmanDB match.",
+        "article_number": "13107",
+        "color_hex": "4F3F24",
+        "external_id": "bambulab_pla+wood_blackwalnut_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-wood-walnut-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-wood-walnut",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "filament-petg-hf-black",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Black",
+        "material": "PETG HF",
+        "vendor_id": 2,
+        "density": 1.28,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "article_number": "33102",
+        "color_hex": "000000",
+        "external_id": "bambulab_petg_hfblack_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-petg-hf-black-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-petg-hf-black",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+        "spool_weight": 30
+      }
+    },
+    {
+      "key": "filament-pla-cf-black",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Black",
+        "material": "PLA-CF",
+        "vendor_id": 2,
+        "density": 1.22,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match. SKU not legible.",
+        "color_hex": "000000",
+        "external_id": "bambulab_pla-cf_black_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-pla-cf-black-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-pla-cf-black",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "filament-tpu-black",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Black",
+        "material": "TPU 90A",
+        "vendor_id": 2,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match. SKU not legible.",
+        "color_hex": "000000",
+        "external_id": "bambulab_tpu-90a_black_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-tpu-black-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-tpu-black",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "filament-tough-cyan",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Cyan",
+        "material": "PLA Tough+",
+        "vendor_id": 2,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "color_hex": "009BD8",
+        "external_id": "bambulab_pla_tough+cyan_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-tough-cyan-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-tough-cyan",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "filament-tough-yellow",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Yellow",
+        "material": "PLA Tough+",
+        "vendor_id": 2,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "color_hex": "F4D53F",
+        "external_id": "bambulab_pla_tough+yellow_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-tough-yellow-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-tough-yellow",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "filament-tough-white",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "White",
+        "material": "PLA Tough+",
+        "vendor_id": 2,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "color_hex": "FFFFFF",
+        "external_id": "bambulab_pla_tough+white_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-tough-white-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-tough-white",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+        "spool_weight": 30
+      }
+    },
+    {
+      "key": "filament-pla-jade",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Jade White",
+        "material": "PLA",
+        "vendor_id": 2,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Basic. Density/color from exact SpoolmanDB match.",
+        "color_hex": "FFFFFF",
+        "external_id": "bambulab_pla_jadewhite_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-pla-jade-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-pla-jade",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+        "spool_weight": 30
+      }
+    },
+    {
+      "key": "filament-pla-beige",
+      "method": "POST",
+      "path": "/filament",
+      "payload": {
+        "name": "Beige",
+        "material": "PLA",
+        "vendor_id": 2,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Basic. Density/color from exact SpoolmanDB match.",
+        "color_hex": "F7E6DE",
+        "external_id": "bambulab_pla_beige_1000_175_n",
+        "spool_weight": 250
+      }
+    },
+    {
+      "key": "spool-pla-beige-1",
+      "method": "POST",
+      "path": "/spool",
+      "filament_ref": "filament-pla-beige",
+      "payload": {
+        "initial_weight": 1000,
+        "used_weight": 0,
+        "location": "Storage",
+        "archived": false,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+        "spool_weight": 30
+      }
+    },
+    {
+      "key": "correct-filament-12",
+      "method": "PATCH",
+      "path": "/filament/12",
+      "payload": {
+        "article_number": "PA13011",
+        "comment": "SKU corrected from the photographed label 2026-10-27; user confirmed this is existing spool #14."
+      },
+      "guard": {
+        "article_number": "PA07027",
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-13",
+      "method": "PATCH",
+      "path": "/filament/13",
+      "payload": {
+        "article_number": "PA13012",
+        "comment": "SKU corrected from the photographed label 2026-10-27; user confirmed this is existing spool #15."
+      },
+      "guard": {
+        "article_number": "PA07006",
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-17",
+      "method": "PATCH",
+      "path": "/filament/17",
+      "payload": {
+        "weight": 1000,
+        "comment": "Net-weight default corrected 2026-10-27: 1222 g in Weight Log was gross weight; 222 g empty spool, 1000 g filament. Existing spool consumption retained."
+      },
+      "guard": {
+        "weight": 1222,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-3",
+      "method": "PATCH",
+      "path": "/filament/3",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-4",
+      "method": "PATCH",
+      "path": "/filament/4",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-5",
+      "method": "PATCH",
+      "path": "/filament/5",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-6",
+      "method": "PATCH",
+      "path": "/filament/6",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-7",
+      "method": "PATCH",
+      "path": "/filament/7",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-15",
+      "method": "PATCH",
+      "path": "/filament/15",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-18",
+      "method": "PATCH",
+      "path": "/filament/18",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-24",
+      "method": "PATCH",
+      "path": "/filament/24",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-25",
+      "method": "PATCH",
+      "path": "/filament/25",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-26",
+      "method": "PATCH",
+      "path": "/filament/26",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-27",
+      "method": "PATCH",
+      "path": "/filament/27",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "correct-filament-28",
+      "method": "PATCH",
+      "path": "/filament/28",
+      "payload": {
+        "spool_weight": 250,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence."
+      },
+      "guard": {
+        "spool_weight": 240,
+        "comment": null
+      }
+    },
+    {
+      "key": "refill-tare-3",
+      "method": "PATCH",
+      "path": "/spool/3",
+      "guard": {
+        "spool_weight": null,
+        "comment": null
+      },
+      "payload": {
+        "spool_weight": 30,
+        "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained."
+      }
+    },
+    {
+      "key": "refill-tare-5",
+      "method": "PATCH",
+      "path": "/spool/5",
+      "guard": {
+        "spool_weight": null,
+        "comment": null
+      },
+      "payload": {
+        "spool_weight": 30,
+        "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained."
+      }
+    },
+    {
+      "key": "refill-tare-6",
+      "method": "PATCH",
+      "path": "/spool/6",
+      "guard": {
+        "spool_weight": null,
+        "comment": null
+      },
+      "payload": {
+        "spool_weight": 30,
+        "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained."
+      }
+    },
+    {
+      "key": "refill-tare-30",
+      "method": "PATCH",
+      "path": "/spool/30",
+      "guard": {
+        "spool_weight": null,
+        "comment": null
+      },
+      "payload": {
+        "spool_weight": 30,
+        "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained."
+      }
+    },
+    {
+      "key": "pa-field",
+      "method": "POST",
+      "path": "/field/filament/u1_pa_reference_04",
+      "payload": {
+        "name": "U1 PA reference — 0.4 mm",
+        "field_type": "text",
+        "order": 0
+      }
+    },
+    {
+      "key": "pa-filament-2",
+      "method": "PATCH",
+      "path": "/filament/2",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0190; Auto; 2026-08-19. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A91:J91\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-1",
+      "method": "PATCH",
+      "path": "/filament/1",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0259; Auto; 2026-05-22. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A11:J11\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-6",
+      "method": "PATCH",
+      "path": "/filament/6",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0358; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A18:J18\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-7",
+      "method": "PATCH",
+      "path": "/filament/7",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0215; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A21:J21\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-4",
+      "method": "PATCH",
+      "path": "/filament/4",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0363; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A122:J122\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-16",
+      "method": "PATCH",
+      "path": "/filament/16",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0213; Auto; 2026-07-08. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A41:J41\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-14",
+      "method": "PATCH",
+      "path": "/filament/14",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0197; Auto; 2026-07-08. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A39:J39\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-17",
+      "method": "PATCH",
+      "path": "/filament/17",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0248; Auto; 2026-06-28. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A38:J38\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-19",
+      "method": "PATCH",
+      "path": "/filament/19",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0246; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A55:J55\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-21",
+      "method": "PATCH",
+      "path": "/filament/21",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0228; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A57:J57\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-22",
+      "method": "PATCH",
+      "path": "/filament/22",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0344; Auto; 2026-09-10. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A105:J105\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-23",
+      "method": "PATCH",
+      "path": "/filament/23",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0296; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A59:J59\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-9",
+      "method": "PATCH",
+      "path": "/filament/9",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0274; Auto; 2026-08-26. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A100:J100\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-24",
+      "method": "PATCH",
+      "path": "/filament/24",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0291; Auto; 2026-08-11. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A80:J80\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-25",
+      "method": "PATCH",
+      "path": "/filament/25",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0348; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A121:J121\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-20",
+      "method": "PATCH",
+      "path": "/filament/20",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0193; Auto; 2026-08-20. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A94:J94\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-31",
+      "method": "PATCH",
+      "path": "/filament/31",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0233; Auto; 2026-08-20. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A93:J93\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-5",
+      "method": "PATCH",
+      "path": "/filament/5",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0286; Auto; 2026-09-29. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A114:J114\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-28",
+      "method": "PATCH",
+      "path": "/filament/28",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0322; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A119:J119\""
+        }
+      }
+    },
+    {
+      "key": "pa-filament-27",
+      "method": "PATCH",
+      "path": "/filament/27",
+      "payload": {
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0378; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A120:J120\""
+        }
+      }
+    },
+    {
+      "key": "clear-unverified-tare-filament-33",
+      "method": "PATCH",
+      "path": "/filament/33",
+      "guard": {
+        "spool_weight": 0
+      },
+      "payload": {
+        "spool_weight": null
+      }
+    },
+    {
+      "key": "clear-unverified-tare-filament-34",
+      "method": "PATCH",
+      "path": "/filament/34",
+      "guard": {
+        "spool_weight": 0
+      },
+      "payload": {
+        "spool_weight": null
+      }
+    },
+    {
+      "key": "clear-unverified-tare-filament-35",
+      "method": "PATCH",
+      "path": "/filament/35",
+      "guard": {
+        "spool_weight": 0
+      },
+      "payload": {
+        "spool_weight": null
+      }
+    },
+    {
+      "key": "clear-unverified-tare-spool-37",
+      "method": "PATCH",
+      "path": "/spool/37",
+      "guard": {
+        "spool_weight": 0
+      },
+      "payload": {
+        "spool_weight": null
+      }
+    },
+    {
+      "key": "clear-unverified-tare-spool-38",
+      "method": "PATCH",
+      "path": "/spool/38",
+      "guard": {
+        "spool_weight": 0
+      },
+      "payload": {
+        "spool_weight": null
+      }
+    },
+    {
+      "key": "clear-unverified-tare-spool-39",
+      "method": "PATCH",
+      "path": "/spool/39",
+      "guard": {
+        "spool_weight": 0
+      },
+      "payload": {
+        "spool_weight": null
+      }
+    },
+    {
+      "key": "clear-unverified-tare-spool-40",
+      "method": "PATCH",
+      "path": "/spool/40",
+      "guard": {
+        "spool_weight": 0
+      },
+      "payload": {
+        "spool_weight": null
+      }
+    }
+  ]
+}

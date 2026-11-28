@@ -1,0 +1,180 @@
+{
+  "verified_at": "2026-10-27T19:55:30.096775+00:00",
+  "status": "passed",
+  "failures": [],
+  "active_spools": 34,
+  "archived_spools": 16,
+  "added_spools": 15,
+  "added_net_g": 14500.0,
+  "active_remaining_g": 29728.561954346667,
+  "pa_reference_count": 20,
+  "server_backup": {
+    "path": "/home/app/.local/share/spoolman/backups/spoolman.db",
+    "created": true
+  },
+  "preserved": [
+    "Existing spool IDs, filament associations, initial weights and first-use history",
+    "Archived flags and RFID/extra fields",
+    "Individual tare overrides except the four approved boxed refills",
+    "Live usage counters (never written; monotonic consumption verified)",
+    "Manufacturer records and printer settings"
+  ],
+  "new_spools": [
+    {
+      "id": 37,
+      "filament_id": 33,
+      "manufacturer": "Polymaker",
+      "material": "PETG PolyMax",
+      "color": "Black",
+      "net_g": 750.0,
+      "tare_g": null,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A37"
+    },
+    {
+      "id": 38,
+      "filament_id": 33,
+      "manufacturer": "Polymaker",
+      "material": "PETG PolyMax",
+      "color": "Black",
+      "net_g": 750.0,
+      "tare_g": null,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A38"
+    },
+    {
+      "id": 39,
+      "filament_id": 34,
+      "manufacturer": "Polymaker",
+      "material": "HT-PLA-GF",
+      "color": "Power Tool Yellow",
+      "net_g": 1000.0,
+      "tare_g": null,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A39"
+    },
+    {
+      "id": 40,
+      "filament_id": 35,
+      "manufacturer": "Polymaker",
+      "material": "HT-PLA-GF",
+      "color": "Blue",
+      "net_g": 1000.0,
+      "tare_g": null,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A40"
+    },
+    {
+      "id": 41,
+      "filament_id": 36,
+      "manufacturer": "Inland",
+      "material": "PLA Galaxy",
+      "color": "Galaxy Black",
+      "net_g": 1000.0,
+      "tare_g": null,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A41"
+    },
+    {
+      "id": 42,
+      "filament_id": 2,
+      "manufacturer": "Inland",
+      "material": "PLA+",
+      "color": "Bone White",
+      "net_g": 1000.0,
+      "tare_g": 222.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A42"
+    },
+    {
+      "id": 43,
+      "filament_id": 37,
+      "manufacturer": "Bambu Lab",
+      "material": "PLA Wood",
+      "color": "Black Walnut",
+      "net_g": 1000.0,
+      "tare_g": 250.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A43"
+    },
+    {
+      "id": 44,
+      "filament_id": 38,
+      "manufacturer": "Bambu Lab",
+      "material": "PETG HF",
+      "color": "Black",
+      "net_g": 1000.0,
+      "tare_g": 30.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A44"
+    },
+    {
+      "id": 45,
+      "filament_id": 39,
+      "manufacturer": "Bambu Lab",
+      "material": "PLA-CF",
+      "color": "Black",
+      "net_g": 1000.0,
+      "tare_g": 250.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A45"
+    },
+    {
+      "id": 46,
+      "filament_id": 40,
+      "manufacturer": "Bambu Lab",
+      "material": "TPU 90A",
+      "color": "Black",
+      "net_g": 1000.0,
+      "tare_g": 250.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A46"
+    },
+    {
+      "id": 47,
+      "filament_id": 41,
+      "manufacturer": "Bambu Lab",
+      "material": "PLA Tough+",
+      "color": "Cyan",
+      "net_g": 1000.0,
+      "tare_g": 250.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A47"
+    },
+    {
+      "id": 48,
+      "filament_id": 42,
+      "manufacturer": "Bambu Lab",
+      "material": "PLA Tough+",
+      "color": "Yellow",
+      "net_g": 1000.0,
+      "tare_g": 250.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A48"
+    },
+    {
+      "id": 49,
+      "filament_id": 43,
+      "manufacturer": "Bambu Lab",
+      "material": "PLA Tough+",
+      "color": "White",
+      "net_g": 1000.0,
+      "tare_g": 30.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A49"
+    },
+    {
+      "id": 50,
+      "filament_id": 44,
+      "manufacturer": "Bambu Lab",
+      "material": "PLA",
+      "color": "Jade White",
+      "net_g": 1000.0,
+      "tare_g": 30.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A50"
+    },
+    {
+      "id": 51,
+      "filament_id": 45,
+      "manufacturer": "Bambu Lab",
+      "material": "PLA",
+      "color": "Beige",
+      "net_g": 1000.0,
+      "tare_g": 30.0,
+      "url": "http://192.168.4.22:7912/?sel=spool%3A51"
+    }
+  ],
+  "pending": [
+    "Obscured box between TPU 90A Black and PLA Tough+ Cyan in photo 4",
+    "Unmatched loose rolls: identify material/product and measure current net weight",
+    "Duplicate Polymaker manufacturer cleanup",
+    "Marble White product/PA mapping ambiguity"
+  ]
+}

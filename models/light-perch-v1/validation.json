@@ -1,0 +1,86 @@
+{
+  "tray": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 116536.43,
+    "size_mm": [
+      160.0,
+      140.0,
+      38.8
+    ]
+  },
+  "socket_print_orientation": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 41669.03,
+    "size_mm": [
+      56.0,
+      56.0,
+      66.0
+    ]
+  },
+  "retaining_tab_print_2": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 606.22,
+    "size_mm": [
+      21.998,
+      10.0,
+      3.2
+    ]
+  },
+  "socket_fit_20.79mm": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 4759.68,
+    "size_mm": [
+      28.79,
+      28.79,
+      12.0
+    ]
+  },
+  "socket_fit_20.99mm": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 4798.08,
+    "size_mm": [
+      28.99,
+      28.99,
+      12.0
+    ]
+  },
+  "socket_fit_21.19mm": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 4836.48,
+    "size_mm": [
+      29.19,
+      29.19,
+      12.0
+    ]
+  },
+  "lamp_fit_ring_134mm": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 3872.56,
+    "size_mm": [
+      140.0,
+      139.972,
+      3.0
+    ]
+  },
+  "assembly_checks": {
+    "printed_parts_do_not_overlap": true,
+    "lamp_base_fits": true,
+    "rod_17mm_clears_socket": true,
+    "physical_fit_tested": false,
+    "load_tested": false
+  }
+}

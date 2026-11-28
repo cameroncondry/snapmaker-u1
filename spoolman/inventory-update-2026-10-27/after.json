@@ -1,0 +1,2957 @@
+{
+  "captured_at": "2026-10-27T19:55:30.096775+00:00",
+  "base_url": "http://192.168.4.22:7912/api/v1",
+  "info": {
+    "version": "0.26.1",
+    "debug_mode": false,
+    "automatic_backups": true,
+    "data_dir": "/home/app/.local/share/spoolman",
+    "logs_dir": "/home/app/.local/share/spoolman",
+    "backups_dir": "/home/app/.local/share/spoolman/backups",
+    "db_type": "sqlite",
+    "external_db_name": "SpoolmanDB",
+    "git_commit": "f387203",
+    "build_date": "2026-08-07T15:19:48Z"
+  },
+  "vendors": [
+    {
+      "id": 1,
+      "registered": "2026-05-21T04:17:26Z",
+      "name": "Inland",
+      "extra": {}
+    },
+    {
+      "id": 2,
+      "registered": "2026-05-21T04:22:44Z",
+      "name": "Bambu Lab",
+      "empty_spool_weight": 0.0,
+      "external_id": "Bambu Lab",
+      "extra": {}
+    },
+    {
+      "id": 3,
+      "registered": "2026-05-25T21:18:15Z",
+      "name": "Polymaker",
+      "empty_spool_weight": 0.0,
+      "extra": {}
+    },
+    {
+      "id": 4,
+      "registered": "2026-07-12T06:42:24Z",
+      "name": "Sunlu",
+      "extra": {}
+    },
+    {
+      "id": 5,
+      "registered": "2026-07-18T22:42:31Z",
+      "name": "Snapmaker",
+      "extra": {}
+    },
+    {
+      "id": 6,
+      "registered": "2026-08-14T22:56:50Z",
+      "name": "Insignia",
+      "extra": {}
+    },
+    {
+      "id": 7,
+      "registered": "2026-08-25T16:58:13Z",
+      "name": "Polymaker",
+      "external_id": "Polymaker",
+      "extra": {}
+    }
+  ],
+  "filaments": [
+    {
+      "id": 1,
+      "registered": "2026-05-21T03:48:11Z",
+      "name": "Olive Green",
+      "vendor": {
+        "id": 1,
+        "registered": "2026-05-21T04:17:26Z",
+        "name": "Inland",
+        "extra": {}
+      },
+      "material": "PLA+",
+      "price": 15.0,
+      "density": 1.21,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 241.0,
+      "article_number": "989129",
+      "color_hex": "55623C",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0259; Auto; 2026-05-22. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A11:J11\""
+      }
+    },
+    {
+      "id": 2,
+      "registered": "2026-05-21T04:11:04Z",
+      "name": "Bone White",
+      "vendor": {
+        "id": 1,
+        "registered": "2026-05-21T04:17:26Z",
+        "name": "Inland",
+        "extra": {}
+      },
+      "material": "PLA+",
+      "price": 15.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 240.0,
+      "article_number": "989038",
+      "color_hex": "ABA190",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0190; Auto; 2026-08-19. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A91:J91\""
+      }
+    },
+    {
+      "id": 3,
+      "registered": "2026-05-21T04:22:44Z",
+      "name": "Translucent Purple",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 23.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "32700",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "D6ABFF",
+      "external_id": "",
+      "extra": {}
+    },
+    {
+      "id": 4,
+      "registered": "2026-05-21T05:43:39Z",
+      "name": "Black",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 18.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "30105",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "000000",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0363; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A122:J122\""
+      }
+    },
+    {
+      "id": 5,
+      "registered": "2026-05-21T05:45:18Z",
+      "name": "Dark Brown",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 18.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "30800",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "4F2C1D",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0286; Auto; 2026-09-29. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A114:J114\""
+      }
+    },
+    {
+      "id": 6,
+      "registered": "2026-05-21T05:47:43Z",
+      "name": "Gray",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA Tough+",
+      "price": 21.0,
+      "density": 1.21,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "12105",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "AFB1AE",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0358; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A18:J18\""
+      }
+    },
+    {
+      "id": 7,
+      "registered": "2026-05-21T05:55:30Z",
+      "name": "Black",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA",
+      "price": 23.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "10101",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "000000",
+      "external_id": "",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0215; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A21:J21\""
+      }
+    },
+    {
+      "id": 8,
+      "registered": "2026-05-25T21:20:39Z",
+      "name": "Light Blue",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "PET-GF15",
+      "price": 30.0,
+      "density": 1.43,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 166.0,
+      "article_number": "FL02006",
+      "color_hex": "6E9EFF",
+      "extra": {}
+    },
+    {
+      "id": 9,
+      "registered": "2026-05-25T21:24:28Z",
+      "name": "White",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 19.0,
+      "density": 1.3,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "article_number": "PB05002",
+      "color_hex": "F8FAF8",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0274; Auto; 2026-08-26. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A100:J100\""
+      }
+    },
+    {
+      "id": 10,
+      "registered": "2026-05-27T03:22:56Z",
+      "name": "Black",
+      "vendor": {
+        "id": 1,
+        "registered": "2026-05-21T04:17:26Z",
+        "name": "Inland",
+        "extra": {}
+      },
+      "material": "PETG+",
+      "price": 16.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 222.0,
+      "article_number": "151506",
+      "color_hex": "000000",
+      "extra": {}
+    },
+    {
+      "id": 11,
+      "registered": "2026-06-01T23:17:35Z",
+      "name": "Marble White",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "PLA",
+      "price": 19.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "article_number": "CA04087",
+      "color_hex": "FFFFFF",
+      "extra": {}
+    },
+    {
+      "id": 12,
+      "registered": "2026-06-01T23:20:33Z",
+      "name": "Army Beige",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "PLA Pro",
+      "price": 25.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "article_number": "PA13011",
+      "comment": "SKU corrected from the photographed label 2026-10-27; user confirmed this is existing spool #14.",
+      "color_hex": "AA6F3E",
+      "extra": {}
+    },
+    {
+      "id": 13,
+      "registered": "2026-06-01T23:21:46Z",
+      "name": "Army Green",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "PLA Pro",
+      "price": 25.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "article_number": "PA13012",
+      "comment": "SKU corrected from the photographed label 2026-10-27; user confirmed this is existing spool #15.",
+      "color_hex": "665A28",
+      "extra": {}
+    },
+    {
+      "id": 14,
+      "registered": "2026-06-01T23:24:06Z",
+      "name": "Teal",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "HT-PLA",
+      "price": 25.0,
+      "density": 1.29,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "article_number": "PA17007",
+      "color_hex": "5FCCB7",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0197; Auto; 2026-07-08. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A39:J39\""
+      }
+    },
+    {
+      "id": 15,
+      "registered": "2026-06-03T16:42:40Z",
+      "name": "White",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "TPU 90A",
+      "price": 42.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "51105",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "FFFFFF",
+      "extra": {}
+    },
+    {
+      "id": 16,
+      "registered": "2026-06-21T20:09:55Z",
+      "name": "Gray",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "HT-PLA",
+      "price": 25.0,
+      "density": 1.29,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "article_number": "PA17003",
+      "color_hex": "8B9094",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0213; Auto; 2026-07-08. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A41:J41\""
+      }
+    },
+    {
+      "id": 17,
+      "registered": "2026-06-26T19:03:02Z",
+      "name": "Purple",
+      "vendor": {
+        "id": 1,
+        "registered": "2026-05-21T04:17:26Z",
+        "name": "Inland",
+        "extra": {}
+      },
+      "material": "PLA+",
+      "price": 15.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 222.0,
+      "article_number": "989384",
+      "comment": "Net-weight default corrected 2026-10-27: 1222 g in Weight Log was gross weight; 222 g empty spool, 1000 g filament. Existing spool consumption retained.",
+      "color_hex": "7F589A",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0248; Auto; 2026-06-28. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A38:J38\""
+      }
+    },
+    {
+      "id": 18,
+      "registered": "2026-06-29T23:57:56Z",
+      "name": "Arctic Whisper",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA",
+      "price": 25.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "10900",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "multi_color_hexes": "9CDBD9,FFFFFF",
+      "multi_color_direction": "coaxial",
+      "extra": {}
+    },
+    {
+      "id": 19,
+      "registered": "2026-07-06T19:20:58Z",
+      "name": "Pink",
+      "vendor": {
+        "id": 1,
+        "registered": "2026-05-21T04:17:26Z",
+        "name": "Inland",
+        "extra": {}
+      },
+      "material": "PLA+ HS",
+      "price": 18.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 222.0,
+      "article_number": "607416",
+      "color_hex": "FE8F9F",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0246; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A55:J55\""
+      }
+    },
+    {
+      "id": 20,
+      "registered": "2026-07-12T06:48:06Z",
+      "name": "Olive Green",
+      "vendor": {
+        "id": 4,
+        "registered": "2026-07-12T06:42:24Z",
+        "name": "Sunlu",
+        "extra": {}
+      },
+      "material": "PLA+",
+      "price": 20.0,
+      "density": 1.21,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 176.0,
+      "color_hex": "50533C",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0193; Auto; 2026-08-20. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A94:J94\""
+      }
+    },
+    {
+      "id": 21,
+      "registered": "2026-07-18T22:47:19Z",
+      "name": "White",
+      "vendor": {
+        "id": 5,
+        "registered": "2026-07-18T22:42:31Z",
+        "name": "Snapmaker",
+        "extra": {}
+      },
+      "material": "PLA HS",
+      "price": 23.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "color_hex": "E2DEDB",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0228; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A57:J57\""
+      }
+    },
+    {
+      "id": 22,
+      "registered": "2026-07-18T22:47:59Z",
+      "name": "Black",
+      "vendor": {
+        "id": 5,
+        "registered": "2026-07-18T22:42:31Z",
+        "name": "Snapmaker",
+        "extra": {}
+      },
+      "material": "PLA HS",
+      "price": 23.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "color_hex": "080A0D",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0344; Auto; 2026-09-10. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A105:J105\""
+      }
+    },
+    {
+      "id": 23,
+      "registered": "2026-07-19T01:16:52Z",
+      "name": "Raspberry Red",
+      "vendor": {
+        "id": 1,
+        "registered": "2026-05-21T04:17:26Z",
+        "name": "Inland",
+        "extra": {}
+      },
+      "material": "PLA+",
+      "price": 15.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 222.0,
+      "article_number": "989384",
+      "color_hex": "CC0033",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0296; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A59:J59\""
+      }
+    },
+    {
+      "id": 24,
+      "registered": "2026-07-27T19:50:52Z",
+      "name": "Navy Blue",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 18.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "30604",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "0086D6",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0291; Auto; 2026-08-11. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A80:J80\""
+      }
+    },
+    {
+      "id": 25,
+      "registered": "2026-07-27T19:53:51Z",
+      "name": "Red",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 18.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "30201",
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "color_hex": "D6001C",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0348; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A121:J121\""
+      }
+    },
+    {
+      "id": 26,
+      "registered": "2026-08-11T18:50:35Z",
+      "name": "Yellow",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 18.99,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "settings_extruder_temp": 250,
+      "settings_bed_temp": 70,
+      "color_hex": "FCE300",
+      "external_id": "bambulab_petg_yellow_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 27,
+      "registered": "2026-08-11T18:59:32Z",
+      "name": "Green",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 18.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "settings_extruder_temp": 250,
+      "settings_bed_temp": 70,
+      "color_hex": "009639",
+      "external_id": "bambulab_petg_green_1000_175_n",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0378; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A120:J120\""
+      }
+    },
+    {
+      "id": 28,
+      "registered": "2026-08-11T19:01:02Z",
+      "name": "Orange",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG",
+      "price": 18.0,
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+      "settings_extruder_temp": 250,
+      "settings_bed_temp": 70,
+      "color_hex": "FF671F",
+      "external_id": "bambulab_petg_orange_1000_175_n",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0322; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A119:J119\""
+      }
+    },
+    {
+      "id": 29,
+      "registered": "2026-08-11T19:12:11Z",
+      "name": "Power Tool Red",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "HT-PLA-GF",
+      "price": 30.0,
+      "density": 1.337,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "article_number": "PA18007",
+      "color_hex": "CA4140",
+      "extra": {}
+    },
+    {
+      "id": 30,
+      "registered": "2026-08-11T19:13:40Z",
+      "name": "Power Tool Green",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "HT-PLA-GF",
+      "price": 30.0,
+      "density": 1.337,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 140.0,
+      "article_number": "PA18008",
+      "color_hex": "CECF45",
+      "extra": {}
+    },
+    {
+      "id": 31,
+      "registered": "2026-08-14T22:56:50Z",
+      "name": "Blue",
+      "vendor": {
+        "id": 6,
+        "registered": "2026-08-14T22:56:50Z",
+        "name": "Insignia",
+        "extra": {}
+      },
+      "material": "PLA+",
+      "price": 17.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 155.0,
+      "settings_extruder_temp": 210,
+      "settings_bed_temp": 60,
+      "color_hex": "203C73",
+      "extra": {
+        "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0233; Auto; 2026-08-20. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A93:J93\""
+      }
+    },
+    {
+      "id": 32,
+      "registered": "2026-08-25T16:58:13Z",
+      "name": "Panchroma Marble White",
+      "vendor": {
+        "id": 7,
+        "registered": "2026-08-25T16:58:13Z",
+        "name": "Polymaker",
+        "external_id": "Polymaker",
+        "extra": {}
+      },
+      "material": "PLA",
+      "price": 18.0,
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 212.0,
+      "color_hex": "D7D4DA",
+      "external_id": "polymaker_pla_panchromamarble(formerlypolyterramarble)white_1000_175_c",
+      "extra": {}
+    },
+    {
+      "id": 33,
+      "registered": "2026-10-27T19:55:06Z",
+      "name": "Black",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "PETG PolyMax",
+      "density": 1.25,
+      "diameter": 1.75,
+      "weight": 750.0,
+      "article_number": "PB02001",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. PolyMax PETG. Density 1.25 g/cm3 from manufacturer PIS (overrides SpoolmanDB 1.24): https://polymaker.com/wp-content/tech-docs/PolyMax_PETG_PIS_EN_V1.3.pdf . Catalog tare 125 g is unverified and not imported.",
+      "color_hex": "101820",
+      "external_id": "polymaker_petg_polymaxpetgblack_750_175_c",
+      "extra": {}
+    },
+    {
+      "id": 34,
+      "registered": "2026-10-27T19:55:06Z",
+      "name": "Power Tool Yellow",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "HT-PLA-GF",
+      "density": 1.337,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "article_number": "PA18006",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.337 g/cm3 matches manufacturer HT-PLA-GF specifications and existing Red/Green definitions. https://shop.polymaker.com/products/polymaker-ht-pla-gf . Exact color hex and tare unverified.",
+      "extra": {}
+    },
+    {
+      "id": 35,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Blue",
+      "vendor": {
+        "id": 3,
+        "registered": "2026-05-25T21:18:15Z",
+        "name": "Polymaker",
+        "empty_spool_weight": 0.0,
+        "extra": {}
+      },
+      "material": "HT-PLA-GF",
+      "density": 1.337,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "article_number": "PA18004",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.337 g/cm3 matches manufacturer HT-PLA-GF specifications and existing Red/Green definitions. https://shop.polymaker.com/products/polymaker-ht-pla-gf . Exact color hex and tare unverified.",
+      "extra": {}
+    },
+    {
+      "id": 36,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Galaxy Black",
+      "vendor": {
+        "id": 1,
+        "registered": "2026-05-21T04:17:26Z",
+        "name": "Inland",
+        "extra": {}
+      },
+      "material": "PLA Galaxy",
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.24 g/cm3 is a generic PLA estimate, not a verified Galaxy PLA measurement. Empty spool tare and exact color hex unverified.",
+      "extra": {}
+    },
+    {
+      "id": 37,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Black Walnut",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA Wood",
+      "density": 1.21,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "13107",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Wood. Density/color from exact SpoolmanDB match.",
+      "color_hex": "4F3F24",
+      "external_id": "bambulab_pla+wood_blackwalnut_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 38,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Black",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PETG HF",
+      "density": 1.28,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "article_number": "33102",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+      "color_hex": "000000",
+      "external_id": "bambulab_petg_hfblack_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 39,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Black",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA-CF",
+      "density": 1.22,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match. SKU not legible.",
+      "color_hex": "000000",
+      "external_id": "bambulab_pla-cf_black_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 40,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Black",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "TPU 90A",
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match. SKU not legible.",
+      "color_hex": "000000",
+      "external_id": "bambulab_tpu-90a_black_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 41,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Cyan",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA Tough+",
+      "density": 1.21,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+      "color_hex": "009BD8",
+      "external_id": "bambulab_pla_tough+cyan_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 42,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Yellow",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA Tough+",
+      "density": 1.21,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+      "color_hex": "F4D53F",
+      "external_id": "bambulab_pla_tough+yellow_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 43,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "White",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA Tough+",
+      "density": 1.21,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+      "color_hex": "FFFFFF",
+      "external_id": "bambulab_pla_tough+white_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 44,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Jade White",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA",
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Basic. Density/color from exact SpoolmanDB match.",
+      "color_hex": "FFFFFF",
+      "external_id": "bambulab_pla_jadewhite_1000_175_n",
+      "extra": {}
+    },
+    {
+      "id": 45,
+      "registered": "2026-10-27T19:55:07Z",
+      "name": "Beige",
+      "vendor": {
+        "id": 2,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Bambu Lab",
+        "empty_spool_weight": 0.0,
+        "external_id": "Bambu Lab",
+        "extra": {}
+      },
+      "material": "PLA",
+      "density": 1.24,
+      "diameter": 1.75,
+      "weight": 1000.0,
+      "spool_weight": 250.0,
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Basic. Density/color from exact SpoolmanDB match.",
+      "color_hex": "F7E6DE",
+      "external_id": "bambulab_pla_beige_1000_175_n",
+      "extra": {}
+    }
+  ],
+  "spools": [
+    {
+      "id": 1,
+      "registered": "2026-05-21T04:15:45Z",
+      "first_used": "2026-05-21T04:28:42Z",
+      "last_used": "2026-06-19T08:32:18Z",
+      "filament": {
+        "id": 1,
+        "registered": "2026-05-21T03:48:11Z",
+        "name": "Olive Green",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PLA+",
+        "price": 15.0,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 241.0,
+        "article_number": "989129",
+        "color_hex": "55623C",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0259; Auto; 2026-05-22. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A11:J11\""
+        }
+      },
+      "remaining_weight": 0.12932404200773817,
+      "initial_weight": 1000.0,
+      "spool_weight": 246.0,
+      "used_weight": 999.8706759579923,
+      "remaining_length": 44.435279978207085,
+      "used_length": 343552.0011471192,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 2,
+      "registered": "2026-05-21T04:16:14Z",
+      "first_used": "2026-05-21T05:22:59Z",
+      "last_used": "2026-08-20T10:06:11Z",
+      "filament": {
+        "id": 2,
+        "registered": "2026-05-21T04:11:04Z",
+        "name": "Bone White",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PLA+",
+        "price": 15.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 240.0,
+        "article_number": "989038",
+        "color_hex": "ABA190",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0190; Auto; 2026-08-19. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A91:J91\""
+        }
+      },
+      "remaining_weight": 41.77854501774584,
+      "initial_weight": 1000.0,
+      "used_weight": 958.2214549822542,
+      "remaining_length": 14007.661787516055,
+      "used_length": 321275.9576292483,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 3,
+      "registered": "2026-05-21T04:22:44Z",
+      "filament": {
+        "id": 3,
+        "registered": "2026-05-21T04:22:44Z",
+        "name": "Translucent Purple",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 23.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "32700",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "D6ABFF",
+        "external_id": "",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 332601.35046143027,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 4,
+      "registered": "2026-05-21T05:48:07Z",
+      "first_used": "2026-05-26T17:13:43Z",
+      "last_used": "2026-06-22T13:39:12Z",
+      "filament": {
+        "id": 6,
+        "registered": "2026-05-21T05:47:43Z",
+        "name": "Gray",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Tough+",
+        "price": 21.0,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "12105",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "AFB1AE",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0358; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A18:J18\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 247.0,
+      "used_weight": 1000.0,
+      "remaining_length": 0.0,
+      "used_length": 343596.4364270974,
+      "location": "Shrooms",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 5,
+      "registered": "2026-05-21T05:48:07Z",
+      "filament": {
+        "id": 6,
+        "registered": "2026-05-21T05:47:43Z",
+        "name": "Gray",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Tough+",
+        "price": 21.0,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "12105",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "AFB1AE",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0358; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A18:J18\""
+        }
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 343596.4364270974,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 6,
+      "registered": "2026-05-21T05:48:07Z",
+      "filament": {
+        "id": 6,
+        "registered": "2026-05-21T05:47:43Z",
+        "name": "Gray",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Tough+",
+        "price": 21.0,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "12105",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "AFB1AE",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0358; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A18:J18\""
+        }
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 343596.4364270974,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 7,
+      "registered": "2026-05-21T05:48:25Z",
+      "first_used": "2026-06-13T04:44:17Z",
+      "last_used": "2026-07-18T22:26:28Z",
+      "filament": {
+        "id": 4,
+        "registered": "2026-05-21T05:43:39Z",
+        "name": "Black",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "30105",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "000000",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0363; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A122:J122\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 247.0,
+      "used_weight": 1035.0702512830726,
+      "remaining_length": 0.0,
+      "used_length": 344265.7633992019,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 8,
+      "registered": "2026-05-21T05:48:37Z",
+      "first_used": "2026-09-14T18:25:17Z",
+      "last_used": "2026-10-27T01:25:19Z",
+      "filament": {
+        "id": 5,
+        "registered": "2026-05-21T05:45:18Z",
+        "name": "Dark Brown",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "30800",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "4F2C1D",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0286; Auto; 2026-09-29. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A114:J114\""
+        }
+      },
+      "remaining_weight": 33.70659153127849,
+      "initial_weight": 1000.0,
+      "used_weight": 966.2934084687215,
+      "remaining_length": 11210.857862755036,
+      "used_length": 321390.4925986753,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 9,
+      "registered": "2026-05-21T05:54:25Z",
+      "first_used": "2026-05-21T16:36:08Z",
+      "last_used": "2026-06-12T21:49:49Z",
+      "filament": {
+        "id": 6,
+        "registered": "2026-05-21T05:47:43Z",
+        "name": "Gray",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Tough+",
+        "price": 21.0,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "12105",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "AFB1AE",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0358; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A18:J18\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 247.0,
+      "used_weight": 1000.0,
+      "remaining_length": 0.0,
+      "used_length": 343596.4364270974,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 10,
+      "registered": "2026-05-21T05:55:30Z",
+      "first_used": "2026-05-22T16:54:59Z",
+      "last_used": "2026-06-17T04:20:49Z",
+      "filament": {
+        "id": 7,
+        "registered": "2026-05-21T05:55:30Z",
+        "name": "Black",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA",
+        "price": 23.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "10101",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "000000",
+        "external_id": "",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0215; Auto; 2026-06-13. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A21:J21\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 247.0,
+      "used_weight": 1018.1385567645361,
+      "remaining_length": 0.0,
+      "used_length": 341365.1803797745,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 11,
+      "registered": "2026-05-25T22:03:02Z",
+      "filament": {
+        "id": 8,
+        "registered": "2026-05-25T21:20:39Z",
+        "name": "Light Blue",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "PET-GF15",
+        "price": 30.0,
+        "density": 1.43,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 166.0,
+        "article_number": "FL02006",
+        "color_hex": "6E9EFF",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 290735.44620754395,
+      "used_length": 0.0,
+      "location": "Storage",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 12,
+      "registered": "2026-05-27T03:23:57Z",
+      "first_used": "2026-05-27T07:17:58Z",
+      "last_used": "2026-06-12T07:38:36Z",
+      "filament": {
+        "id": 10,
+        "registered": "2026-05-27T03:22:56Z",
+        "name": "Black",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PETG+",
+        "price": 16.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 222.0,
+        "article_number": "151506",
+        "color_hex": "000000",
+        "extra": {}
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 222.0,
+      "used_weight": 1000.0,
+      "remaining_length": 0.0,
+      "used_length": 332601.35046143027,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 14,
+      "registered": "2026-06-01T23:26:50Z",
+      "filament": {
+        "id": 12,
+        "registered": "2026-06-01T23:20:33Z",
+        "name": "Army Beige",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "PLA Pro",
+        "price": 25.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "article_number": "PA13011",
+        "comment": "SKU corrected from the photographed label 2026-10-27; user confirmed this is existing spool #14.",
+        "color_hex": "AA6F3E",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 15,
+      "registered": "2026-06-01T23:26:53Z",
+      "filament": {
+        "id": 13,
+        "registered": "2026-06-01T23:21:46Z",
+        "name": "Army Green",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "PLA Pro",
+        "price": 25.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "article_number": "PA13012",
+        "comment": "SKU corrected from the photographed label 2026-10-27; user confirmed this is existing spool #15.",
+        "color_hex": "665A28",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 16,
+      "registered": "2026-06-01T23:26:58Z",
+      "first_used": "2026-06-22T13:44:10Z",
+      "last_used": "2026-07-17T05:06:35Z",
+      "filament": {
+        "id": 14,
+        "registered": "2026-06-01T23:24:06Z",
+        "name": "Teal",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "HT-PLA",
+        "price": 25.0,
+        "density": 1.29,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "article_number": "PA17007",
+        "color_hex": "5FCCB7",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0197; Auto; 2026-07-08. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A39:J39\""
+        }
+      },
+      "remaining_weight": 562.499812901031,
+      "initial_weight": 1000.0,
+      "used_weight": 437.500187098969,
+      "remaining_length": 181287.0129895201,
+      "used_length": 141001.11730256345,
+      "location": "Storage",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 17,
+      "registered": "2026-06-01T23:27:45Z",
+      "first_used": "2026-08-01T05:37:16Z",
+      "last_used": "2026-10-22T21:56:32Z",
+      "filament": {
+        "id": 9,
+        "registered": "2026-05-25T21:24:28Z",
+        "name": "White",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 19.0,
+        "density": 1.3,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "article_number": "PB05002",
+        "color_hex": "F8FAF8",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0274; Auto; 2026-08-26. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A100:J100\""
+        }
+      },
+      "remaining_weight": 22.464031261855553,
+      "initial_weight": 1000.0,
+      "used_weight": 977.5359687381444,
+      "remaining_length": 7184.199167789368,
+      "used_length": 312624.79166050896,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 18,
+      "registered": "2026-06-03T16:43:05Z",
+      "filament": {
+        "id": 15,
+        "registered": "2026-06-03T16:42:40Z",
+        "name": "White",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "TPU 90A",
+        "price": 42.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "51105",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "FFFFFF",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 19,
+      "registered": "2026-06-21T20:12:16Z",
+      "first_used": "2026-06-22T13:42:40Z",
+      "last_used": "2026-07-09T22:28:45Z",
+      "filament": {
+        "id": 16,
+        "registered": "2026-06-21T20:09:55Z",
+        "name": "Gray",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "HT-PLA",
+        "price": 25.0,
+        "density": 1.29,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "article_number": "PA17003",
+        "color_hex": "8B9094",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0213; Auto; 2026-07-08. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A41:J41\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 140.0,
+      "used_weight": 1013.9302329034937,
+      "remaining_length": 0.0,
+      "used_length": 326777.67900908383,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 20,
+      "registered": "2026-06-26T19:04:45Z",
+      "first_used": "2026-06-27T18:28:48Z",
+      "last_used": "2026-07-10T23:39:39Z",
+      "filament": {
+        "id": 17,
+        "registered": "2026-06-26T19:03:02Z",
+        "name": "Purple",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PLA+",
+        "price": 15.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 222.0,
+        "article_number": "989384",
+        "comment": "Net-weight default corrected 2026-10-27: 1222 g in Weight Log was gross weight; 222 g empty spool, 1000 g filament. Existing spool consumption retained.",
+        "color_hex": "7F589A",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0248; Auto; 2026-06-28. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A38:J38\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 222.0,
+      "used_weight": 1003.8836914439878,
+      "remaining_length": 0.0,
+      "used_length": 336585.7575408026,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 21,
+      "registered": "2026-06-29T23:58:35Z",
+      "filament": {
+        "id": 18,
+        "registered": "2026-06-29T23:57:56Z",
+        "name": "Arctic Whisper",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA",
+        "price": 25.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "10900",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "multi_color_hexes": "9CDBD9,FFFFFF",
+        "multi_color_direction": "coaxial",
+        "extra": {}
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 241.0,
+      "used_weight": 1000.0,
+      "remaining_length": 0.0,
+      "used_length": 335283.6194167644,
+      "location": "Shrooms",
+      "archived": true,
+      "extra": {}
+    },
+    {
+      "id": 22,
+      "registered": "2026-07-06T19:21:29Z",
+      "first_used": "2026-07-11T00:12:00Z",
+      "last_used": "2026-07-29T06:55:02Z",
+      "filament": {
+        "id": 19,
+        "registered": "2026-07-06T19:20:58Z",
+        "name": "Pink",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PLA+ HS",
+        "price": 18.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 222.0,
+        "article_number": "607416",
+        "color_hex": "FE8F9F",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0246; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A55:J55\""
+        }
+      },
+      "remaining_weight": 683.6342894782264,
+      "initial_weight": 1000.0,
+      "used_weight": 316.3657105217736,
+      "remaining_length": 229211.37893366776,
+      "used_length": 106072.24048309661,
+      "location": "Storage",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 23,
+      "registered": "2026-07-12T06:54:26Z",
+      "first_used": "2026-08-14T23:22:15Z",
+      "last_used": "2026-08-24T19:02:01Z",
+      "filament": {
+        "id": 20,
+        "registered": "2026-07-12T06:48:06Z",
+        "name": "Olive Green",
+        "vendor": {
+          "id": 4,
+          "registered": "2026-07-12T06:42:24Z",
+          "name": "Sunlu",
+          "extra": {}
+        },
+        "material": "PLA+",
+        "price": 20.0,
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 176.0,
+        "color_hex": "50533C",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0193; Auto; 2026-08-20. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A94:J94\""
+        }
+      },
+      "remaining_weight": 1.9605472808196964,
+      "initial_weight": 1000.0,
+      "used_weight": 998.0394527191803,
+      "remaining_length": 673.6370591364836,
+      "used_length": 342922.79936796095,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 24,
+      "registered": "2026-07-18T22:49:15Z",
+      "first_used": "2026-07-20T22:45:16Z",
+      "last_used": "2026-07-30T07:23:19Z",
+      "filament": {
+        "id": 21,
+        "registered": "2026-07-18T22:47:19Z",
+        "name": "White",
+        "vendor": {
+          "id": 5,
+          "registered": "2026-07-18T22:42:31Z",
+          "name": "Snapmaker",
+          "extra": {}
+        },
+        "material": "PLA HS",
+        "price": 23.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "color_hex": "E2DEDB",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0228; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A57:J57\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 140.0,
+      "used_weight": 1011.0879596599401,
+      "remaining_length": 0.0,
+      "used_length": 339001.2306634962,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 25,
+      "registered": "2026-07-18T22:49:33Z",
+      "first_used": "2026-07-20T22:48:37Z",
+      "last_used": "2026-10-26T22:01:22Z",
+      "filament": {
+        "id": 22,
+        "registered": "2026-07-18T22:47:59Z",
+        "name": "Black",
+        "vendor": {
+          "id": 5,
+          "registered": "2026-07-18T22:42:31Z",
+          "name": "Snapmaker",
+          "extra": {}
+        },
+        "material": "PLA HS",
+        "price": 23.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "color_hex": "080A0D",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0344; Auto; 2026-09-10. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A105:J105\""
+        }
+      },
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "used_weight": 1012.5616670584473,
+      "remaining_length": 0.0,
+      "used_length": 339495.340614029,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {
+        "card_uids": "\"[\\\"205d7959\\\"]\""
+      }
+    },
+    {
+      "id": 26,
+      "registered": "2026-07-19T01:17:28Z",
+      "first_used": "2026-07-20T23:10:48Z",
+      "last_used": "2026-07-28T20:25:48Z",
+      "filament": {
+        "id": 23,
+        "registered": "2026-07-19T01:16:52Z",
+        "name": "Raspberry Red",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PLA+",
+        "price": 15.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 222.0,
+        "article_number": "989384",
+        "color_hex": "CC0033",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0296; Auto; 2026-07-21. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A59:J59\""
+        }
+      },
+      "remaining_weight": 19.91797988804865,
+      "initial_weight": 1000.0,
+      "used_weight": 980.0820201119514,
+      "remaining_length": 6678.172388335271,
+      "used_length": 328605.44702842913,
+      "location": "Storage",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 27,
+      "registered": "2026-07-27T19:55:06Z",
+      "first_used": "2026-08-02T21:00:50Z",
+      "last_used": "2026-10-27T19:55:25Z",
+      "filament": {
+        "id": 4,
+        "registered": "2026-05-21T05:43:39Z",
+        "name": "Black",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "30105",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "000000",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0363; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A122:J122\""
+        }
+      },
+      "remaining_weight": 308.56637924710685,
+      "initial_weight": 1000.0,
+      "used_weight": 691.4336207528931,
+      "remaining_length": 102629.5944445816,
+      "used_length": 229971.7560168487,
+      "location": "Snappy",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 28,
+      "registered": "2026-07-27T19:55:29Z",
+      "first_used": "2026-08-02T20:57:09Z",
+      "last_used": "2026-08-14T22:22:27Z",
+      "filament": {
+        "id": 24,
+        "registered": "2026-07-27T19:50:52Z",
+        "name": "Navy Blue",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "30604",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "0086D6",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0291; Auto; 2026-08-11. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A80:J80\""
+        }
+      },
+      "remaining_weight": 647.7999446861932,
+      "initial_weight": 1000.0,
+      "used_weight": 352.20005531380684,
+      "remaining_length": 215459.1364314677,
+      "used_length": 117142.21402996262,
+      "location": "Storage",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 29,
+      "registered": "2026-07-27T19:55:44Z",
+      "first_used": "2026-08-03T19:25:48Z",
+      "last_used": "2026-10-27T19:41:26Z",
+      "filament": {
+        "id": 25,
+        "registered": "2026-07-27T19:53:51Z",
+        "name": "Red",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "30201",
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "color_hex": "D6001C",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0348; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A121:J121\""
+        }
+      },
+      "remaining_weight": 581.2633424699525,
+      "initial_weight": 1000.0,
+      "used_weight": 418.7366575300475,
+      "remaining_length": 193328.97267923105,
+      "used_length": 139272.37778219924,
+      "location": "Snappy",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 30,
+      "registered": "2026-08-11T18:50:35Z",
+      "filament": {
+        "id": 26,
+        "registered": "2026-08-11T18:50:35Z",
+        "name": "Yellow",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.99,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "settings_extruder_temp": 250,
+        "settings_bed_temp": 70,
+        "color_hex": "FCE300",
+        "external_id": "bambulab_petg_yellow_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 332601.35046143027,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Confirmed boxed refill in stock photos 2026-10-27. Core-only tare 30 g (user measured). When mounted on the measured Bambu reusable spool, set tare to 250 g. Filament quantity and usage retained.",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 31,
+      "registered": "2026-08-11T18:59:33Z",
+      "first_used": "2026-10-27T07:47:39Z",
+      "last_used": "2026-10-27T19:48:01Z",
+      "filament": {
+        "id": 27,
+        "registered": "2026-08-11T18:59:32Z",
+        "name": "Green",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "settings_extruder_temp": 250,
+        "settings_bed_temp": 70,
+        "color_hex": "009639",
+        "external_id": "bambulab_petg_green_1000_175_n",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0378; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A120:J120\""
+        }
+      },
+      "remaining_weight": 992.6113409376945,
+      "initial_weight": 1000.0,
+      "used_weight": 7.3886590623055035,
+      "remaining_length": 330143.87247920845,
+      "used_length": 2457.477982221896,
+      "location": "Snappy",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 32,
+      "registered": "2026-08-11T19:01:02Z",
+      "first_used": "2026-10-26T23:13:00Z",
+      "last_used": "2026-10-27T19:52:49Z",
+      "filament": {
+        "id": 28,
+        "registered": "2026-08-11T19:01:02Z",
+        "name": "Orange",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG",
+        "price": 18.0,
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Bambu reusable spool + core default: 250 g, user scale measurement 2026-10-27. Core alone: 30 g. Individual spool tare overrides take precedence.",
+        "settings_extruder_temp": 250,
+        "settings_bed_temp": 70,
+        "color_hex": "FF671F",
+        "external_id": "bambulab_petg_orange_1000_175_n",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0322; Auto; 2026-10-27. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A119:J119\""
+        }
+      },
+      "remaining_weight": 984.0479177637653,
+      "initial_weight": 1000.0,
+      "used_weight": 15.952082236234652,
+      "remaining_length": 327295.6663669868,
+      "used_length": 5305.684094443438,
+      "location": "Snappy",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 33,
+      "registered": "2026-08-11T19:12:11Z",
+      "filament": {
+        "id": 29,
+        "registered": "2026-08-11T19:12:11Z",
+        "name": "Power Tool Red",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "HT-PLA-GF",
+        "price": 30.0,
+        "density": 1.337,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "article_number": "PA18007",
+        "color_hex": "CA4140",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 310958.62982557056,
+      "used_length": 0.0,
+      "location": "Storage",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 34,
+      "registered": "2026-08-11T19:13:40Z",
+      "filament": {
+        "id": 30,
+        "registered": "2026-08-11T19:13:40Z",
+        "name": "Power Tool Green",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "HT-PLA-GF",
+        "price": 30.0,
+        "density": 1.337,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 140.0,
+        "article_number": "PA18008",
+        "color_hex": "CECF45",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 310958.62982557056,
+      "used_length": 0.0,
+      "location": "Storage",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 35,
+      "registered": "2026-08-14T22:56:50Z",
+      "first_used": "2026-08-15T19:07:28Z",
+      "last_used": "2026-10-26T22:09:07Z",
+      "filament": {
+        "id": 31,
+        "registered": "2026-08-14T22:56:50Z",
+        "name": "Blue",
+        "vendor": {
+          "id": 6,
+          "registered": "2026-08-14T22:56:50Z",
+          "name": "Insignia",
+          "extra": {}
+        },
+        "material": "PLA+",
+        "price": 17.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 155.0,
+        "settings_extruder_temp": 210,
+        "settings_bed_temp": 60,
+        "color_hex": "203C73",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0233; Auto; 2026-08-20. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A93:J93\""
+        }
+      },
+      "price": 17.0,
+      "remaining_weight": 448.22094697465104,
+      "initial_weight": 1000.0,
+      "spool_weight": 155.0,
+      "used_weight": 551.779053025349,
+      "remaining_length": 150281.14140007066,
+      "used_length": 185002.47801669379,
+      "location": "Storage",
+      "archived": false,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 36,
+      "registered": "2026-08-25T16:58:13Z",
+      "first_used": "2026-08-27T22:52:46Z",
+      "last_used": "2026-09-14T17:32:01Z",
+      "filament": {
+        "id": 32,
+        "registered": "2026-08-25T16:58:13Z",
+        "name": "Panchroma Marble White",
+        "vendor": {
+          "id": 7,
+          "registered": "2026-08-25T16:58:13Z",
+          "name": "Polymaker",
+          "external_id": "Polymaker",
+          "extra": {}
+        },
+        "material": "PLA",
+        "price": 18.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 212.0,
+        "color_hex": "D7D4DA",
+        "external_id": "polymaker_pla_panchromamarble(formerlypolyterramarble)white_1000_175_c",
+        "extra": {}
+      },
+      "price": 18.0,
+      "remaining_weight": 0.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 212.0,
+      "used_weight": 1078.534799154453,
+      "remaining_length": 0.0,
+      "used_length": 361615.0511274381,
+      "location": "Snappy",
+      "archived": true,
+      "extra": {
+        "card_uids": "\"[]\""
+      }
+    },
+    {
+      "id": 37,
+      "registered": "2026-10-27T19:55:06Z",
+      "filament": {
+        "id": 33,
+        "registered": "2026-10-27T19:55:06Z",
+        "name": "Black",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "PETG PolyMax",
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 750.0,
+        "article_number": "PB02001",
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. PolyMax PETG. Density 1.25 g/cm3 from manufacturer PIS (overrides SpoolmanDB 1.24): https://polymaker.com/wp-content/tech-docs/PolyMax_PETG_PIS_EN_V1.3.pdf . Catalog tare 125 g is unverified and not imported.",
+        "color_hex": "101820",
+        "external_id": "polymaker_petg_polymaxpetgblack_750_175_c",
+        "extra": {}
+      },
+      "remaining_weight": 750.0,
+      "initial_weight": 750.0,
+      "used_weight": 0.0,
+      "remaining_length": 249451.01284607273,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 38,
+      "registered": "2026-10-27T19:55:06Z",
+      "filament": {
+        "id": 33,
+        "registered": "2026-10-27T19:55:06Z",
+        "name": "Black",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "PETG PolyMax",
+        "density": 1.25,
+        "diameter": 1.75,
+        "weight": 750.0,
+        "article_number": "PB02001",
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. PolyMax PETG. Density 1.25 g/cm3 from manufacturer PIS (overrides SpoolmanDB 1.24): https://polymaker.com/wp-content/tech-docs/PolyMax_PETG_PIS_EN_V1.3.pdf . Catalog tare 125 g is unverified and not imported.",
+        "color_hex": "101820",
+        "external_id": "polymaker_petg_polymaxpetgblack_750_175_c",
+        "extra": {}
+      },
+      "remaining_weight": 750.0,
+      "initial_weight": 750.0,
+      "used_weight": 0.0,
+      "remaining_length": 249451.01284607273,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 39,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 34,
+        "registered": "2026-10-27T19:55:06Z",
+        "name": "Power Tool Yellow",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "HT-PLA-GF",
+        "density": 1.337,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "article_number": "PA18006",
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.337 g/cm3 matches manufacturer HT-PLA-GF specifications and existing Red/Green definitions. https://shop.polymaker.com/products/polymaker-ht-pla-gf . Exact color hex and tare unverified.",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 310958.62982557056,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 40,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 35,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Blue",
+        "vendor": {
+          "id": 3,
+          "registered": "2026-05-25T21:18:15Z",
+          "name": "Polymaker",
+          "empty_spool_weight": 0.0,
+          "extra": {}
+        },
+        "material": "HT-PLA-GF",
+        "density": 1.337,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "article_number": "PA18004",
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.337 g/cm3 matches manufacturer HT-PLA-GF specifications and existing Red/Green definitions. https://shop.polymaker.com/products/polymaker-ht-pla-gf . Exact color hex and tare unverified.",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 310958.62982557056,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 41,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 36,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Galaxy Black",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PLA Galaxy",
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density 1.24 g/cm3 is a generic PLA estimate, not a verified Galaxy PLA measurement. Empty spool tare and exact color hex unverified.",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Empty-spool tare unverified; weigh before gross-weight reconciliation.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 42,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 2,
+        "registered": "2026-05-21T04:11:04Z",
+        "name": "Bone White",
+        "vendor": {
+          "id": 1,
+          "registered": "2026-05-21T04:17:26Z",
+          "name": "Inland",
+          "extra": {}
+        },
+        "material": "PLA+",
+        "price": 15.0,
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 240.0,
+        "article_number": "989038",
+        "color_hex": "ABA190",
+        "extra": {
+          "u1_pa_reference_04": "\"U1; nozzle 0.4 mm; PA K=0.0190; Auto; 2026-08-19. Latest matching recorded result (last row on same-date ties). Reference only; printer/slicer unchanged. https://docs.google.com/spreadsheets/d/1-X85igOjoblwrp_bWk2SpV9EytpQarxbhwGWEGV4htE/edit?gid=25057239#gid=25057239&range=A91:J91\""
+        }
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 222.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. New physical spool; archived spool #2 retained. Tare 222 g uses measured Inland PLA+ cardboard-spool default from Weight Defaults (D8); not an individual measurement. Purchase price not supplied.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 43,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 37,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Black Walnut",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Wood",
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "13107",
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Wood. Density/color from exact SpoolmanDB match.",
+        "color_hex": "4F3F24",
+        "external_id": "bambulab_pla+wood_blackwalnut_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 250.0,
+      "used_weight": 0.0,
+      "remaining_length": 343596.4364270974,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 44,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 38,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Black",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PETG HF",
+        "density": 1.28,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "article_number": "33102",
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "color_hex": "000000",
+        "external_id": "bambulab_petg_hfblack_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 324806.00630999054,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 45,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 39,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Black",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA-CF",
+        "density": 1.22,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match. SKU not legible.",
+        "color_hex": "000000",
+        "external_id": "bambulab_pla-cf_black_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 250.0,
+      "used_weight": 0.0,
+      "remaining_length": 340780.0721940884,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 46,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 40,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Black",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "TPU 90A",
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match. SKU not legible.",
+        "color_hex": "000000",
+        "external_id": "bambulab_tpu-90a_black_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 250.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 47,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 41,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Cyan",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Tough+",
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "color_hex": "009BD8",
+        "external_id": "bambulab_pla_tough+cyan_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 250.0,
+      "used_weight": 0.0,
+      "remaining_length": 343596.4364270974,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 48,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 42,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Yellow",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Tough+",
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "color_hex": "F4D53F",
+        "external_id": "bambulab_pla_tough+yellow_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 250.0,
+      "used_weight": 0.0,
+      "remaining_length": 343596.4364270974,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Assembled Bambu spool + core tare: 250 g, user scale measurement 2026-10-27.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 49,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 43,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "White",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA Tough+",
+        "density": 1.21,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Density/color from exact SpoolmanDB match.",
+        "color_hex": "FFFFFF",
+        "external_id": "bambulab_pla_tough+white_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 343596.4364270974,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 50,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 44,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Jade White",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA",
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Basic. Density/color from exact SpoolmanDB match.",
+        "color_hex": "FFFFFF",
+        "external_id": "bambulab_pla_jadewhite_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+      "archived": false,
+      "extra": {}
+    },
+    {
+      "id": 51,
+      "registered": "2026-10-27T19:55:07Z",
+      "filament": {
+        "id": 45,
+        "registered": "2026-10-27T19:55:07Z",
+        "name": "Beige",
+        "vendor": {
+          "id": 2,
+          "registered": "2026-05-21T04:22:44Z",
+          "name": "Bambu Lab",
+          "empty_spool_weight": 0.0,
+          "external_id": "Bambu Lab",
+          "extra": {}
+        },
+        "material": "PLA",
+        "density": 1.24,
+        "diameter": 1.75,
+        "weight": 1000.0,
+        "spool_weight": 250.0,
+        "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Bambu PLA Basic. Density/color from exact SpoolmanDB match.",
+        "color_hex": "F7E6DE",
+        "external_id": "bambulab_pla_beige_1000_175_n",
+        "extra": {}
+      },
+      "remaining_weight": 1000.0,
+      "initial_weight": 1000.0,
+      "spool_weight": 30.0,
+      "used_weight": 0.0,
+      "remaining_length": 335283.6194167644,
+      "used_length": 0.0,
+      "location": "Storage",
+      "comment": "Stock photos 2026-10-27; user confirmed boxed contents unused. Boxed refill: 30 g core-only tare; change tare to 250 g when mounted on the measured Bambu reusable spool.",
+      "archived": false,
+      "extra": {}
+    }
+  ],
+  "filament_fields": [
+    {
+      "name": "U1 PA reference — 0.4 mm",
+      "order": 0,
+      "field_type": "text",
+      "key": "u1_pa_reference_04",
+      "entity_type": "filament"
+    }
+  ],
+  "spool_fields": [
+    {
+      "name": "Card UIDs",
+      "order": 0,
+      "field_type": "text",
+      "default_value": "\"[]\"",
+      "key": "card_uids",
+      "entity_type": "spool"
+    }
+  ]
+}

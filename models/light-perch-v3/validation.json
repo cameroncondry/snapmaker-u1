@@ -1,0 +1,111 @@
+{
+  "tray": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 108502.92,
+    "size_mm": [
+      140.0,
+      139.993,
+      20.0
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "socket_front_side_print": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 32508.58,
+    "size_mm": [
+      60.0,
+      66.0,
+      18.4
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "socket_rear_side_print": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 32549.93,
+    "size_mm": [
+      60.0,
+      66.0,
+      17.0
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "split_fit_20.79mm_print_2": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 2361.02,
+    "size_mm": [
+      28.79,
+      12.0,
+      14.395
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "split_fit_20.99mm_print_2": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 2379.67,
+    "size_mm": [
+      28.99,
+      12.0,
+      14.495
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "split_fit_21.19mm_print_2": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 2399.92,
+    "size_mm": [
+      29.19,
+      12.0,
+      14.595
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "lamp_fit_ring_134mm": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 3734.87,
+    "size_mm": [
+      140.0,
+      139.972,
+      3.0
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "m4_hardware_fit_test": {
+    "watertight": true,
+    "consistent_winding": true,
+    "connected_solids": 1,
+    "volume_mm3": 9614.81,
+    "size_mm": [
+      45.0,
+      20.0,
+      12.0
+    ],
+    "min_print_z_mm": 0.0
+  },
+  "assembly_checks": {
+    "printed_parts_do_not_overlap": true,
+    "lamp_clears": true,
+    "bar_20_49mm_clears": true,
+    "rod_17mm_clears": true,
+    "step_valid_solids": 3,
+    "nominal_fasteners_clear": true,
+    "lamp_retention_added": false,
+    "screw_sizes_in_user_inventory": true,
+    "hardware_test_block_clearance": true,
+    "physical_fit_tested": false,
+    "load_tested": false
+  }
+}
