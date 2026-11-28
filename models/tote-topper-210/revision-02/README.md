@@ -48,11 +48,11 @@ Check the full moving-bed envelope and the cable/PTFE loop at full Z height, inc
 
 The full legs and coupons have been digitally generated; physical fit, strength, stability, PETG behavior and toolpath previews have not been tested. Print the corner coupon before the full set.
 
-Baseline: the unchanged parent directory contains the original Tote Topper source and exports. Existing box models and printer settings were not changed.
+Baseline: the unchanged revision-01 directory contains the original Tote Topper source and exports. Existing box models and printer settings were not changed.
 
 ## Revision 02 delta and baseline
 
-The unchanged [parent model](../README.md) preserves the version whose compact coupon the user tested successfully. Only that 18 mm channel coupon has physical evidence: nearly perfect fit, slight rotational play, and no break during the user's manual strength test. No quantified load was measured.
+The unchanged [revision 01](../revision-01/README.md) preserves the version whose compact coupon the user tested successfully. Only that 18 mm channel coupon has physical evidence: nearly perfect fit, slight rotational play, and no break during the user's manual strength test. No quantified load was measured.
 
 This revision retains the 15.4 mm throat, 12 mm guide height, 30 mm full channels and post-key interface. Top lead-ins widen locally by 1 mm on each side; two-millimeter entrance ramps and larger rounded ends ease insertion. The plate boundary is trimmed to the guide ends, giving a 102 x 102 mm footprint. Bottom perimeter chamfers are applied after joining the guides and plate. Revision 02 has not been physically tested.
 
