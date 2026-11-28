@@ -8,3 +8,6 @@ spoolman/data/
 # Local/private values
 .env
 *.local
+
+# Local task scratch files
+.tmp/

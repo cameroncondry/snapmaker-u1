@@ -1,0 +1,51 @@
+# Snapmaker U1 project checks
+
+Run commands from the repository root. Choose the section that matches your change. The [README](README.md) covers installation.
+
+## Agent instructions and Git
+
+```sh
+# Validate the shared Claude settings and its import of the project instructions.
+jq -e '.permissions == {"defaultMode":"plan","deny":["Bash(git push *)"]}' .claude/settings.json && test "$(cat CLAUDE.md)" = '@AGENTS.md' && test -s AGENTS.md
+
+# Identify the repository rule that excludes scratch files.
+git status --short --branch && git check-ignore -v .tmp/probe
+
+# Check the staged change for whitespace errors.
+git status --short --branch && git diff --cached --check
+```
+
+Open the relative links and check their headings after editing a guide. For discovery, start the agent in this repository. In Claude Code, use `/memory` to inspect loaded instruction files and `/permissions` to inspect the project deny rule.
+
+## Spoolman Compose
+
+```sh
+# Validate the Compose file locally without loading .env or service env files.
+docker compose --env-file /dev/null -f spoolman/docker-compose.yml config --no-env-resolution --no-interpolate --quiet
+```
+
+A zero exit validates the Compose structure. Service startup, database access and printer connectivity require separate tests. The [Compose file](spoolman/docker-compose.yml) currently uses `ghcr.io/donkie/spoolman:latest`. Leave the pin open until the maintainer verifies the deployed image version or digest.
+
+## Klipper spool macros
+
+```sh
+# Check that all four tool macros declare spool state and call their original tool.
+python3 - <<'PY'
+from configparser import ConfigParser
+from pathlib import Path
+
+config = ConfigParser(interpolation=None)
+config.read_string(Path("config/custom/spoolman_multi_tool.cfg").read_text())
+for tool in ("T0", "T1", "T2", "T3"):
+    macro = config[f"gcode_macro {tool}"]
+    assert "variable_spool_id" in macro, tool
+    original = macro["rename_existing"]
+    assert f"{original} {{rawparams}}" in macro["gcode"].splitlines(), tool
+PY
+```
+
+This checks the structure of the [tool wrappers](config/custom/spoolman_multi_tool.cfg). For a macro change, trace the selected and empty spool paths in the diff. Klipper template evaluation, tool motion and spool restoration across a restart need an approved printer test. Record the tool, expected spool ID and observed result for that test.
+
+## Gradient pattern generator
+
+Open the [standalone generator](tools/gradient_pattern_generator.html) in a browser. With both sliders at 100%, default extruders 1 and 3, two layers and a layer height of 0.08 mm, expect pattern `13`, height 0.16 mm and string length 2. Set the layer count to 1 and check that the output still uses two layers. Change a color and inspect the preview. Use the keyboard to reach Copy and compare the pasted text with the pattern. If clipboard access is denied, the button should briefly say "Select and copy".
