@@ -4,7 +4,7 @@ Models here may be printed on either machine when their dimensions and documente
 
 | Model | Current entry point | Status |
 | --- | --- | --- |
-| Tote Topper 210 | [Revision 04](tote-topper-210/revision-04/README.md) | Next: full saddle and post-key fit; 12 mm guides |
+| Tote Topper 210 | [Revision 05](tote-topper-210/revision-05/README.md) | Next: full saddle and post-key fit; 12 mm guides |
 | Tote baseline | [Revision 01](tote-topper-210/revision-01/README.md) | Original compact coupon passed user fit and manual strength checks; full assembly untested |
 | Poker deck box | [Instructions](poker-deck-box/README.md) | Moved unchanged |
 | EDC slide box 160 x 78 x 40 | [Instructions](edc-slide-box-160x78x40/README.md) | Moved unchanged; retains sibling poker-box helper |
@@ -15,7 +15,7 @@ Models here may be printed on either machine when their dimensions and documente
 ## Rolling print queue
 
 1. U1: one Evaria Mini Dumpling prototype. Check switch seating, lid fit and click action.
-2. Mini: one Revision 04 plate, then its matching post-key coupon, as requested. The compact coupon remains optional if checking profile transfer first.
+2. Mini: one Revision 05 plate, then its matching post-key coupon, as requested. The compact coupon remains optional if checking profile transfer first.
 3. U1: remaining five dumplings only after the prototype passes; planned total six, two each red, green and orange, subject to available filament.
 4. U1: one full tote leg after saddle and key fit. Check stance and assembly before the remaining three.
 5. Empty-table test with four supports and empty tote before using over the printer; confirm full moving-bed and tube clearance.

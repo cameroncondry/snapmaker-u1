@@ -1,0 +1,111 @@
+{
+  "00-compact-rim-test": {
+    "bounds_mm": [
+      [
+        -12.0,
+        -10.0,
+        -2.1649348980190553e-15
+      ],
+      [
+        27.399999618530273,
+        10.0,
+        17.0
+      ]
+    ],
+    "size_mm": [
+      39.39999961853027,
+      20.0,
+      17.000000000000004
+    ],
+    "solid_volume_mm3": 7135.767366668439,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "01-corner-fit-saddle": {
+    "bounds_mm": [
+      [
+        -11.391307830810547,
+        -11.391307830810547,
+        -2.1094237467877974e-15
+      ],
+      [
+        90.5,
+        90.5,
+        17.0
+      ]
+    ],
+    "size_mm": [
+      101.89130783081055,
+      101.89130783081055,
+      17.000000000000004
+    ],
+    "solid_volume_mm3": 49508.978284936595,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "02-post-key-fit-test": {
+    "bounds_mm": [
+      [
+        4.5,
+        4.5,
+        -2.1094237467877974e-15
+      ],
+      [
+        49.5,
+        49.5,
+        10.0
+      ]
+    ],
+    "size_mm": [
+      45.0,
+      45.0,
+      10.000000000000002
+    ],
+    "solid_volume_mm3": 12870.1715703077,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "03-leg-U1-print-four": {
+    "bounds_mm": [
+      [
+        -28.0,
+        -28.0,
+        -8.104628079763643e-15
+      ],
+      [
+        82.0,
+        82.0,
+        210.0
+      ]
+    ],
+    "size_mm": [
+      110.0,
+      110.0,
+      210.0
+    ],
+    "solid_volume_mm3": 310639.7745709931,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "assembly": {
+    "rim_rest_height_mm": 210.0,
+    "saddle_post_overlap_mm3": 0,
+    "key_total_clearance_mm": 0.5,
+    "rim_channel_width_mm": 15.4,
+    "rim_wall_height_mm": 12,
+    "rim_wall_thickness_mm": 6,
+    "external_buttress_height_above_seat_mm": 9,
+    "physical_fit_tested": false,
+    "baseline_compact_fit": "User reports nearly perfect fit and manual strength test passed; revision 05 not physically tested",
+    "load_and_tip_testing_complete": false,
+    "panels_and_cross_bracing_included": false,
+    "leg_keyholes_included": false,
+    "plate_corner_chamfer_mm": 2.0,
+    "socket_corner_chamfer_mm": 2.146446609406726,
+    "inner_lead_in_mm": 2.0,
+    "plate_edge_min_mm": -11.391307355314733,
+    "plate_edge_max_mm": 90.5,
+    "sloped_toe_at_seat_x_mm": -10.891307355314733,
+    "diagonal_outer_sum_mm": 116.9984141365013
+  }
+}

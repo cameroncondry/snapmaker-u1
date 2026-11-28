@@ -1,0 +1,13 @@
+{
+  "previous_saddle_volume_mm3": 51150.19470552792,
+  "revised_saddle_volume_mm3": 49508.97706745786,
+  "volume_reduction_percent": 3.2086244197476965,
+  "verified_unchanged_regions": [
+    "socket_neighborhood",
+    "central_channel_roots",
+    "rim_seating_strip"
+  ],
+  "plate_size_mm": 101.8913075553148,
+  "physical_strength_verified": false,
+  "sliced_toolpaths_verified": false
+}
