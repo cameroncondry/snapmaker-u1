@@ -1,0 +1,74 @@
+{
+  "internal_LWH_mm": [
+    160,
+    78,
+    40
+  ],
+  "closed_external_LWH_mm": [
+    166.8,
+    84.8,
+    44
+  ],
+  "nominal_rectangular_capacity_ml": 499.2,
+  "baseline": {
+    "body_volume_mm3": 11285.245375887062,
+    "lid_volume_mm3": 6793.0107532304455,
+    "closed_contact_mm3": 0.007238995438024435,
+    "slide_peak_contact_mm3": 2.9243331357027564
+  },
+  "closed_contact_mm3": 0.00723892676932465,
+  "slide_peak_contact_mm3": 2.924333135702744,
+  "slide_sample_step_mm": 0.5,
+  "parts": {
+    "body": {
+      "extents_xyz_mm": [
+        84.800003,
+        166.7999992,
+        42.0
+      ],
+      "plate_bounds_mm": [
+        [
+          47.5999985,
+          6.600000399999999,
+          0.0
+        ],
+        [
+          132.4000015,
+          173.3999996,
+          42.0
+        ]
+      ],
+      "watertight": true,
+      "volume_mm3": 89595.82445193008
+    },
+    "lid": {
+      "extents_xyz_mm": [
+        84.800003,
+        166.7999992,
+        8.0
+      ],
+      "plate_bounds_mm": [
+        [
+          47.5999985,
+          6.600000399999999,
+          0.0
+        ],
+        [
+          132.4000015,
+          173.3999996,
+          8.0
+        ]
+      ],
+      "watertight": true,
+      "volume_mm3": 32532.18107519446
+    }
+  },
+  "phone_case_fit_verified": false,
+  "physical_fit_tested": false,
+  "sliced": false,
+  "source": "/Users/cameron/Downloads/3d-printing/prepared-projects/u1-edc-slide-box.3mf",
+  "helper": "/Users/cameron/projects/cascademedia/3d-printing/a1-mini/models/poker-deck-box/build.py",
+  "slicer_import": "Bambu Studio CLI: each 3MF manifold, one part, correct bounds",
+  "independent_review": "Passed after dynamic preview-label and depth-buffer rendering fixes",
+  "alternate_depth_check": "30 mm cavity: checked output dimensions and preview labels, 34 mm external height"
+}
