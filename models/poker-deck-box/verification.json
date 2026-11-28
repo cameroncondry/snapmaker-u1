@@ -1,0 +1,52 @@
+{
+  "source": "/Users/cameron/Downloads/3d-printing/prepared-projects/u1-edc-slide-box.3mf",
+  "baseline": {
+    "body_volume": 11285.244479805415,
+    "lid_volume": 6793.010518222814,
+    "closed_intersection_mm3": 0.007238993454553487,
+    "slide_peak_mm3": 2.924335323394973
+  },
+  "deck_mm_LWH": [
+    92.94,
+    66.94,
+    17.94
+  ],
+  "nominal_cavity_mm_LWH": [
+    94,
+    68,
+    19.5
+  ],
+  "deck_bottom_above_floor_mm": 1.0,
+  "deck_intersection_mm3": 0.0,
+  "deck_removal_peak_intersection_mm3": 0.0,
+  "closed_intersection_mm3": 0.007238944497869338,
+  "slide_sweep_peak_intersection_mm3": 2.9243353233949567,
+  "slide_sweep_step_mm": 0.5,
+  "body_extents_mm": [
+    74.8000011,
+    100.7999992,
+    21.5
+  ],
+  "lid_extents_mm": [
+    74.8000011,
+    100.7999992,
+    8.0
+  ],
+  "plate_bounds_mm": [
+    [
+      10.599998499999998,
+      39.6000004,
+      0.0
+    ],
+    [
+      169.4000015,
+      140.3999996,
+      21.5
+    ]
+  ],
+  "watertight": true,
+  "physical_fit_tested": false,
+  "sliced": false,
+  "bambu_studio_import": "2.9.1: both objects manifold, one part each",
+  "slicer_preview_export": "CLI export-png exited 134; illustrative mesh preview supplied instead"
+}

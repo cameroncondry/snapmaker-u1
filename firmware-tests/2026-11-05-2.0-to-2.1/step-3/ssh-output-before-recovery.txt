@@ -1,0 +1,22 @@
+M1 — resonance tester: 0
+M2 — firmware marker: 1
+M3 — toolhead: 0
+M4 — shaper calibrate: 0
+R1 — RFID reader: 0
+R2 — filament detect: 0
+R3 — print task config: 0
+
+F1 — original files backed up by plugins, with dates
+-rwxr-xr-x 1 lava lava 38248 Nov  5 23:36 /userdata/bespok3d/usr/local/plugins/u1-base-toolhead/patches_orig/home/lava/klipper/klippy/toolhead.py
+-rwxr-xr-x 1 lava lava 19447 Nov  5 23:36 /userdata/bespok3d/usr/local/plugins/u1-base-shaper-calibrate/patches_orig/home/lava/klipper/klippy/extras/shaper_calibrate.py
+-rwxr-xr-x 1 lava lava 84539 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/u1-base-print-task-config/patches_orig/home/lava/klipper/klippy/extras/print_task_config.py
+-rwxr-xr-x 1 lava lava 27544 Nov  5 23:36 /userdata/bespok3d/usr/local/plugins/u1-base-resonance-tester/patches_orig/home/lava/klipper/klippy/extras/resonance_tester.py
+-rwxr-xr-x 1 lava lava 41439 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/u1-base-fm175xx-reader/patches_orig/home/lava/klipper/klippy/extras/fm175xx_reader.py
+-rwxr-xr-x 1 lava lava 12053 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/u1-base-filament-detect/patches_orig/home/lava/klipper/klippy/extras/filament_detect.py
+
+F2 — Klipper extras in the overlay
+total 24
+drwxr-xr-x 4 lava lava 4096 Nov  5 23:50 .
+drwxr-xr-x 6 lava lava 4096 Nov  5 23:49 ..
+drwxr-xr-x 2 lava lava 4096 Nov  5 23:50 __pycache__
+drwxr-xr-x 3 lava lava 4096 Nov  5 23:50 display

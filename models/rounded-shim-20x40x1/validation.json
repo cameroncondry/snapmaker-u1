@@ -1,0 +1,22 @@
+{
+  "overall_mm": [
+    20.0,
+    40.0,
+    1.0
+  ],
+  "stl_extents_mm": [
+    20.0,
+    40.0,
+    1.0
+  ],
+  "nose_radius_mm": 10.0,
+  "rear_corner_radius_mm": 2.0,
+  "constant_thickness": true,
+  "cad_valid": true,
+  "stl_watertight": true,
+  "single_connected_body": true,
+  "step_reimport_valid": true,
+  "physical_fit_tested": false,
+  "sliced": false,
+  "volume_mm3": 755.3628179866691
+}

@@ -1,0 +1,92 @@
+V1 — Bespok3d daemon version
+root@lava:/home/lava/klipper/klippy# cat /userdata/bespok3d/var/lib/daemon/version.json
+{
+  "jinni_version": "0.1.11"
+}
+root@lava:/home/lava/klipper/klippy# printf '\n'
+
+root@lava:/home/lava/klipper/klippy# 
+root@lava:/home/lava/klipper/klippy# cd /home/lava/klipper/klippy && {
+>   printf 'M1 — resonance tester: '
+>   grep -c 'class SweepingVibrationsTestGenerator' extras/resonance_tester.py
+>   printf 'M2 — firmware marker: '
+>   grep -c 'lookup_names = \[chip_name\]' extras/resonance_tester.py
+>   printf 'M3 — toolhead: '
+>   grep -c 'def limit_next_junction_speed' toolhead.py
+>   printf 'M4 — shaper calibrate: '
+>   grep -c 'low_freqs = self.freq_bins < 2. \* MIN_FREQ' extras/shaper_calibrate.py
+> 
+>   printf 'R1 — RFID reader: '
+>   grep -c 'register_card_type_handler' extras/fm175xx_reader.py
+>   printf 'R2 — filament detect: '
+>   grep -c 'register_card_protocol_parser' extras/filament_detect.py
+>   printf 'R3 — print task config: '
+>   grep -c 'suppress_pressure_advance_reset' extras/print_task_config.py
+> 
+>   printf '\nF1 — original files backed up by plugins, with dates\n'
+>   find /userdata/bespok3d -path '*patches_orig*' -name '*.py' -exec ls -la {} \;
+> 
+>   printf '\nF2 — Klipper extras in the overlay\n'
+>   ls -la /oem/overlay/upper/home/lava/klipper/klippy/extras/
+> }
+M1 — resonance tester: 1
+M2 — firmware marker: 0
+M3 — toolhead: 2
+M4 — shaper calibrate: 1
+R1 — RFID reader: 1
+R2 — filament detect: 1
+R3 — print task config: 1
+
+F1 — original files backed up by plugins, with dates
+-rwxr-xr-x 1 lava lava 84539 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/u1-base-print-task-config/patches_orig/home/lava/klipper/klippy/extras/print_task_config.py
+-rwxr-xr-x 1 lava lava 27544 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/klipper-motion/patches_orig/home/lava/klipper/klippy/extras/resonance_tester.py
+-rwxr-xr-x 1 lava lava 19447 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/klipper-motion/patches_orig/home/lava/klipper/klippy/extras/shaper_calibrate.py
+-rwxr-xr-x 1 lava lava 38248 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/klipper-motion/patches_orig/home/lava/klipper/klippy/toolhead.py
+-rwxr-xr-x 1 lava lava 41439 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/u1-base-fm175xx-reader/patches_orig/home/lava/klipper/klippy/extras/fm175xx_reader.py
+-rwxr-xr-x 1 lava lava 12053 Sep 29 18:09 /userdata/bespok3d/usr/local/plugins/u1-base-filament-detect/patches_orig/home/lava/klipper/klippy/extras/filament_detect.py
+
+F2 — Klipper extras in the overlay
+total 372
+drwxr-xr-x 4 lava lava  4096 Sep 29 18:09 .
+drwxr-xr-x 6 lava lava  4096 Sep 14 09:34 ..
+lrwxrwxrwx 1 root root    65 Sep 29 18:09 AFC.py -> /userdata/bespok3d/usr/local/plugins/afc-lite/files/extras/AFC.py
+lrwxrwxrwx 1 root root    70 Sep 29 18:09 AFC_lane.py -> /userdata/bespok3d/usr/local/plugins/afc-lite/files/extras/AFC_lane.py
+lrwxrwxrwx 1 root root    70 Sep 29 18:09 AFC_unit.py -> /userdata/bespok3d/usr/local/plugins/afc-lite/files/extras/AFC_unit.py
+drwxr-xr-x 2 lava lava 12288 Sep 29 18:09 __pycache__
+lrwxrwxrwx 1 root root   108 Sep 29 18:09 aes_min.py -> /userdata/bespok3d/usr/local/plugins/rfid-creality/files/klipper/klippy/extras/rfid-tags/creality/aes_min.py
+lrwxrwxrwx 1 root root   116 Sep 29 18:09 anycubic_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-anycubic/files/klipper/klippy/extras/rfid-tags/anycubic/anycubic_fields.py
+lrwxrwxrwx 1 root root   107 Sep 29 18:09 bambu_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-bambu/files/klipper/klippy/extras/rfid-tags/bambu/bambu_fields.py
+lrwxrwxrwx 1 root root   105 Sep 29 18:09 bambu_keys.py -> /userdata/bespok3d/usr/local/plugins/rfid-bambu/files/klipper/klippy/extras/rfid-tags/bambu/bambu_keys.py
+lrwxrwxrwx 1 root root    86 Sep 29 18:09 bespok3d_rfid.py -> /userdata/bespok3d/usr/local/plugins/rfid-ntag/files/rfid-base/extras/bespok3d_rfid.py
+lrwxrwxrwx 1 root root   117 Sep 29 18:09 cbor_min.py -> /userdata/bespok3d/usr/local/plugins/rfid-openprinttag/files/klipper/klippy/extras/rfid-tags/openprinttag/cbor_min.py
+lrwxrwxrwx 1 root root   116 Sep 29 18:09 creality_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-creality/files/klipper/klippy/extras/rfid-tags/creality/creality_fields.py
+lrwxrwxrwx 1 root root   114 Sep 29 18:09 creality_keys.py -> /userdata/bespok3d/usr/local/plugins/rfid-creality/files/klipper/klippy/extras/rfid-tags/creality/creality_keys.py
+drwxr-xr-x 3 lava lava  4096 Sep 29 17:54 display
+lrwxrwxrwx 1 root root   110 Sep 29 18:09 elegoo_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-elegoo/files/klipper/klippy/extras/rfid-tags/elegoo/elegoo_fields.py
+lrwxrwxrwx 1 root root   110 Sep 29 18:09 elegoo_reader.py -> /userdata/bespok3d/usr/local/plugins/rfid-elegoo/files/klipper/klippy/extras/rfid-tags/elegoo/elegoo_reader.py
+-rw-r--r-- 1 lava lava 12761 Sep 29 18:09 filament_detect.py
+-rw-r--r-- 1 lava lava 45514 Sep 29 18:09 fm175xx_reader.py
+lrwxrwxrwx 1 root root   128 Sep 29 18:09 generic_ndef_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-generic-ndef/files/klipper/klippy/extras/rfid-tags/generic-ndef/generic_ndef_fields.py
+lrwxrwxrwx 1 root root   111 Sep 29 18:09 mifare_classic.py -> /userdata/bespok3d/usr/local/plugins/rfid-ntag/files/klipper/klippy/extras/rfid-support/chips/mifare_classic.py
+lrwxrwxrwx 1 root root   108 Sep 29 18:09 ndef_parser.py -> /userdata/bespok3d/usr/local/plugins/rfid-ntag/files/klipper/klippy/extras/rfid-support/chips/ndef_parser.py
+lrwxrwxrwx 1 root root   108 Sep 29 18:09 ntag_reader.py -> /userdata/bespok3d/usr/local/plugins/rfid-ntag/files/klipper/klippy/extras/rfid-support/chips/ntag_reader.py
+lrwxrwxrwx 1 root root   128 Sep 29 18:09 openprinttag_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-openprinttag/files/klipper/klippy/extras/rfid-tags/openprinttag/openprinttag_fields.py
+lrwxrwxrwx 1 root root   112 Sep 29 18:09 openspool_mapper.py -> /userdata/bespok3d/usr/local/plugins/rfid-ntag/files/klipper/klippy/extras/rfid-support/tags/openspool_mapper.py
+lrwxrwxrwx 1 root root   113 Sep 29 18:09 opentag_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-opentag/files/klipper/klippy/extras/rfid-tags/opentag/opentag_fields.py
+lrwxrwxrwx 1 root root   105 Sep 29 18:09 payload_mapper.py -> /userdata/bespok3d/usr/local/plugins/rfid-ntag/files/klipper/klippy/extras/rfid-support/payload_mapper.py
+lrwxrwxrwx 1 root root    87 Sep 29 18:09 print_prefs_force.py -> /userdata/bespok3d/usr/local/plugins/print-prefs-core/files/extras/print_prefs_force.py
+-rw-r--r-- 1 lava lava 86127 Sep 29 18:09 print_task_config.py
+-rw-r--r-- 1 lava lava 30910 Sep 29 18:09 resonance_tester.py
+lrwxrwxrwx 1 root root   100 Sep 29 18:09 rfid_ntag.py -> /userdata/bespok3d/usr/local/plugins/rfid-ntag/files/klipper/klippy/extras/rfid-support/rfid_ntag.py
+lrwxrwxrwx 1 root root   118 Sep 29 18:09 rfid_tag_anycubic.py -> /userdata/bespok3d/usr/local/plugins/rfid-anycubic/files/klipper/klippy/extras/rfid-tags/anycubic/rfid_tag_anycubic.py
+lrwxrwxrwx 1 root root   109 Sep 29 18:09 rfid_tag_bambu.py -> /userdata/bespok3d/usr/local/plugins/rfid-bambu/files/klipper/klippy/extras/rfid-tags/bambu/rfid_tag_bambu.py
+lrwxrwxrwx 1 root root   118 Sep 29 18:09 rfid_tag_creality.py -> /userdata/bespok3d/usr/local/plugins/rfid-creality/files/klipper/klippy/extras/rfid-tags/creality/rfid_tag_creality.py
+lrwxrwxrwx 1 root root   112 Sep 29 18:09 rfid_tag_elegoo.py -> /userdata/bespok3d/usr/local/plugins/rfid-elegoo/files/klipper/klippy/extras/rfid-tags/elegoo/rfid_tag_elegoo.py
+lrwxrwxrwx 1 root root   130 Sep 29 18:09 rfid_tag_generic_ndef.py -> /userdata/bespok3d/usr/local/plugins/rfid-generic-ndef/files/klipper/klippy/extras/rfid-tags/generic-ndef/rfid_tag_generic_ndef.py
+lrwxrwxrwx 1 root root   130 Sep 29 18:09 rfid_tag_openprinttag.py -> /userdata/bespok3d/usr/local/plugins/rfid-openprinttag/files/klipper/klippy/extras/rfid-tags/openprinttag/rfid_tag_openprinttag.py
+lrwxrwxrwx 1 root root   115 Sep 29 18:09 rfid_tag_opentag.py -> /userdata/bespok3d/usr/local/plugins/rfid-opentag/files/klipper/klippy/extras/rfid-tags/opentag/rfid_tag_opentag.py
+lrwxrwxrwx 1 root root   118 Sep 29 18:09 rfid_tag_tigertag.py -> /userdata/bespok3d/usr/local/plugins/rfid-tigertag/files/klipper/klippy/extras/rfid-tags/tigertag/rfid_tag_tigertag.py
+-rw-r--r-- 1 lava lava 19581 Sep 29 18:09 shaper_calibrate.py
+lrwxrwxrwx 1 root root    82 Sep 29 18:09 spoolman -> /userdata/bespok3d/usr/local/plugins/spoolman/files/klipper/klippy/extras/spoolman
+lrwxrwxrwx 1 root root    92 Sep 29 18:09 spoolman_helper.py -> /userdata/bespok3d/usr/local/plugins/spoolman/files/klipper/klippy/extras/spoolman_helper.py
+lrwxrwxrwx 1 root root   116 Sep 29 18:09 tigertag_fields.py -> /userdata/bespok3d/usr/local/plugins/rfid-tigertag/files/klipper/klippy/extras/rfid-tags/tigertag/tigertag_fields.py

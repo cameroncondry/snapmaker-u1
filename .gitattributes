@@ -1,0 +1,4 @@
+# Generated geometry is reviewed through CAD checks and previews, not text diffs.
+*.stl binary
+*.3mf binary
+*.step binary
