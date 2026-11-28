@@ -1,0 +1,28 @@
+Tote Topper 210 revision 03
+
+Digital checks:
+PASS: valid CAD solids; single-component watertight STL meshes with consistent winding.
+PASS: actual fitted throat clear; oversized rim interference retained; top lead-in clear.
+PASS: 12 mm guide height and 102 mm plate footprint retained.
+PASS: STL/3MF dimensions and volume agree; STEP assembly volume agrees within 0.1 percent.
+PASS: former keyhole regions are solid across measured post sections.
+PASS: exported post-key geometry is identical to revision 02.
+PASS: assembled leg/saddle interference is zero.
+PASS: lead inspected assembly, compact, underside and reverse previews.
+PASS: formatting, preservation hashes, manifest locations, documentation links and harness checks.
+
+PASS: final independent read-only review; no blocking findings.
+
+Preserved evidence:
+- Revision 01 files moved into their version folder without changing model bytes.
+- Revision 02 geometry remains unchanged; its documentation link now points to revision 01.
+- Diagnostic shims remain archived, omitted from revision 03.
+
+Physical checks still required:
+- Slice the plate in the calibrated Mini 0.2 mm PETG profile; inspect guide roots and mating edges.
+- Print one plate, then the post-key test. Check all four tote corners, full seating and rotational play.
+- Print one plain leg after fit passes, then evaluate stance and the assembled support.
+- Full empty-tote, four-leg stability and printer motion clearance remain untested.
+
+PR description:
+Organize the original Tote Topper into revision-01 while preserving both earlier geometries. Add revision-03 with planar channel chamfers, coordinated plate corner radii and plain legs, retaining the fitted throat, guide height and post interface. Update file links, preservation manifests and the rolling print queue.
