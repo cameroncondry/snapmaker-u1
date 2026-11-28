@@ -21,3 +21,7 @@
 - Run the applicable [project checks](MAINTAINER.md). Give a separate read-only reviewer the base, scoped diff including new files, criteria and results, even when the lead did the implementation. The lead verifies findings, fixes defects, reruns checks and requests re-review. On a second failure, stop and report the symptom and smallest correction. Report unavailable independent review as pending.
 - Mark each criterion PASS or FAIL with evidence. Report existing failures and checks you could not run. Distinguish verified, calculated and assumed values. Hand back the branch, local commits, a PR description, checks for the test target and any maintainer decision. Use direct links, copy-ready commands and a commit title of at most 72 characters.
 - Keep each rule in one place and link to it. Update the guide when a procedure changes. After a difficult run, identify what failed and propose a rule only if it would prevent a repeat. Use straight quotes and the wording "make sure".
+
+## CAD and printable models
+
+For model work, follow [CAD design and validation](CAD_GUIDE.md). Shared models live under `models/`, with printer compatibility documented per model.

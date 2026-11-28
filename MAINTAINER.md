@@ -49,3 +49,7 @@ This checks the structure of the [tool wrappers](config/custom/spoolman_multi_to
 ## Gradient pattern generator
 
 Open the [standalone generator](tools/gradient_pattern_generator.html) in a browser. With both sliders at 100%, default extruders 1 and 3, two layers and a layer height of 0.08 mm, expect pattern `13`, height 0.16 mm and string length 2. Set the layer count to 1 and check that the output still uses two layers. Change a color and inspect the preview. Use the keyboard to reach Copy and compare the pasted text with the pattern. If clipboard access is denied, the button should briefly say "Select and copy".
+
+## CAD models
+
+Follow [CAD design and validation](CAD_GUIDE.md). The [model index](models/README.md) identifies current revisions and their next physical checks. Run each changed model generator with its pinned requirements, inspect its validation report and previews, and check preservation hashes before staging. Record unavailable slicing or physical checks explicitly.
