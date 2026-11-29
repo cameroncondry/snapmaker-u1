@@ -1,0 +1,24 @@
+{
+  "0p00": {
+    "assembled_solids": 8,
+    "interference_free_pairs": 28,
+    "upper_key_length_mm": 26.0,
+    "plate_engagement_mm": 4.5,
+    "pin_axis_below_shoulder_mm": 8.5,
+    "minimum_axial_cover_over_cutter_mm": 2.737,
+    "shoulder_bearing_mm2": 619.15,
+    "upper_key_floor_contact_mm2": 550.32,
+    "reversed_key_and_pin_pass": true
+  },
+  "0p10": {
+    "assembled_solids": 8,
+    "interference_free_pairs": 28,
+    "upper_key_length_mm": 26.0,
+    "plate_engagement_mm": 4.5,
+    "pin_axis_below_shoulder_mm": 8.5,
+    "minimum_axial_cover_over_cutter_mm": 2.737,
+    "shoulder_bearing_mm2": 619.15,
+    "upper_key_floor_contact_mm2": 541.35,
+    "reversed_key_and_pin_pass": true
+  }
+}
