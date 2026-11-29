@@ -1,0 +1,11 @@
+Revision 08 acceptance record
+PASS: All 160 archived files match their baseline SHA256 hashes. The plate and compact rim test STL and 3MF files are copied byte for byte from revision 06.
+PASS: The 180 mm post is printed lengthwise with 16.971 mm of measured flat bed contact. Two slot mouths face up with 0.4 mm edge breaks. Nominal geometric wall thickness from slot floor to socket is 3.75 mm. Material between the bed corner and the nominal socket point is 5.30 mm away from the pin opening.
+PASS: Assembled CAD confirms 0.10 mm nominal clearance on the flat faces, axial floor relief on the lower peg, a top locator 0.50 mm below the rim plane, and direct plate contact at the top of the post. Insertion, pin blocking, keeper withdrawal and card probe checks pass. A 0.01 mm CAD penetration probe estimates 1,067 mm² of plate bearing area and 1,109 mm² at the base shoulder. These are geometry estimates.
+PASS: Mesh validity, bed orientation, STL/3MF agreement and five-component assembly STEP. Checked the actual emitted STL normals of the four full parts. No downward faces above the bed exceed a 45-degree overhang.
+PASS: All seven new 3MF parts dry-sliced with support disabled using the bundled OrcaSlicer U1 0.4 mm, 0.20 Quality, Snapmaker PETG and High Temp Plate presets. A 5 mm outer brim was used for the sideways post and its coupons. No generated support sections.
+PASS: Inspected external bridge paths at the socket and pin-bore closures. The longest external bridge extrusion was 2.30 mm on a socket and 2.14 mm at a pin bore. Internal infill bridges are present.
+PASS: U1 slicer estimates for post/base/pin/locator are 94.96/54.64/0.97/4.59 g, or 155.16 g per set. Estimates for lower post/base peg/pin coupons are 19.61/10.01/0.97 g. Upper coupon and locator estimate 19.51/4.59 g.
+PASS: A second dry slice used four walls and 1.0 mm top/bottom skins for each new part, still without support. Maximum external bridge extrusion was 4.73 mm at a recessed socket and 4.40 mm at the base pin bore. The estimate is 191.90 g per full set with these settings.
+PASS: Assembly and joint previews inspected. Independent read-only review confirmed the geometry, archive baseline, print orientation and support evidence.
+PENDING: Actual fit after cooling, long-post adhesion and straightness, keeper access, cardboard fit and full four-leg stability.
