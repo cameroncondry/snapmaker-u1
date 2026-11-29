@@ -1,0 +1,28 @@
+{
+  "0p00": {
+    "key_width_mm": 24.5,
+    "pin_shaft_mm": 4.8,
+    "inner_bore_mm": 4.8,
+    "housing_guide_mm": 5.1,
+    "upper_and_lower_bearing_area_mm2": [
+      619.15,
+      626.87
+    ],
+    "fitted_solids": 7,
+    "interference_free_pairs": 21,
+    "physical_pin_fit": "untested"
+  },
+  "0p10": {
+    "key_width_mm": 24.3,
+    "pin_shaft_mm": 4.6,
+    "inner_bore_mm": 4.8,
+    "housing_guide_mm": 5.1,
+    "upper_and_lower_bearing_area_mm2": [
+      619.15,
+      626.87
+    ],
+    "fitted_solids": 7,
+    "interference_free_pairs": 21,
+    "physical_pin_fit": "untested"
+  }
+}

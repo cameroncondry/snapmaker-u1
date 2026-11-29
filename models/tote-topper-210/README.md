@@ -1,6 +1,6 @@
 # Tote Topper 210
 
-[Current revision 10](revision-10/README.md) updates the replaceable plate locator for firmer retention. Compare both sizes on one printed plate.
+[Current revision 10 production set](revision-10/production/README.md) has a common leg and foot, reversible top key, separate bottom key and two pins. Start with 0.00 mm per face or select the 0.10 mm kit.
 
 | Version | Status |
 | --- | --- |
@@ -13,7 +13,7 @@
 | [Revision 07](revision-07/README.md) | Archived split leg with four cardboard channels and raised keys that need end supports. |
 | [Revision 08](revision-08/README.md) | Archived sideways post, separate keys and cross-pin. |
 | [Revision 09](revision-09/README.md) | Matching octagonal foot and post, 24 mm lower engagement and a one-sided detent. Physical fit pending. |
-| [Revision 10](revision-10/README.md) | The 0.10 mm plate fit released under an edge push. The new production locator uses 0.05 mm per plate face, with a 0.00 mm comparison. |
+| [Revision 10](revision-10/README.md) | Banded keys physically compared. Full-width 0.00 and 0.10 mm keys and matching pin sets now available. Production pin fit awaits a print. |
 
 The original diagnostic shims remain only in revisions 01 and 02. They measure loose rim clearance; they are not required assembly parts. The separate rounded-shim project in the model index is unrelated.
 
