@@ -1,0 +1,3 @@
+interface:
+  display_name: "FDM Design Review"
+  short_description: "Review printable CAD, joint fit, and sliced toolpaths"

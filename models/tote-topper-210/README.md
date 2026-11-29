@@ -1,6 +1,6 @@
 # Tote Topper 210
 
-[Current revision 08](revision-08/README.md) has two upward cardboard channels, a wider printing face, recessed post sockets, and separate upright keys. The plate geometry carries forward.
+[Current revision 09](revision-09/README.md) pairs an octagonal post with an 80 mm foot and a recessed removable pin. Start with the small joint coupons and one of the existing plates.
 
 | Version | Status |
 | --- | --- |
@@ -11,7 +11,8 @@
 | [Revision 05](revision-05/README.md) | User reports snug upside-down retention and no visible rim flex. Original 24.00 mm post key had slight play. |
 | [Revision 06](revision-06/README.md) | 24.30 mm key fit test in progress, with an upright one-piece leg. |
 | [Revision 07](revision-07/README.md) | Archived split leg with four cardboard channels and raised keys that need end supports. |
-| [Revision 08](revision-08/README.md) | Current design. Try the lower joint and cardboard, then the top locator with an existing plate. |
+| [Revision 08](revision-08/README.md) | Archived sideways post, separate keys and cross-pin. |
+| [Revision 09](revision-09/README.md) | Matching octagonal foot and post, 24 mm lower engagement and a one-sided detent. Physical fit pending. |
 
 The original diagnostic shims remain only in revisions 01 and 02. They measure loose rim clearance; they are not required assembly parts. The separate rounded-shim project in the model index is unrelated.
 

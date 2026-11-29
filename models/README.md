@@ -4,7 +4,7 @@ Models here may be printed on either machine when their dimensions and documente
 
 | Model | Current entry point | Status |
 | --- | --- | --- |
-| Tote Topper 210 | [Revision 08](tote-topper-210/revision-08/README.md) | Sideways post with two cardboard channels. Existing plates carry forward. Next are the fit coupons. |
+| Tote Topper 210 | [Revision 09](tote-topper-210/revision-09/README.md) | Octagonal side-printed post, 80 mm foot and removable flush pin. Start with the matching joint coupons and a printed plate. |
 | Tote baseline | [Revision 01](tote-topper-210/revision-01/README.md) | Original compact coupon passed user fit and manual strength checks; full assembly untested |
 | Poker deck box | [Instructions](poker-deck-box/README.md) | Moved unchanged |
 | EDC slide box 160 x 78 x 40 | [Instructions](edc-slide-box-160x78x40/README.md) | Moved unchanged; retains sibling poker-box helper |

@@ -1,0 +1,210 @@
+{
+  "u1": {
+    "01-post-side": {
+      "grams": 73.0,
+      "seconds": 8498,
+      "height_mm": 40.45,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 2.35,
+      "brim_centrelines_xy_mm": [
+        [
+          122.65,
+          148.35
+        ],
+        [
+          41.94,
+          230.06
+        ]
+      ],
+      "longest_bridge_tagged_move_spot_check": null
+    },
+    "02-foot": {
+      "grams": 28.27,
+      "seconds": 3882,
+      "height_mm": 49.05,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 2.27,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": null
+    },
+    "03-detent-pin": {
+      "grams": 0.86,
+      "seconds": 296,
+      "height_mm": 4.85,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 0.0,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": null
+    },
+    "04-plate-locator": {
+      "grams": 4.59,
+      "seconds": 998,
+      "height_mm": 19.45,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 0.0,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": null
+    },
+    "05-lower-post-coupon": {
+      "grams": 15.07,
+      "seconds": 2367,
+      "height_mm": 40.45,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 2.22,
+      "brim_centrelines_xy_mm": [
+        [
+          122.65,
+          148.35
+        ],
+        [
+          115.66,
+          156.06
+        ]
+      ],
+      "longest_bridge_tagged_move_spot_check": null
+    },
+    "06-foot-peg-coupon": {
+      "grams": 8.09,
+      "seconds": 1653,
+      "height_mm": 29.05,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 2.27,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": null
+    },
+    "07-upper-post-coupon": {
+      "grams": 11.47,
+      "seconds": 2118,
+      "height_mm": 40.45,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 2.2,
+      "brim_centrelines_xy_mm": [
+        [
+          122.65,
+          148.35
+        ],
+        [
+          120.16,
+          151.56
+        ]
+      ],
+      "longest_bridge_tagged_move_spot_check": null
+    }
+  },
+  "mini": {
+    "01-post-side": {
+      "grams": 71.48,
+      "seconds": 27920,
+      "height_mm": 40.54,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 178.34,
+      "brim_centrelines_xy_mm": [
+        [
+          16.12,
+          163.88
+        ],
+        [
+          16.12,
+          163.88
+        ]
+      ],
+      "longest_bridge_tagged_move_spot_check": {
+        "layer_z_mm": 28.54,
+        "straight_road_crossings": 71,
+        "longest_interval_mm": 2.59
+      }
+    },
+    "02-foot": {
+      "grams": 27.35,
+      "seconds": 10875,
+      "height_mm": 49.06,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 59.68,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": {
+        "layer_z_mm": 2.86,
+        "straight_road_crossings": 26,
+        "longest_interval_mm": 2.59
+      }
+    },
+    "03-detent-pin": {
+      "grams": 0.91,
+      "seconds": 487,
+      "height_mm": 4.78,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 4.28,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": null
+    },
+    "04-plate-locator": {
+      "grams": 4.35,
+      "seconds": 1796,
+      "height_mm": 19.54,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 29.64,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": {
+        "layer_z_mm": 18.82,
+        "straight_road_crossings": 14,
+        "longest_interval_mm": 2.59
+      }
+    },
+    "05-lower-post-coupon": {
+      "grams": 14.34,
+      "seconds": 6286,
+      "height_mm": 40.54,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 15.76,
+      "brim_centrelines_xy_mm": [
+        [
+          68.31,
+          111.69
+        ],
+        [
+          68.31,
+          111.69
+        ]
+      ],
+      "longest_bridge_tagged_move_spot_check": {
+        "layer_z_mm": 39.82,
+        "straight_road_crossings": 2,
+        "longest_interval_mm": 15.2
+      }
+    },
+    "06-foot-peg-coupon": {
+      "grams": 7.77,
+      "seconds": 3500,
+      "height_mm": 29.02,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 35.59,
+      "brim_centrelines_xy_mm": null,
+      "longest_bridge_tagged_move_spot_check": {
+        "layer_z_mm": 4.3,
+        "straight_road_crossings": 16,
+        "longest_interval_mm": 2.59
+      }
+    },
+    "07-upper-post-coupon": {
+      "grams": 10.91,
+      "seconds": 4825,
+      "height_mm": 40.54,
+      "generated_support": false,
+      "max_bridge_tagged_move_chord_mm": 15.76,
+      "brim_centrelines_xy_mm": [
+        [
+          71.49,
+          108.51
+        ],
+        [
+          71.49,
+          108.51
+        ]
+      ],
+      "longest_bridge_tagged_move_spot_check": {
+        "layer_z_mm": 39.82,
+        "straight_road_crossings": 1,
+        "longest_interval_mm": 15.36
+      }
+    }
+  }
+}
