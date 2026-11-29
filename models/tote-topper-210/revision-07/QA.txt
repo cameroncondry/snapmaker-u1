@@ -1,0 +1,9 @@
+Revision 07 acceptance record
+PASS: All 133 archived files match their previous SHA256 hashes. The revision 06 plate and compact rim test exports are copied byte-for-byte. The new post's upper 10 mm matches the prior full leg by CAD subtraction.
+PASS: The four printed grooves accept the modeled 3.49 mm probe at nearly 6 mm of capture, reject wider and deeper probes, and have a clear approach from the top of the post.
+PASS: The base plug inserts and seats with 0.10 mm perpendicular clearance on the eight faces. The installed cross-pin blocks post lift. A modeled 1.75 mm keeper clears in its installed position and engages the base during pin withdrawal.
+PASS: Valid connected bed-seated STL meshes, matching 3MF geometry, and valid four-component STEP with no positive-volume assembly interference.
+PASS: U1 0.4 mm offline slices using bundled 0.20 Quality, Snapmaker PETG and High Temp Plate. Normal auto, build-plate-only support at a 25-degree threshold plus a 5 mm outer brim generated support at the full post's raised ends. The 35-degree diagnostic also produced support along the grooves. Both fit testers generated end support at 25 degrees. Base, base coupon and pin generated no support. The full post and base have short external bridge regions.
+PASS: Slicer estimates for 02A, 02B and 02C are 15.17 g, 17.09 g and 11.33 g. Estimates for one full post, base and pin are 105.26 g, 52.18 g and 1.08 g, or 158.52 g per set.
+PASS: Assembly, joint, and post-groove views inspected. Independent read-only review checked the archived hashes, mesh dimensions and integrity, previews, and diagnostic toolpaths.
+PENDING: Physical top-key fit after side-print support removal, bottom key/pin/keeper fit, cardboard fit and full four-leg stability.

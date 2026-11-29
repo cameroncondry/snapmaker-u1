@@ -1,0 +1,147 @@
+{
+  "02A-post-top-fit-test-side": {
+    "bounds_mm": [
+      [
+        -183.0,
+        -1.9913780689239502,
+        1.0000000116860974e-07
+      ],
+      [
+        -156.0,
+        55.99137878417969,
+        57.982757568359375
+      ]
+    ],
+    "size_mm": [
+      27.0,
+      57.98275685310364,
+      57.982757468359374
+    ],
+    "solid_volume_mm3": 36111.5150700312,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "02B-post-bottom-and-card-test-side": {
+    "bounds_mm": [
+      [
+        -14.0,
+        -1.9913780689239502,
+        0.0
+      ],
+      [
+        16.700000762939453,
+        55.99137878417969,
+        57.982757568359375
+      ]
+    ],
+    "size_mm": [
+      30.700000762939453,
+      57.98275685310364,
+      57.982757568359375
+    ],
+    "solid_volume_mm3": 37455.99169230062,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "02C-base-socket-fit-test": {
+    "bounds_mm": [
+      [
+        -2.0,
+        9.0,
+        0.0
+      ],
+      [
+        56.0,
+        45.0,
+        16.0
+      ]
+    ],
+    "size_mm": [
+      58.0,
+      36.0,
+      16.0
+    ],
+    "solid_volume_mm3": 20864.527600007135,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "03A-post-side-U1": {
+    "bounds_mm": [
+      [
+        -183.0,
+        -1.9913780689239502,
+        9.999997985232767e-08
+      ],
+      [
+        16.700000762939453,
+        55.99137878417969,
+        57.982757568359375
+      ]
+    ],
+    "size_mm": [
+      199.70000076293945,
+      57.98275685310364,
+      57.982757468359395
+    ],
+    "solid_volume_mm3": 333995.5117907836,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "03B-base-upright": {
+    "bounds_mm": [
+      [
+        -28.0,
+        -28.0,
+        -8.104628079763643e-15
+      ],
+      [
+        82.0,
+        82.0,
+        25.0
+      ]
+    ],
+    "size_mm": [
+      110.0,
+      110.0,
+      25.000000000000007
+    ],
+    "solid_volume_mm3": 125550.05447095058,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "03C-lock-pin": {
+    "bounds_mm": [
+      [
+        -33.0,
+        -4.0,
+        0.0
+      ],
+      [
+        35.0,
+        4.0,
+        4.0
+      ]
+    ],
+    "size_mm": [
+      68.0,
+      8.0,
+      4.0
+    ],
+    "solid_volume_mm3": 1134.6886441738761,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "assembly": {
+    "rim_seating_height_mm": 210.0,
+    "top_and_bottom_key_mm": 24.3,
+    "socket_mm": 24.5,
+    "key_clearance_per_face_mm": 0.1,
+    "base_plug_engagement_mm": 14.7,
+    "card_slot_width_mm": 3.5,
+    "flat_card_capture_depth_mm": 6.0,
+    "pin_across_flats_mm": 4.0,
+    "pin_bore_across_flats_mm": 4.2,
+    "pin_keeper_hole_mm": 2.1,
+    "physical_fit_and_stability_verified": false
+  }
+}

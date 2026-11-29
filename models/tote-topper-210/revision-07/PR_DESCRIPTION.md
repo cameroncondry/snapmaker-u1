@@ -1,0 +1,3 @@
+Revision 07 splits the Tote Topper leg into a side-printed post and an upright foot and pyramid. The post adds four 3.5 mm wide, 6 mm deep channels for thin corrugated cardboard. A removable cross-pin and a filament keeper retain the post in the base. The rim seat remains 210 mm and the plate and upper key geometry carry forward.
+
+The matching small coupons test both ends of the post, the base socket and the cardboard fit. Digital checks cover insertion, clearance, card entry, pin retention and export geometry. The U1 diagnostic scopes support to the raised post ends at a 25-degree threshold. Physical fit and assembly tests are next.
