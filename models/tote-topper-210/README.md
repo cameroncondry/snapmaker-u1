@@ -1,6 +1,6 @@
 # Tote Topper 210
 
-[Current revision 09](revision-09/README.md) pairs an octagonal post with an 80 mm foot and a recessed removable pin. Start with the small joint coupons and one of the existing plates.
+[Current revision 10](revision-10/README.md) updates the replaceable plate locator for firmer retention. Compare both sizes on one printed plate.
 
 | Version | Status |
 | --- | --- |
@@ -13,6 +13,7 @@
 | [Revision 07](revision-07/README.md) | Archived split leg with four cardboard channels and raised keys that need end supports. |
 | [Revision 08](revision-08/README.md) | Archived sideways post, separate keys and cross-pin. |
 | [Revision 09](revision-09/README.md) | Matching octagonal foot and post, 24 mm lower engagement and a one-sided detent. Physical fit pending. |
+| [Revision 10](revision-10/README.md) | The 0.10 mm plate fit released under an edge push. The new production locator uses 0.05 mm per plate face, with a 0.00 mm comparison. |
 
 The original diagnostic shims remain only in revisions 01 and 02. They measure loose rim clearance; they are not required assembly parts. The separate rounded-shim project in the model index is unrelated.
 
