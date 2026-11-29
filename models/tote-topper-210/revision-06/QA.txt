@@ -1,0 +1,9 @@
+Revision 06 acceptance record
+PASS: 111 archived files retain their baseline SHA256 hashes.
+PASS: Revision 05 and 06 plate and compact rim test STL files are byte-identical. All corresponding 3MF members match.
+PASS: CAD verifies 0.10 mm normal clearance in all eight directions, straight insertion without interference, and preservation of the full leg below the shoulder.
+PASS: The test is the top 10 mm of the full leg. Measured mesh is 32 x 32 x 10 mm, with the identical 24.30 mm key and actual shoulder.
+PASS: Valid CAD solids, bed-seated watertight meshes, STL/3MF geometry agreement and STEP assembly volume agreement.
+PASS: OrcaSlicer offline using bundled Snapmaker U1 0.4 mm, 0.20 Quality and Snapmaker PETG presets with supports off. The test and full leg have no external bridge or support sections. Both have internal infill bridges. Slicer estimates: 4.09 g for the test, 8.66 g for the previous shelf test and 103.21 g for one full leg. These are estimates for the diagnostic profile.
+PASS: Model render inspection covers the test, full assembly and preserved plate. Separate read-only review verified the CAD checks and the generated meshes and toolpaths.
+PENDING: Physical revision 06 key fit, full-leg stiffness and four-leg stability. Only the revision 05 plate's rim fit has been physically confirmed in this version pair.
