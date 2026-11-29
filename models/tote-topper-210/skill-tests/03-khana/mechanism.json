@@ -1,0 +1,375 @@
+{
+  "schema_version": "0.21",
+  "status": "ok",
+  "error": null,
+  "hint": null,
+  "selection": null,
+  "skipped_counts": {
+    "absent_part": 0,
+    "absent_joint": 0,
+    "out_of_phase": 0
+  },
+  "motions": [],
+  "parts": {
+    "plate": {
+      "bbox": {
+        "min": [
+          -11.391307355314217,
+          -11.391307355314217,
+          204.9999999
+        ],
+        "max": [
+          90.5000000000012,
+          90.50000000000294,
+          222.0
+        ]
+      },
+      "volume_mm3": 49508.977067452055,
+      "surface_area_mm2": 20413.691761539365,
+      "center_of_mass_mm": [
+        34.60534111697544,
+        34.60534111697453,
+        209.19299149870338
+      ],
+      "is_valid": true,
+      "face_count": 112,
+      "edge_count": 286,
+      "vertex_count": 176,
+      "solid_count": 1
+    },
+    "post": {
+      "bbox": {
+        "min": [
+          4.999999999999999,
+          4.999999999999997,
+          24.99999999999972
+        ],
+        "max": [
+          49.0,
+          49.0,
+          205.0000000000002
+        ]
+      },
+      "volume_mm3": 297095.4004497174,
+      "surface_area_mm2": 40559.3160795269,
+      "center_of_mass_mm": [
+        27.382111687082176,
+        27.38211168708214,
+        116.43426099856056
+      ],
+      "is_valid": true,
+      "face_count": 60,
+      "edge_count": 154,
+      "vertex_count": 96,
+      "solid_count": 1
+    },
+    "base": {
+      "bbox": {
+        "min": [
+          -28.00000000000182,
+          -28.000000000000004,
+          -9.912324174460445e-13
+        ],
+        "max": [
+          82.00000000000182,
+          82.0000000000003,
+          49.00000000000016
+        ]
+      },
+      "volume_mm3": 146135.76701433252,
+      "surface_area_mm2": 30727.416913460485,
+      "center_of_mass_mm": [
+        27.200233321369414,
+        27.20023332136855,
+        10.519379431365067
+      ],
+      "is_valid": true,
+      "face_count": 58,
+      "edge_count": 144,
+      "vertex_count": 88,
+      "solid_count": 1
+    },
+    "pin": {
+      "bbox": {
+        "min": [
+          5.208116907963,
+          5.2081169079629,
+          28.257359312880492
+        ],
+        "max": [
+          51.83954903232561,
+          51.83954903232561,
+          36.74264068712
+        ]
+      },
+      "volume_mm3": 1003.8029097309548,
+      "surface_area_mm2": 1061.0259500040547,
+      "center_of_mass_mm": [
+        27.57969762129762,
+        27.579697621297385,
+        32.49999999999962
+      ],
+      "is_valid": true,
+      "face_count": 19,
+      "edge_count": 47,
+      "vertex_count": 30,
+      "solid_count": 1
+    },
+    "locator": {
+      "bbox": {
+        "min": [
+          14.85,
+          14.849999999996816,
+          189.99999999999613
+        ],
+        "max": [
+          39.15,
+          39.15000000000318,
+          209.50000000000014
+        ]
+      },
+      "volume_mm3": 11321.745674076317,
+      "surface_area_mm2": 2908.7867787232144,
+      "center_of_mass_mm": [
+        26.999999999999996,
+        26.999999999999996,
+        199.74999999999991
+      ],
+      "is_valid": true,
+      "face_count": 26,
+      "edge_count": 56,
+      "vertex_count": 32,
+      "solid_count": 1
+    }
+  },
+  "interferences": [],
+  "assertions": [
+    {
+      "name": "no_interference:plate/post",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:plate/base",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:plate/pin",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:plate/locator",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:post/base",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:post/pin",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:post/locator",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:base/pin",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:base/locator",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "no_interference:pin/locator",
+      "passed": true,
+      "detail": null,
+      "value": null,
+      "measured": null,
+      "witness_mm": null,
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "distance:post/plate<=0.001",
+      "passed": true,
+      "detail": null,
+      "value": 0.0,
+      "measured": null,
+      "witness_mm": [
+        [
+          43.792893218813,
+          48.5,
+          205.0
+        ],
+        [
+          43.792893218813,
+          48.5,
+          205.0
+        ]
+      ],
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    },
+    {
+      "name": "distance:post/base<=0.001",
+      "passed": true,
+      "detail": null,
+      "value": 0.0,
+      "measured": null,
+      "witness_mm": [
+        [
+          17.207106781187,
+          5.5,
+          25.0
+        ],
+        [
+          17.207106781187,
+          5.5,
+          25.0
+        ]
+      ],
+      "waived": null,
+      "skipped": null,
+      "poses": {
+        "evaluated": 1,
+        "distinct": 1,
+        "in_phase": 1,
+        "failed": 0
+      },
+      "worst_at": null
+    }
+  ],
+  "warnings": []
+}
