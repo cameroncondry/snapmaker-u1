@@ -1,0 +1,32 @@
+{
+  "0p00": {
+    "assembled_pairs": 28,
+    "pin_locations": 3,
+    "continuous_pusher_stroke_mm": 27.0,
+    "relaxed_tip_contact_mm2": [
+      3.92,
+      3.92
+    ],
+    "legacy_tip_contact_mm2": [
+      3.92,
+      3.92
+    ],
+    "key_reversal": true,
+    "printed_release_force": "unmeasured"
+  },
+  "0p10": {
+    "assembled_pairs": 28,
+    "pin_locations": 3,
+    "continuous_pusher_stroke_mm": 27.0,
+    "relaxed_tip_contact_mm2": [
+      3.92,
+      3.92
+    ],
+    "legacy_tip_contact_mm2": [
+      3.92,
+      3.92
+    ],
+    "key_reversal": true,
+    "printed_release_force": "unmeasured"
+  }
+}

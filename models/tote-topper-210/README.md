@@ -1,6 +1,6 @@
 # Tote Topper 210
 
-[Current revision 11 production set](revision-11/README.md) adds a removable pin through the top of the leg and the reversible top key. Start with the foot, bottom key and one pin.
+[Revision 12 keys, pins and push-out tool](revision-12/README.md) fit the [revision 11 leg, foot, coupons and existing plates](revision-11/README.md#print-files).
 
 | Version | Status |
 | --- | --- |
@@ -15,6 +15,7 @@
 | [Revision 09](revision-09/README.md) | Matching octagonal foot and post, 24 mm lower engagement and a one-sided detent. Physical fit pending. |
 | [Revision 10](revision-10/README.md) | Banded keys physically compared. Full-width 0.00 and 0.10 mm keys and matching pin sets now available. Production pin fit awaits a print. |
 | [Revision 11](revision-11/README.md) | Full set with a third identical pin in the upper leg. Both fit kits accept existing plates and lower parts. |
+| [Revision 12](revision-12/README.md) | Larger key lead-ins, gradual pin release ramps and one shared push-out tool. |
 
 The original diagnostic shims remain only in revisions 01 and 02. They measure loose rim clearance; they are not required assembly parts. The separate rounded-shim project in the model index is unrelated.
 
