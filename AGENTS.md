@@ -5,6 +5,7 @@
 - Read the relevant files and current tool documentation. Check the worktree yourself. Start each shell command with a one-line comment explaining its purpose. Run `date` before reporting or calculating times.
 - Start each request with a read-only plan. List the intended local commits, the acceptance criteria and a check for each. The maintainer or their named reviewer approves the plan and can skip or reorder steps. Keep reviews read-only. Change these instructions only at the maintainer's request.
 - Keep the approved work in the same conversation. At checkpoints, report what passed, what comes next and any decision needed. Continue within scope. Ask before expanding scope. Challenge assumptions with evidence and give the smallest correction for a failed check.
+- If you or a tool would add an unrequested credit or note to work in the maintainer's name, show the maintainer the exact text and get approval before adding it.
 
 ## Protect the checkout and printer
 
