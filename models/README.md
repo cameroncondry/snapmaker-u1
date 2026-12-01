@@ -4,8 +4,7 @@ Models here may be printed on either machine when their dimensions and documente
 
 | Model | Current entry point | Status |
 | --- | --- | --- |
-| Tote Topper 210 | [Revision 12 keys, pins and pusher](tote-topper-210/revision-12/README.md) · [Revision 11 common parts](tote-topper-210/revision-11/README.md#print-files) | Two fit kits and a shared push-out tool. |
-| Tote baseline | [Revision 01](tote-topper-210/revision-01/README.md) | Original compact coupon passed user fit and manual strength checks; full assembly untested |
+| Tote Topper 210 | [Production versions](tote-topper/README.md) | Complete files by hardware generation. |
 | Poker deck box | [Instructions](poker-deck-box/README.md) | Moved unchanged |
 | EDC slide box 160 x 78 x 40 | [Instructions](edc-slide-box-160x78x40/README.md) | Moved unchanged; retains sibling poker-box helper |
 | Pocket pill box | [Instructions](pocket-pill-box/README.md) | Existing project, unchanged |
@@ -14,8 +13,8 @@ Models here may be printed on either machine when their dimensions and documente
 
 ## Rolling print queue
 
-Follow the [revision 12 print queue](tote-topper-210/revision-12/README.md#rolling-print-queue), starting with the 0.10 mm comparison and the push-out tool.
+Use the [Tote Topper release index](tote-topper/README.md) to select the matching housing and hardware.
 
 U1 gift queue: Evaria Mini Dumpling prototype if still pending, then the rest of the batch after the switch and lid fit.
 
-The [clicker file index](tote-topper-210/clicker-file-index.html) lists existing downloads. No prints are started by these files. Completed: original compact rim coupon; user reports nearly perfect fit, slight rotational play and no break during manual testing.
+The [clicker file index](clicker-file-index.html) lists existing downloads. No prints are started by these files. Completed: original compact rim coupon; user reports nearly perfect fit, slight rotational play and no break during manual testing.
