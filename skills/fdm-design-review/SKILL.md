@@ -27,6 +27,8 @@ Use project-specific values where established. Apply the PETG screens below in p
 
 ## Verify the delivered part
 
+- **Check scale on import.** Record how you know the source units. If they're unknown, check a feature against a known physical dimension before rescaling. Reopen the export and measure that same feature again.
+- **Keep the pieces that belong.** Before cleaning up an imported mesh, identify the disconnected pieces the design needs. Reopen the cleaned export and make sure each one is still there, including small inserts, markings or separate shells.
 - **Geometry.** Reimport the exports. Check units, dimensions, intended solid count, watertight meshes and agreement with CAD. Inspect the underside and section the working joint. Repeat the same measurements across revisions.
 - **Toolpaths.** Compare revisions at the same machine, nozzle, material and process settings. Use the owner's slice when they handle slicing. Flag unavailable checks. Verify emitted height, bed contact and footprint including brim or skirt. Inspect where each island starts, closing roofs, thin walls and support settings versus actual support extrusion. Record shell, skin and infill for stiffness comparisons.
 
