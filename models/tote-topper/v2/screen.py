@@ -13,7 +13,7 @@ WORK = OUT.parents[2] / ".tmp/tote-release"
 def main():
     result = {}
     names = sorted(p.stem for p in (WORK / "v2-steps").glob("*.step"))
-    assert len(names) == 15, names
+    assert len(names) == 16, names
     for name in names:
         try:
             inspect(

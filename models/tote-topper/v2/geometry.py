@@ -6,13 +6,16 @@ import cadquery as cq
 SEAT = 210.0
 SLAB = 3.6
 GROUP = 25.2
+RIM_GUIDE = 15.0
+PLATE_HEIGHT = SLAB + RIM_GUIDE
 HALF = GROUP / 2
-PIN_Z = HALF / 2
+PIN_Z = 7.2
+GROOVE_DEPTH = 3.4
 POST = 34.8
 KEY = 16.0
 LENGTH = SEAT - SLAB - GROUP
 CENTER = 35.0
-PANEL = 27.0 - CENTER
+PANEL = -3.5
 PANELS = {"amazon": (2.75, 3.0), "spool": (1.75, 2.0)}
 FITS = {"snug": 0.10, "loose": 0.20}
 TOOL_W = 3.5
@@ -46,40 +49,6 @@ def relieved_solid(points, h, z=0, bevel=0.35):
     return prism(points, h, z).edges("#Z").chamfer(bevel)
 
 
-def rail_body(width, height, z=0, bevel=0.35, vent_stop=False):
-    # Both groove floors lie on the outside of the continuous octagonal core.
-    # The broad common back joins the solid face behind the finger roots.
-    r = POST / 2
-    h = width / 2
-    reach = 3.8
-    side = [
-        (r - 4, -h - 5.4),
-        (r - 0.4, -h - 5.4),
-        (r + reach, -h - 3.6),
-        (r + reach, -h - 0.45),
-        (r + reach - 0.45, -h),
-        (r + 0.45, -h),
-        (r, -h + 0.45),
-    ]
-    face = side + [(x, -y) for x, y in reversed(side)]
-    if vent_stop:
-        face = [
-            (r - 4, -h - 5.4),
-            (r - 0.4, -h - 5.4),
-            (r + reach, -h - 3.6),
-            (r + reach, h + 3.6),
-            (r - 0.4, h + 5.4),
-            (r - 4, h + 5.4),
-        ]
-    a = [(x, y + PANEL) for x, y in face]
-    part = (
-        prism(octagon(POST), height, z)
-        .union(prism(a, height, z))
-        .union(prism([(y, x) for x, y in a], height, z))
-    )
-    return part.edges("#Z").chamfer(bevel)
-
-
 def key_wire(width, vault=False):
     # Broader faces at the two pin mouths avoid small breakout wedges.
     r = width / 2
@@ -103,12 +72,31 @@ def socket(z, up, vault=False):
     return key_loft(stations, vault)
 
 
-def bore(stations, z):
+def bore(stations, z, vertical=False, key_port=False):
     # Vertical side flats define detent width. Sloping roofs print upright.
     rings = []
     for x, w, r in stations:
         a = w / 2
-        shape = [(-a, -r + a), (0, -r), (a, -r + a), (a, r - a), (0, r), (-a, r - a)]
+        floor = -1.96 if key_port else -2.02
+        # The leg prints with this bore along build Z. Its square guide can
+        # therefore have two flat lands and work identically at either end.
+        if vertical:
+            shape = [(-a, floor), (a, floor), (a, -floor), (-a, -floor)]
+        elif key_port:
+            # Short flat crown preserves the end wall of the upright key.
+            # The narrowing shoulders are 45 degrees; only the crown bridges.
+            crown = 3.05
+            half_bridge = r - crown
+            shape = [
+                (-a, floor),
+                (a, floor),
+                (a, r - a),
+                (half_bridge, crown),
+                (-half_bridge, crown),
+                (-a, r - a),
+            ]
+        else:
+            shape = [(-a, floor), (a, floor), (a, r - a), (0, r), (-a, r - a)]
         rings.append(
             cq.Workplane("YZ").workplane(offset=x).polyline(shape).close().val()
         )
@@ -119,21 +107,22 @@ def frame(part, z):
     return part.rotate((0, 0, 0), (0, 0, 1), 225).translate((0, 0, z))
 
 
-def guide(z):
+def guide(z, vertical=False):
     # Fixed pass-through accommodates the largest relaxed centre detent.
     h = POST / 2
     return bore(
         [
-            (-h - 2, 6.65, 4.74),
-            (-h, 6.65, 4.74),
-            (-h + 0.35, 6.50, 4.72),
-            (-h + 1.65, 6.50, 4.72),
+            (-h - 2, 6.95, 5.12),
+            (-h, 6.95, 5.12),
+            (-h + 0.35, 6.70, 5.06),
+            (-h + 1.65, 6.70, 5.06),
             (-h + 1.65 + 0.01, 5.65, 4.34),
             (h - 0.35, 5.65, 4.34),
             (h, 6.00, 4.69),
             (h + 2, 6.00, 4.69),
         ],
         z,
+        vertical,
     )
 
 
@@ -142,7 +131,7 @@ def key(gap):
     k = key_loft(
         [(0, width - 1.8), (0.9, width), (GROUP - 0.9, width), (GROUP, width - 1.8)]
     )
-    for z in (PIN_Z, GROUP - PIN_Z):
+    for z in (HALF - PIN_Z, HALF + PIN_Z):
         k = k.cut(
             bore(
                 [
@@ -154,12 +143,13 @@ def key(gap):
                     (10, 4.8, 4.35),
                 ],
                 z,
+                key_port=True,
             )
         )
     return k
 
 
-def pin(gap):
+def pin(gap, slit_width=1.14):
     a = 2.4 - gap
     side = [
         (-17.4, 2.88),
@@ -175,16 +165,17 @@ def pin(gap):
     ]
     p = relieved_solid(side + [(x, -y) for x, y in reversed(side)], SLAB, bevel=0.23)
     root = -13.6
+    half_slit = slit_width / 2
     slit = prism(
         [
-            (root, -0.57),
-            (-1, -0.57),
+            (root, -half_slit),
+            (-1, -half_slit),
             (17.6, -0.65),
             (18, -0.65),
             (18, 0.65),
             (17.6, 0.65),
-            (-1, 0.57),
-            (root, 0.57),
+            (-1, half_slit),
+            (root, half_slit),
         ],
         SLAB,
     )
@@ -208,12 +199,12 @@ def pusher():
 
 
 def leg(width, h=LENGTH, coupon=False):
-    # Keep a continuous section behind both guides. The slicer fills the middle
-    # at the owner's density without adding perimeters around a hollow core.
-    shell = rail_body(width, h, bevel=0.4)
-    shell = shell.cut(socket(0, True, True)).cut(guide(PIN_Z))
+    shell = octloft(
+        [(0, POST - 0.7), (0.35, POST), (h - 0.35, POST), (h, POST - 0.7)]
+    ).cut(gap_cut(width, h, 0))
+    shell = shell.cut(socket(0, True, True)).cut(guide(PIN_Z, True))
     if not coupon:
-        shell = shell.cut(socket(h, False, True)).cut(guide(h - PIN_Z))
+        shell = shell.cut(socket(h, False, True)).cut(guide(h - PIN_Z, True))
     return shell
 
 
@@ -225,12 +216,16 @@ def side_print(s):
 def gap_cut(width, height, z):
     # Cut matching, open-ended tracks into the flared pedestal or through the plate.
     a = width / 2
-    r = POST / 2
+    r = POST / 2 - GROOVE_DEPTH
     p = [
         (r, PANEL - a + 0.45),
         (r + 0.45, PANEL - a),
-        (90, PANEL - a),
-        (90, PANEL + a),
+        (POST / 2 - 0.35, PANEL - a),
+        (POST / 2, PANEL - a - 0.35),
+        (90, PANEL - a - 0.35),
+        (90, PANEL + a + 0.35),
+        (POST / 2, PANEL + a + 0.35),
+        (POST / 2 - 0.35, PANEL + a),
         (r + 0.45, PANEL + a),
         (r, PANEL + a - 0.45),
     ]
@@ -256,12 +251,7 @@ def foot(width=None):
     tower = octloft(
         [(SLAB - 0.1, 50), (12, POST), (GROUP - 0.4, POST), (GROUP, POST - 0.8)]
     )
-    # One vent foot supports either stock width. The optional version retains
-    # parallel slot walls to the sole over the entire height of the pedestal.
-    tracks = rail_body(
-        3.0 if width is None else width, GROUP - SLAB + 0.1, SLAB - 0.1, vent_stop=True
-    )
-    body = sole.union(tower).union(tracks)
+    body = sole.union(tower)
     if width is not None:
         body = body.cut(gap_cut(width, GROUP, SLAB))
     return body.cut(socket(GROUP, False)).cut(guide(GROUP - PIN_Z))
@@ -269,9 +259,10 @@ def foot(width=None):
 
 def plate():
     # Original 15.4 mm rim channel and 30 mm straight arms in tote coordinates.
-    low = -11.4
+    toe = -10.9
+    low = toe - 0.5
     high = 90.5
-    diagonal = 118.0 - high
+    diagonal = 90 + 15.4 - toe + sqrt(2) * 0.5 - high
     outline = [
         (low + 2, low),
         (high - 2, low),
@@ -285,13 +276,14 @@ def plate():
     deck = relieved_solid(outline, SLAB, bevel=0.5)
     arms = []
     profile = [
-        (-9.2, SLAB - 0.25),
+        (toe - 0.125, SLAB - 0.25),
         (0, SLAB - 0.25),
         (0, SLAB + 13),
         (-2, SLAB + 15),
         (-5.5, SLAB + 15),
         (-6, SLAB + 14.5),
-        (-6, SLAB + 11),
+        (-6, SLAB + 12),
+        (toe + 4.8, SLAB + 9.6),
     ]
     for points in (profile, [(15.4 - x, z) for x, z in profile]):
         arm = (
@@ -301,22 +293,47 @@ def plate():
             .extrude(30)
             .translate((0, 90, 0))
         )
-        arm = arm.faces(">Y or <Y").edges().chamfer(0.35)
+        ends = [
+            e
+            for e in arm.edges().vals()
+            if e.BoundingBox().ylen < 1e-6
+            and e.BoundingBox().zlen > 6
+            and e.BoundingBox().xlen > 2
+        ]
+        arm = arm.newObject(ends).chamfer(0.5)
+        ends = [
+            e
+            for e in arm.edges().vals()
+            if abs(e.Center().z - SLAB - 15) < 1e-6 and e.BoundingBox().ylen < 1e-6
+        ]
+        arm = arm.newObject(ends).chamfer(0.4)
         arms.append(arm)
     guides = arms[0].union(arms[1])
+    for y, direction in ((60, 1), (90, -1)):
+        for x, outward in ((0, -1), (15.4, 1)):
+            guides = guides.cut(
+                prism([(x, y), (x + outward, y), (x, y + 2 * direction)], 16, SLAB)
+            )
+    footprint = (
+        cq.Workplane("XY")
+        .add(deck.faces(">Z").val().outerWire().translate((0, 0, -1)))
+        .toPending()
+        .extrude(30)
+    )
+    guides = guides.intersect(footprint)
     deck = deck.union(guides).union(
         guides.rotate((0, 0, 0), (0, 0, 1), 90).mirror("YZ")
     )
     deck = deck.translate((-CENTER, -CENTER, 0))
-    boss = octloft(
-        [
-            (0, POST),
-            (12.6, POST),
-            (18.6, POST - 12),
-            (GROUP - 0.4, POST - 12),
-            (GROUP, POST - 12.8),
-        ]
+    # Leave both diagonal pin-bearing cheeks at full span. Trim the four
+    # side faces to reduce bulk, then taper once directly to the stack plane.
+    boss = octloft([(0, POST), (14.05, POST), (PLATE_HEIGHT, POST - 10.4)])
+    trim = relieved_solid(
+        [(-16.45, -16.45), (16.45, -16.45), (16.45, 16.45), (-16.45, 16.45)],
+        PLATE_HEIGHT,
+        bevel=0.35,
     )
+    boss = boss.intersect(trim)
     s = deck.union(boss).cut(guide(PIN_Z)).cut(socket(0, True))
     # A shoulder centers the protruding key. The through opening eliminates the
     # roof above a blind pocket when the plate is printed right side up.
@@ -326,12 +343,11 @@ def plate():
                 (HALF + 0.15, KEY),
                 (HALF + 0.20, KEY),
                 (HALF + 1.30, KEY - 2.2),
-                (GROUP + 0.1, KEY - 2.2),
+                (PLATE_HEIGHT + 0.1, KEY - 2.2),
             ]
         )
     )
-    # Clear the panel top across either stock thickness up to the original rim seat.
-    return s.cut(gap_cut(3.15, SLAB + 0.05, -0.025))
+    return s
 
 
 def gauge(nominal):

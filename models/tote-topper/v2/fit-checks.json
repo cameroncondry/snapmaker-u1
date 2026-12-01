@@ -1,61 +1,168 @@
 {
-  "print_packages": 17,
+  "print_packages": 18,
   "families": {
     "amazon-vent-snug": {
       "gap_mm": 25.2,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.71,
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.807,
+      "tabletop_margin_mm": 5.81,
       "assembly_pairs": 36
     },
     "amazon-vent-loose": {
       "gap_mm": 25.2,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.61,
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.807,
+      "tabletop_margin_mm": 5.71,
       "assembly_pairs": 36
     },
     "amazon-low-snug": {
       "gap_mm": 3.6,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.71,
-      "assembly_pairs": 36
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.807,
+      "tabletop_margin_mm": 5.81,
+      "assembly_pairs": 36,
+      "pin_free_travel_mm": {
+        "foot18.0": {
+          "vertical": [
+            0.164,
+            0.375
+          ],
+          "side": [
+            0.102,
+            0.102
+          ]
+        },
+        "post32.4": {
+          "vertical": [
+            0.164,
+            0.227
+          ],
+          "side": [
+            0.102,
+            0.102
+          ]
+        },
+        "post199.20000000000002": {
+          "vertical": [
+            0.164,
+            0.227
+          ],
+          "side": [
+            0.102,
+            0.102
+          ]
+        },
+        "plate213.6": {
+          "vertical": [
+            0.164,
+            0.375
+          ],
+          "side": [
+            0.102,
+            0.102
+          ]
+        }
+      }
     },
     "amazon-low-loose": {
       "gap_mm": 3.6,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.61,
-      "assembly_pairs": 36
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.807,
+      "tabletop_margin_mm": 5.71,
+      "assembly_pairs": 36,
+      "pin_free_travel_mm": {
+        "foot18.0": {
+          "vertical": [
+            0.164,
+            0.375
+          ],
+          "side": [
+            0.203,
+            0.203
+          ]
+        },
+        "post32.4": {
+          "vertical": [
+            0.164,
+            0.227
+          ],
+          "side": [
+            0.203,
+            0.203
+          ]
+        },
+        "post199.20000000000002": {
+          "vertical": [
+            0.164,
+            0.227
+          ],
+          "side": [
+            0.203,
+            0.203
+          ]
+        },
+        "plate213.6": {
+          "vertical": [
+            0.164,
+            0.375
+          ],
+          "side": [
+            0.203,
+            0.203
+          ]
+        }
+      }
     },
     "spool-vent-snug": {
       "gap_mm": 25.2,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.71,
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.16,
+      "tabletop_margin_mm": 5.81,
       "assembly_pairs": 36
     },
     "spool-vent-loose": {
       "gap_mm": 25.2,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.61,
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.16,
+      "tabletop_margin_mm": 5.71,
       "assembly_pairs": 36
     },
     "spool-low-snug": {
       "gap_mm": 3.6,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.71,
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.16,
+      "tabletop_margin_mm": 5.81,
       "assembly_pairs": 36
     },
     "spool-low-loose": {
       "gap_mm": 3.6,
-      "panel_top_mm": 210.0,
-      "tested_groove_backing_mm": 7.35,
-      "tabletop_margin_mm": 5.61,
+      "panel_top_mm": 206.4,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.16,
+      "tabletop_margin_mm": 5.71,
       "assembly_pairs": 36
     }
+  },
+  "stack": {
+    "height_mm": 18.6,
+    "two_plates_mm": 37.2,
+    "contact_patches": 5,
+    "contact_area_mm2": 682.55,
+    "centroid_margin_mm": 12.3
   }
 }

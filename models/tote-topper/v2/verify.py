@@ -98,13 +98,32 @@ def packages():
             assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
             assert isclose(m.volume, vol(p), rel_tol=0.0003)
         count += 1
-    assert count == 17
+    assert count == 18
     return count
 
 
 def main():
     report = {"print_packages": packages(), "families": {}}
     plate = g.plate()
+    assert abs(plate.val().BoundingBox().zmax - g.PLATE_HEIGHT) < 0.001
+    stacked = plate.translate((0, 0, g.PLATE_HEIGHT))
+    assert overlap(plate, stacked) < 1e-6
+    contact = plate.intersect(stacked.translate((0, 0, -0.01)))
+    pads = contact.solids().vals()
+    assert len(pads) >= 5 and vol(contact) / 0.01 > 200
+    from scipy.spatial import ConvexHull
+
+    hull = ConvexHull([(v.X, v.Y) for pad in pads for v in pad.Vertices()])
+    center = plate.val().Center()
+    stack_margin = min(-(a * center.x + b * center.y + c) for a, b, c in hull.equations)
+    assert stack_margin > 3
+    report["stack"] = {
+        "height_mm": g.PLATE_HEIGHT,
+        "two_plates_mm": 2 * g.PLATE_HEIGHT,
+        "contact_patches": len(pads),
+        "contact_area_mm2": round(vol(contact) / 0.01, 2),
+        "centroid_margin_mm": round(stack_margin, 2),
+    }
     for family, (nom, width) in g.PANELS.items():
         post = g.leg(width)
         top = g.SEAT - g.SLAB
@@ -112,9 +131,16 @@ def main():
         assert vol(rotated.cut(post)) < 1e-5
         # Full-length net ligament witnesses immediately behind each panel slot,
         # including both pin stations and the slicer-filled midspan.
-        witness = box(7.35, width + 0.5, g.LENGTH - 1.2, (13.0, g.PANEL, g.LENGTH / 2))
+        witness = box(5.0, width + 0.5, g.LENGTH - 1.2, (11.05, g.PANEL, g.LENGTH / 2))
         for w in (witness, witness.mirror((1, -1, 0))):
             assert vol(w.cut(post)) < 1e-5, ("slot backing", family)
+        blank = g.prism(g.octagon(g.POST), g.LENGTH)
+        assert vol(post.cut(blank)) < 1e-6
+        groove = g.gap_cut(width, g.LENGTH, 0).intersect(blank)
+        socket_gap = groove.val().distance(g.socket(0, True, True).val())
+        mouth_gap = groove.val().distance(g.guide(g.PIN_Z, True).val())
+        assert min(socket_gap, mouth_gap) > 5.0, (family, socket_gap, mouth_gap)
+        assert vol(g.foot(width).cut(g.foot())) < 1e-6
         section = g.gauge(nom)
         for i, extra in enumerate((0, 0.15, 0.25)):
             centre = -11 + 11 * i
@@ -148,8 +174,12 @@ def main():
                         (0, 0, -0.02 if holder == "foot" else 0.02)
                     )
                     assert overlap(shoulder, other) / 0.02 > 300
-                for k in (key, key.rotate((0, 0, g.HALF), (1, 1, g.HALF), 180)):
-                    assert vol(k.cut(key)) < 1e-5
+                reversed_key = key.rotate((0, 0, g.HALF), (1, 1, g.HALF), 180)
+                for name, dc in (("upper_key", top), ("lower_key", g.GROUP)):
+                    reversed_pose = reversed_key.translate((0, 0, dc - g.HALF))
+                    for part_name, part in parts.items():
+                        if part_name != name:
+                            assert overlap(reversed_pose, part) < 1e-5
                 # Key face-normal clearance for all eight facets, away from bore and lead-ins.
                 strip = parts["upper_key"].intersect(box(40, 40, 0.25, (0, 0, top + 2)))
                 for angle in np.arange(8) * np.pi / 4:
@@ -167,8 +197,12 @@ def main():
                 panel = box(
                     65,
                     nom,
-                    g.SEAT - floor,
-                    (g.POST / 2 + 0.55 + 32.5, g.PANEL, (g.SEAT + floor) / 2),
+                    top - floor,
+                    (
+                        g.POST / 2 - g.GROOVE_DEPTH + 0.55 + 32.5,
+                        g.PANEL,
+                        (top + floor) / 2,
+                    ),
                 )
                 for panel_piece in (panel, panel.mirror((1, -1, 0))):
                     for p in parts.values():
@@ -178,6 +212,10 @@ def main():
                             style,
                             label,
                         )
+                    assert (
+                        overlap(panel_piece.translate((0, 0, 0.15)), parts["plate"])
+                        > 0.15
+                    )
                     assert overlap(panel_piece.translate((0, 0, -0.15)), foot) > 0.15
                 # For tabletop placement the protruding bottom of the key is the support polygon.
                 cluster = [parts[n] for n in ("upper_key", "plate_pin", "plate")]
@@ -203,8 +241,10 @@ def main():
                 )
                 report["families"][f"{family}-{style}-{label}"] = dict(
                     gap_mm=floor,
-                    panel_top_mm=g.SEAT,
-                    tested_groove_backing_mm=7.35,
+                    panel_top_mm=top,
+                    tested_groove_backing_mm=5.0,
+                    groove_to_socket_mm=round(socket_gap, 3),
+                    groove_to_pin_mm=round(mouth_gap, 3),
                     tabletop_margin_mm=round(margin, 2),
                     assembly_pairs=36,
                 )
@@ -216,6 +256,36 @@ def main():
                         ("plate", "upper_key", top + g.PIN_Z),
                     ):
                         pins(parts[holder], parts[insert], pin, z)
+                        if label == "snug":
+                            pins(parts[holder], parts[insert], g.pin(0.1, 0.95), z)
+                        if holder == "plate":
+                            # Finger-pad approach above the deck to the head.
+                            pad = box(14, 10, 7, (-g.POST / 2 - 7, 0, 2))
+                            assert overlap(parts[holder], g.frame(pad, z)) < 1e-5
+                        for axis in ((0, 0, 1), (1 / sqrt(2), -1 / sqrt(2), 0)):
+                            limits = []
+                            for sign in (-1, 1):
+                                low, high = 0.0, 1.0
+                                for _ in range(7):
+                                    mid = (low + high) / 2
+                                    moved = g.frame(
+                                        pin.translate((0, 0, -g.SLAB / 2)), z
+                                    ).translate(tuple(sign * mid * v for v in axis))
+                                    if (
+                                        overlap(moved, parts[holder])
+                                        + overlap(moved, parts[insert])
+                                        > 1e-6
+                                    ):
+                                        high = mid
+                                    else:
+                                        low = mid
+                                limits.append(round(high, 3))
+                            assert min(limits) >= .095 and sum(limits) < 0.85, (holder, label, axis, limits)
+                            report["families"][f"{family}-{style}-{label}"].setdefault(
+                                "pin_free_travel_mm", {}
+                            ).setdefault(holder + str(z), {})[
+                                "vertical" if axis[2] else "side"
+                            ] = limits
                 print(family, style, label, flush=True)
     (OUT / "fit-checks.json").write_text(json.dumps(report, indent=2) + "\n")
 

@@ -1,21 +1,21 @@
 {
   "coupon-amazon": {
-    "min_wall_mm": 1.233618607238442,
+    "min_wall_mm": 3.42398265195904,
     "min_wall_at": [
-      -1.56,
-      0.0,
-      34.8
+      -10.000000000000002,
+      14.978878648134666,
+      25.307810936269668
     ],
     "overhang": {
       "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000009003,
+      "max_angle_deg": 45.000000000077954,
       "regions": []
     },
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 1.2336mm below min 1.5mm at (-1.56, 0.00, 34.80), alignment 0.67 \u2014 the faces splay apart here, so this is the tip of a wedge feature rather than a wall between parallel faces",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -39,22 +39,22 @@
     ]
   },
   "coupon-spool": {
-    "min_wall_mm": 1.233618607238442,
+    "min_wall_mm": 3.9239826519586503,
     "min_wall_at": [
-      -1.56,
-      0.0,
-      34.8
+      -10.000000000000002,
+      14.625325257541668,
+      25.66136432686267
     ],
     "overhang": {
       "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000000022,
+      "max_angle_deg": 45.00000000000051,
       "regions": []
     },
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 1.2336mm below min 1.5mm at (-1.56, 0.00, 34.80), alignment 0.67 \u2014 the faces splay apart here, so this is the tip of a wedge feature rather than a wall between parallel faces",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -78,11 +78,11 @@
     ]
   },
   "foot-low-amazon": {
-    "min_wall_mm": 0.8428892632490941,
+    "min_wall_mm": 2.0601166571614766,
     "min_wall_at": [
-      21.2,
-      -9.86,
-      6.8969395
+      12.303658,
+      12.303658,
+      23.12
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -92,8 +92,8 @@
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 0.8429mm below min 1.5mm at (21.20, -9.86, 6.90), alignment 0.43 \u2014 the faces splay apart here, so this is the tip of a wedge feature rather than a wall between parallel faces",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -117,11 +117,11 @@
     ]
   },
   "foot-low-spool": {
-    "min_wall_mm": 0.8428896452329401,
+    "min_wall_mm": 2.0601166571614766,
     "min_wall_at": [
-      21.2,
-      -9.36,
-      7.2923605
+      12.303658,
+      12.303658,
+      23.12
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -131,8 +131,8 @@
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 0.8429mm below min 1.5mm at (21.20, -9.36, 7.29), alignment 0.43 \u2014 the faces splay apart here, so this is the tip of a wedge feature rather than a wall between parallel faces",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -156,11 +156,11 @@
     ]
   },
   "foot-vent": {
-    "min_wall_mm": 1.2878861606062102,
+    "min_wall_mm": 2.0601166571614766,
     "min_wall_at": [
       12.303658,
       12.303658,
-      23.64
+      23.12
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -170,8 +170,8 @@
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 1.2879mm below min 1.5mm at (12.30, 12.30, 23.64), alignment 0.67 \u2014 the faces splay apart here, so this is the tip of a wedge feature rather than a wall between parallel faces",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -273,22 +273,65 @@
     ]
   },
   "key-loose": {
-    "min_wall_mm": 1.4839192933107095,
+    "min_wall_mm": 1.948357341723804,
     "min_wall_at": [
-      4.43267525,
-      4.43267525,
-      23.25
+      5.35191425,
+      3.5134371249999994,
+      22.85
     ],
     "overhang": {
-      "area_mm2": 0.0,
-      "max_angle_deg": 45.000000000004846,
-      "regions": []
+      "area_mm2": 75.78199999999869,
+      "max_angle_deg": 90.0,
+      "regions": [
+        {
+          "area_mm2": 37.890999999999345,
+          "max_angle_deg": 90.0,
+          "centroid_mm": [
+            0.0,
+            -4.688070622048194e-17,
+            8.45
+          ],
+          "bbox": {
+            "min": [
+              -5.656854249492,
+              -5.656854249492,
+              8.45
+            ],
+            "max": [
+              5.656854249492,
+              5.656854249492,
+              8.45
+            ]
+          }
+        },
+        {
+          "area_mm2": 37.890999999999345,
+          "max_angle_deg": 90.0,
+          "centroid_mm": [
+            0.0,
+            -4.688070622048194e-17,
+            22.849999999999998
+          ],
+          "bbox": {
+            "min": [
+              -5.656854249492,
+              -5.656854249492,
+              22.85
+            ],
+            "max": [
+              5.656854249492,
+              5.656854249492,
+              22.85
+            ]
+          }
+        }
+      ]
     },
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 1.4839mm below min 1.5mm at (4.43, 4.43, 23.25), alignment 0.71",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -299,8 +342,8 @@
       },
       {
         "name": "overhang_max:45",
-        "passed": true,
-        "detail": null,
+        "passed": false,
+        "detail": "overhang 90.0000\u00b0 exceeds max 45\u00b0 across 2 regions, largest 37.89mm\u00b2 at (0.00, -0.00, 8.45)",
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -312,22 +355,65 @@
     ]
   },
   "key-snug": {
-    "min_wall_mm": 1.495289728736124,
+    "min_wall_mm": 1.9613200901901091,
     "min_wall_at": [
-      4.494547375,
-      4.494547375,
-      1.95
+      5.413786375000001,
+      3.5753083749999996,
+      22.85
     ],
     "overhang": {
-      "area_mm2": 0.0,
-      "max_angle_deg": 45.000000000004846,
-      "regions": []
+      "area_mm2": 76.82200000000374,
+      "max_angle_deg": 90.0,
+      "regions": [
+        {
+          "area_mm2": 38.41100000000187,
+          "max_angle_deg": 90.0,
+          "centroid_mm": [
+            2.312302256385103e-16,
+            -9.249209025540413e-17,
+            8.45
+          ],
+          "bbox": {
+            "min": [
+              -5.727564927611,
+              -5.727564927611,
+              8.45
+            ],
+            "max": [
+              5.727564927611,
+              5.727564927611,
+              8.45
+            ]
+          }
+        },
+        {
+          "area_mm2": 38.41100000000187,
+          "max_angle_deg": 90.0,
+          "centroid_mm": [
+            2.312302256385103e-16,
+            -9.249209025540413e-17,
+            22.85
+          ],
+          "bbox": {
+            "min": [
+              -5.727564927611,
+              -5.727564927611,
+              22.85
+            ],
+            "max": [
+              5.727564927611,
+              5.727564927611,
+              22.85
+            ]
+          }
+        }
+      ]
     },
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 1.4953mm below min 1.5mm at (4.49, 4.49, 1.95), alignment 0.71",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -338,8 +424,8 @@
       },
       {
         "name": "overhang_max:45",
-        "passed": true,
-        "detail": null,
+        "passed": false,
+        "detail": "overhang 90.0000\u00b0 exceeds max 45\u00b0 across 2 regions, largest 38.41mm\u00b2 at (0.00, -0.00, 8.45)",
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -351,22 +437,22 @@
     ]
   },
   "leg-amazon": {
-    "min_wall_mm": 1.233618607238442,
+    "min_wall_mm": 3.42398265195905,
     "min_wall_at": [
-      -1.56,
-      0.0,
-      34.8
+      -120.79999999999998,
+      14.978878648134659,
+      25.30781093626967
     ],
     "overhang": {
       "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000009005,
+      "max_angle_deg": 45.00000000007795,
       "regions": []
     },
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 1.2336mm below min 1.5mm at (-1.56, 0.00, 34.80), alignment 0.67 \u2014 the faces splay apart here, so this is the tip of a wedge feature rather than a wall between parallel faces",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -390,22 +476,22 @@
     ]
   },
   "leg-spool": {
-    "min_wall_mm": 1.233618607238442,
+    "min_wall_mm": 3.923982651958659,
     "min_wall_at": [
-      -1.56,
-      0.0,
-      34.8
+      -120.79999999999998,
+      14.62532525754166,
+      25.661364326862675
     ],
     "overhang": {
       "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000000047,
+      "max_angle_deg": 45.00000000000138,
       "regions": []
     },
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 1.2336mm below min 1.5mm at (-1.56, 0.00, 34.80), alignment 0.67 \u2014 the faces splay apart here, so this is the tip of a wedge feature rather than a wall between parallel faces",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -545,12 +631,51 @@
       }
     ]
   },
-  "plate": {
-    "min_wall_mm": 0.235702260395672,
+  "pin-snug-095": {
+    "min_wall_mm": 1.4999999999999982,
     "min_wall_at": [
-      54.18929773960433,
-      -6.425,
-      2.4
+      -15.9,
+      2.8466666666666662,
+      1.2766666666666666
+    ],
+    "overhang": {
+      "area_mm2": 0.0,
+      "max_angle_deg": 45.000000000061846,
+      "regions": []
+    },
+    "assertions": [
+      {
+        "name": "wall_min:1.5",
+        "passed": true,
+        "detail": null,
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      },
+      {
+        "name": "overhang_max:45",
+        "passed": true,
+        "detail": null,
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      }
+    ]
+  },
+  "plate": {
+    "min_wall_mm": 2.066512264534218,
+    "min_wall_at": [
+      12.303658,
+      12.303658,
+      12.32
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -560,8 +685,8 @@
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 0.2357mm below min 1.5mm at (54.19, -6.42, 2.40), alignment 0.71",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,

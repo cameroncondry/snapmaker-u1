@@ -33,6 +33,36 @@ def assembly(post, foot, plate, key, pin):
     return parts
 
 
+def plate_views(plate):
+    render_scene(
+        [
+            (plate, (0.27, 0.44, 0.35)),
+            (plate.translate((0, 0, g.PLATE_HEIGHT)), (0.80, 0.62, 0.36)),
+        ],
+        OUT / "stacked-plates.png",
+        focus=(0, 0, 16),
+        scale=6.0,
+    )
+    key = g.key(0.1).translate((0, 0, -g.HALF))
+    pin = g.frame(g.pin(0.1).translate((0, 0, -g.SLAB / 2)), g.PIN_Z)
+    clip = (
+        cq.Workplane("XY")
+        .box(180, 90, 80)
+        .translate((0, -45, 0))
+        .rotate((0, 0, 0), (0, 0, 1), 45)
+    )
+    render_scene(
+        [
+            (plate.cut(clip), (0.27, 0.44, 0.35)),
+            (key.cut(clip), (0.74, 0.56, 0.34)),
+            (pin, (0.36, 0.53, 0.71)),
+        ],
+        OUT / "plate-pin-section.png",
+        focus=(0, 0, 5),
+        scale=7.2,
+    )
+
+
 def main():
     steps = WORK / "v2-steps"
     steps.mkdir(exist_ok=True, parents=True)
@@ -49,6 +79,7 @@ def main():
         print(name, flush=True)
 
     plate = g.plate()
+    plate_views(plate)
     vent = g.foot()
     tool = g.pusher()
     save("common", "plate", plate)
@@ -60,6 +91,7 @@ def main():
         save(label, "key-" + label, k)
         save(label, "pin-" + label, p)
         fits[label] = k, p
+    save("snug", "pin-snug-095", g.pin(0.1, 0.95))
     for family, (nominal, width) in g.PANELS.items():
         post = g.leg(width)
         side = g.side_print(post)
