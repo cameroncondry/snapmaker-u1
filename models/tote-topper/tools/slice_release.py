@@ -8,7 +8,8 @@ import dry_slice
 def measure(task):
     printer, mesh = task
     is_leg = mesh.stem.startswith("leg-")
-    path = dry_slice.slice_part(printer, mesh, is_leg, printer == "mini" and is_leg)
+    diagonal = printer == "mini" and (is_leg or mesh.stem.startswith("coupon-"))
+    path = dry_slice.slice_part(printer, mesh, is_leg, diagonal)
     data = path.read_text()
     grams = float(
         re.search(
@@ -35,7 +36,7 @@ if __name__ == "__main__":
         ("mini", p)
         for p in files
         if folder.name == "v2"
-        and ("coupon" in p.stem or "gauge" in p.stem or p.stem == "key-snug")
+        and (p.stem.startswith(("leg-", "coupon-", "gauge-")) or p.stem == "key-snug")
     ]
     dry_slice.WORK = dry_slice.ROOT / ".tmp/tote-release/slice" / folder.name
     with concurrent.futures.ThreadPoolExecutor(2) as pool:

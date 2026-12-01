@@ -84,6 +84,8 @@ def _slice_once(printer, mesh, brim, rotate):
             )
         config[kind] = job / (kind + ".json")
         config[kind].write_text(json.dumps(data))
+    # Center V2 U1 meshes explicitly so layer witnesses use the CAD XY axes.
+    center_on_bed = rotate or (printer == "u1" and "v2" in mesh.parts)
     cmd = [
         str(contents / "MacOS" / app),
         "--datadir",
@@ -95,7 +97,7 @@ def _slice_once(printer, mesh, brim, rotate):
         "--orient",
         "0",
         "--arrange",
-        "0" if rotate else "1",
+        "0" if center_on_bed else "1",
     ]
     if printer == "mini":
         cmd.extend(["--curr-bed-type", "Textured PEI Plate"])
@@ -113,10 +115,11 @@ def _slice_once(printer, mesh, brim, rotate):
                 bounds_z.append(v[i + 2])
         if rotate:
             rotated.extend(struct.pack("<12fH", *v))
-    if rotate:
-        rows = list(struct.iter_unpack("<12fH", rotated[84:]))
+    if center_on_bed:
+        rows = list(struct.iter_unpack("<12fH", (rotated if rotate else raw)[84:]))
         xy = [(row[j], row[j + 1]) for row in rows for j in (3, 6, 9)]
-        offset = [90 - (min(axis) + max(axis)) / 2 for axis in zip(*xy)]
+        center = 90 if printer == "mini" else 135
+        offset = [center - (min(axis) + max(axis)) / 2 for axis in zip(*xy)]
         rotated = bytearray(raw[:84])
         for row in rows:
             v = list(row)
@@ -124,7 +127,7 @@ def _slice_once(printer, mesh, brim, rotate):
                 v[j] += offset[0]
                 v[j + 1] += offset[1]
             rotated.extend(struct.pack("<12fH", *v))
-        mesh = job / "diagonal.stl"
+        mesh = job / (mesh.stem + "-placed.stl")
         mesh.write_bytes(rotated)
     cmd.extend(["--slice", "1", "--outputdir", str(job), str(mesh.resolve())])
     with (job / "slice.log").open("w") as log:

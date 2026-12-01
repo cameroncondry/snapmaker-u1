@@ -1,0 +1,61 @@
+{
+  "print_packages": 17,
+  "families": {
+    "amazon-vent-snug": {
+      "gap_mm": 25.2,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.71,
+      "assembly_pairs": 36
+    },
+    "amazon-vent-loose": {
+      "gap_mm": 25.2,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.61,
+      "assembly_pairs": 36
+    },
+    "amazon-low-snug": {
+      "gap_mm": 3.6,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.71,
+      "assembly_pairs": 36
+    },
+    "amazon-low-loose": {
+      "gap_mm": 3.6,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.61,
+      "assembly_pairs": 36
+    },
+    "spool-vent-snug": {
+      "gap_mm": 25.2,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.71,
+      "assembly_pairs": 36
+    },
+    "spool-vent-loose": {
+      "gap_mm": 25.2,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.61,
+      "assembly_pairs": 36
+    },
+    "spool-low-snug": {
+      "gap_mm": 3.6,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.71,
+      "assembly_pairs": 36
+    },
+    "spool-low-loose": {
+      "gap_mm": 3.6,
+      "panel_top_mm": 210.0,
+      "tested_groove_backing_mm": 7.35,
+      "tabletop_margin_mm": 5.61,
+      "assembly_pairs": 36
+    }
+  }
+}

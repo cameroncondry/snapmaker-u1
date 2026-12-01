@@ -1,0 +1,339 @@
+{
+  "u1/coupon-amazon": {
+    "grams": 12.95,
+    "height_mm": 34.85,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/foot-low-amazon": {
+    "grams": 23.99,
+    "height_mm": 25.25,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/gauge-amazon": {
+    "grams": 1.89,
+    "height_mm": 8.05,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/leg-amazon": {
+    "grams": 67.49,
+    "height_mm": 34.85,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Brim",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/foot-vent": {
+    "grams": 23.78,
+    "height_mm": 25.25,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/pin-pusher": {
+    "grams": 1.17,
+    "height_mm": 3.05,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/plate": {
+    "grams": 31.28,
+    "height_mm": 25.25,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/key-loose": {
+    "grams": 2.47,
+    "height_mm": 25.25,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/pin-loose": {
+    "grams": 0.53,
+    "height_mm": 3.65,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Top surface"
+    ]
+  },
+  "u1/key-snug": {
+    "grams": 2.51,
+    "height_mm": 25.25,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/pin-snug": {
+    "grams": 0.56,
+    "height_mm": 3.65,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Top surface"
+    ]
+  },
+  "u1/coupon-spool": {
+    "grams": 12.9,
+    "height_mm": 34.85,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/foot-low-spool": {
+    "grams": 23.98,
+    "height_mm": 25.25,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/gauge-spool": {
+    "grams": 1.93,
+    "height_mm": 8.05,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/leg-spool": {
+    "grams": 66.72,
+    "height_mm": 34.85,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Brim",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "mini/coupon-amazon": {
+    "grams": 12.63,
+    "height_mm": 34.78,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Floating vertical shell",
+      "Gap infill",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "mini/gauge-amazon": {
+    "grams": 1.84,
+    "height_mm": 8.02,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Floating vertical shell",
+      "Gap infill",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "mini/leg-amazon": {
+    "grams": 66.01,
+    "height_mm": 34.78,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Brim",
+      "Custom",
+      "Floating vertical shell",
+      "Gap infill",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "mini/key-snug": {
+    "grams": 2.47,
+    "height_mm": 25.18,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Floating vertical shell",
+      "Gap infill",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "mini/coupon-spool": {
+    "grams": 12.53,
+    "height_mm": 34.78,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Floating vertical shell",
+      "Gap infill",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "mini/gauge-spool": {
+    "grams": 1.88,
+    "height_mm": 8.02,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Floating vertical shell",
+      "Gap infill",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "mini/leg-spool": {
+    "grams": 65.3,
+    "height_mm": 34.78,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Brim",
+      "Custom",
+      "Floating vertical shell",
+      "Gap infill",
+      "Inner wall",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  }
+}

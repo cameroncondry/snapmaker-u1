@@ -1,0 +1,169 @@
+{
+  "coupon-amazon": {
+    "34.65": {
+      "Inner wall": 0.603,
+      "Outer wall": 0.193,
+      "Internal solid infill": 0.881
+    },
+    "34.85": {
+      "Outer wall": 0.208,
+      "Top surface": 0.322
+    }
+  },
+  "coupon-spool": {
+    "34.65": {
+      "Inner wall": 0.604,
+      "Outer wall": 0.193,
+      "Internal solid infill": 0.881
+    },
+    "34.85": {
+      "Outer wall": 0.208,
+      "Top surface": 0.322
+    }
+  },
+  "foot-low-amazon": {
+    "6.85": {
+      "Inner wall": 0.678,
+      "Outer wall": 0.078
+    },
+    "7.05": {
+      "Inner wall": 0.678,
+      "Outer wall": 0.21
+    }
+  },
+  "foot-low-spool": {
+    "7.25": {
+      "Inner wall": 0.678,
+      "Outer wall": 0.083
+    },
+    "7.45": {
+      "Inner wall": 0.678,
+      "Outer wall": 0.21
+    }
+  },
+  "foot-vent": {
+    "23.45": {
+      "Inner wall": 1.09,
+      "Outer wall": 0.524,
+      "Internal solid infill": 1.691
+    },
+    "23.65": {
+      "Inner wall": 0.933,
+      "Outer wall": 0.35,
+      "Internal solid infill": 1.515
+    }
+  },
+  "gauge-amazon": {
+    "7.65": {
+      "Inner wall": 0.624,
+      "Outer wall": 0.21,
+      "Internal solid infill": 0.994
+    },
+    "7.85": {
+      "Inner wall": 0.625,
+      "Outer wall": 0.21,
+      "Internal solid infill": 1.045
+    }
+  },
+  "gauge-spool": {
+    "7.65": {
+      "Inner wall": 0.624,
+      "Outer wall": 0.21,
+      "Internal solid infill": 0.994
+    },
+    "7.85": {
+      "Inner wall": 0.625,
+      "Outer wall": 0.21,
+      "Internal solid infill": 1.045
+    }
+  },
+  "key-loose": {
+    "23.25": {
+      "Inner wall": 0.749,
+      "Outer wall": 0.31,
+      "Internal solid infill": 1.307
+    },
+    "23.45": {
+      "Inner wall": 0.193,
+      "Outer wall": 0.221,
+      "Bridge": 0.734
+    }
+  },
+  "key-snug": {
+    "1.85": {
+      "Inner wall": 0.18,
+      "Outer wall": 0.234,
+      "Sparse infill": 1.731,
+      "Internal solid infill": 0.572
+    },
+    "2.05": {
+      "Inner wall": 0.18,
+      "Outer wall": 0.234,
+      "Sparse infill": 1.922,
+      "Top surface": 0.519
+    }
+  },
+  "leg-amazon": {
+    "34.65": {
+      "Inner wall": 0.603,
+      "Outer wall": 0.193,
+      "Internal solid infill": 1.012
+    },
+    "34.85": {
+      "Outer wall": 0.208,
+      "Top surface": 0.334
+    }
+  },
+  "leg-spool": {
+    "34.65": {
+      "Inner wall": 0.604,
+      "Outer wall": 0.193,
+      "Internal solid infill": 1.013
+    },
+    "34.85": {
+      "Outer wall": 0.208,
+      "Top surface": 0.335
+    }
+  },
+  "pin-loose": {
+    "1.25": {
+      "Inner wall": 0.648,
+      "Outer wall": 0.21,
+      "Internal solid infill": 1.569
+    },
+    "1.45": {
+      "Inner wall": 0.648,
+      "Outer wall": 0.21,
+      "Internal solid infill": 1.569
+    }
+  },
+  "pin-pusher": {
+    "0.25": {
+      "Inner wall": 0.116,
+      "Outer wall": 0.357,
+      "Bottom surface": 0.451
+    }
+  },
+  "pin-snug": {
+    "1.25": {
+      "Inner wall": 0.663,
+      "Outer wall": 0.21,
+      "Internal solid infill": 1.505
+    },
+    "1.45": {
+      "Inner wall": 0.663,
+      "Outer wall": 0.21,
+      "Internal solid infill": 1.505
+    }
+  },
+  "plate": {
+    "2.25": {
+      "Inner wall": 1.414,
+      "Outer wall": 0.343
+    },
+    "2.45": {
+      "Inner wall": 1.414,
+      "Outer wall": 0.343
+    }
+  }
+}

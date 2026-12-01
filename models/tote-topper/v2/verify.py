@@ -1,0 +1,224 @@
+"""Check actual material, interfaces, service motion, reversibility and export geometry."""
+
+from itertools import combinations
+from math import sqrt, isclose
+import json
+import numpy as np
+import trimesh
+import cadquery as cq
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+from build import OUT, WORK, assembly
+import geometry as g
+
+
+def vol(p):
+    return sum(s.Volume() for s in p.solids().vals())
+
+
+def overlap(a, b):
+    return vol(a.intersect(b))
+
+
+def box(x, y, z, at):
+    return cq.Workplane("XY").box(x, y, z).translate(at)
+
+
+def compress(pin):
+    # Piecewise rigid witness for the motion envelope, not a force calculation.
+    root = -13.6
+    p = pin.translate((0, 0, -g.SLAB / 2))
+    front = p.intersect(box(20, 12, 6, (root - 10, 0, 0)))
+    fingers = []
+    for sign in (-1, 1):
+        f = p.intersect(box(40, 8, 6, (root + 20, sign * 4, 0)))
+        fingers.append(
+            f.rotate((root, sign * 1.4, 0), (root, sign * 1.4, 1), -sign * 1.10)
+        )
+    assert overlap(*fingers) < 1e-5
+    return front.union(fingers[0]).union(fingers[1])
+
+
+def pins(housing, insert, pin, z):
+    p = pin.translate((0, 0, -g.SLAB / 2))
+
+    def pose(shape, d):
+        return g.frame(shape.translate((d, 0, 0)), z)
+
+    assert overlap(housing, pose(p, 0)) + overlap(insert, pose(p, 0)) < 1e-5
+    assert overlap(insert, pose(p, -4)) > 0.01
+    assert overlap(housing, pose(p, 0.4)) > 0.02
+    assert overlap(insert.translate((0, 0, 1.2)), pose(p, 0)) > 0.2
+    assert overlap(housing.translate((0, 0, 1.2)), pose(p, 0)) > 0.2
+    moving = compress(pin)
+    for d in (0, 1, 2, 3, 4, 5, 7, 8, 10, 12, 15, 19, 24, 30, 36):
+        pos = pose(moving, -d)
+        assert overlap(insert, pos) + overlap(housing, pos) < 1e-5, ("compressed", z, d)
+    # Entire straight approach and 16 mm push, including the broad handle.
+    tip = 17.15
+    for start, end, w in (
+        (tip - 16, tip + 27, g.TOOL_W),
+        (tip - 16 + 22, tip + 58, 13),
+    ):
+        service = pose(box(end - start, w, 3, ((start + end) / 2, 0, 0)), 0)
+        assert overlap(housing, service) + overlap(insert, service) < 1e-5, (
+            "service",
+            z,
+        )
+    tool = g.pusher().translate((tip - 0.01, 0, -1.5))
+    for side in (-1, 1):
+        assert overlap(p.intersect(box(40, 8, 6, (0, side * 4, 0))), tool) / 0.01 > 2
+
+
+def packages():
+    count = 0
+    for f in OUT.glob("*/*.stl"):
+        m = trimesh.load_mesh(f)
+        assert len(m.split()) == 1 and m.is_volume and abs(m.bounds[0, 2]) < 0.001, f
+        with ZipFile(f.with_suffix(".3mf")) as pkg:
+            xml = ET.fromstring(pkg.read("3D/3dmodel.model"))
+        assert xml.get("unit") == "millimeter" and len(xml.findall(".//{*}item")) == 1
+        v = np.array(
+            [[float(i.get(k)) for k in "xyz"] for i in xml.findall(".//{*}vertex")]
+        )
+        t = np.array(
+            [
+                [int(i.get(k)) for k in ("v1", "v2", "v3")]
+                for i in xml.findall(".//{*}triangle")
+            ]
+        )
+        assert np.array_equal(t, m.faces) and np.allclose(
+            v - v.min(axis=0), m.vertices - m.bounds[0]
+        )
+        if f.stem.endswith("mini"):
+            assert max(m.extents[:2]) + 10 < 180
+        else:
+            p = cq.importers.importStep(str(WORK / "v2-steps" / (f.stem + ".step")))
+            b = p.val().BoundingBox()
+            assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
+            assert isclose(m.volume, vol(p), rel_tol=0.0003)
+        count += 1
+    assert count == 17
+    return count
+
+
+def main():
+    report = {"print_packages": packages(), "families": {}}
+    plate = g.plate()
+    for family, (nom, width) in g.PANELS.items():
+        post = g.leg(width)
+        top = g.SEAT - g.SLAB
+        rotated = post.rotate((0, 0, g.LENGTH / 2), (1, 1, g.LENGTH / 2), 180)
+        assert vol(rotated.cut(post)) < 1e-5
+        # Full-length net ligament witnesses immediately behind each panel slot,
+        # including both pin stations and the slicer-filled midspan.
+        witness = box(7.35, width + 0.5, g.LENGTH - 1.2, (13.0, g.PANEL, g.LENGTH / 2))
+        for w in (witness, witness.mirror((1, -1, 0))):
+            assert vol(w.cut(post)) < 1e-5, ("slot backing", family)
+        section = g.gauge(nom)
+        for i, extra in enumerate((0, 0.15, 0.25)):
+            centre = -11 + 11 * i
+            assert (
+                overlap(section, box(nom + extra - 0.002, 2, 5, (centre, 10.5, 4)))
+                < 1e-6
+            )
+            assert (
+                overlap(section, box(nom + extra + 0.02, 2, 5, (centre, 10.5, 4)))
+                > 0.01
+            )
+        for style, foot, floor in (
+            ("vent", g.foot(), g.GROUP),
+            ("low", g.foot(width), g.SLAB),
+        ):
+            for label, gap in g.FITS.items():
+                key, pin = g.key(gap), g.pin(gap)
+                parts = assembly(post, foot, plate, key, pin)
+                for (a, p), (b, q) in combinations(parts.items(), 2):
+                    assert overlap(p, q) < 1e-5, (
+                        family,
+                        style,
+                        label,
+                        a,
+                        b,
+                        overlap(p, q),
+                    )
+                for holder in ("foot", "plate"):
+                    shoulder = parts[holder]
+                    other = parts["post"].translate(
+                        (0, 0, -0.02 if holder == "foot" else 0.02)
+                    )
+                    assert overlap(shoulder, other) / 0.02 > 300
+                for k in (key, key.rotate((0, 0, g.HALF), (1, 1, g.HALF), 180)):
+                    assert vol(k.cut(key)) < 1e-5
+                # Key face-normal clearance for all eight facets, away from bore and lead-ins.
+                strip = parts["upper_key"].intersect(box(40, 40, 0.25, (0, 0, top + 2)))
+                for angle in np.arange(8) * np.pi / 4:
+                    for d, hit in ((gap - 0.01, False), (gap + 0.01, True)):
+                        assert (
+                            overlap(
+                                strip.translate(
+                                    (d * np.cos(angle), d * np.sin(angle), 0)
+                                ),
+                                parts["plate"],
+                            )
+                            > 1e-5
+                        ) == hit
+                # Real rectangular panels enter both slots and stop at the specified plane.
+                panel = box(
+                    65,
+                    nom,
+                    g.SEAT - floor,
+                    (g.POST / 2 + 0.55 + 32.5, g.PANEL, (g.SEAT + floor) / 2),
+                )
+                for panel_piece in (panel, panel.mirror((1, -1, 0))):
+                    for p in parts.values():
+                        assert overlap(panel_piece, p) < 1e-5, (
+                            "panel",
+                            family,
+                            style,
+                            label,
+                        )
+                    assert overlap(panel_piece.translate((0, 0, -0.15)), foot) > 0.15
+                # For tabletop placement the protruding bottom of the key is the support polygon.
+                cluster = [parts[n] for n in ("upper_key", "plate_pin", "plate")]
+                mass = sum(vol(p) for p in cluster)
+                cx, cy = [
+                    sum(vol(p) * getattr(p.val().Center(), axis) for p in cluster)
+                    / mass
+                    for axis in ("x", "y")
+                ]
+                inradius = (g.KEY - 2 * gap) / 2 - 0.9 - 1.1
+                margin = min(
+                    inradius - cx * np.cos(a) - cy * np.sin(a)
+                    for a in np.arange(8) * np.pi / 4
+                )
+                assert margin > 0, ("tabletop", cx, cy, margin)
+                step = cq.importers.importStep(
+                    str(OUT / "assemblies" / f"{family}-{style}-{label}.step")
+                )
+                assert (
+                    len(step.solids().vals()) == 9
+                    and step.val().isValid()
+                    and isclose(vol(step), sum(map(vol, parts.values())), rel_tol=1e-6)
+                )
+                report["families"][f"{family}-{style}-{label}"] = dict(
+                    gap_mm=floor,
+                    panel_top_mm=g.SEAT,
+                    tested_groove_backing_mm=7.35,
+                    tabletop_margin_mm=round(margin, 2),
+                    assembly_pairs=36,
+                )
+                if family == "amazon" and style == "low":
+                    for holder, insert, z in (
+                        ("foot", "lower_key", g.GROUP - g.PIN_Z),
+                        ("post", "lower_key", g.GROUP + g.PIN_Z),
+                        ("post", "upper_key", top - g.PIN_Z),
+                        ("plate", "upper_key", top + g.PIN_Z),
+                    ):
+                        pins(parts[holder], parts[insert], pin, z)
+                print(family, style, label, flush=True)
+    (OUT / "fit-checks.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
