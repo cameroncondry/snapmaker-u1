@@ -6,12 +6,12 @@ Four printed corners support an inverted Sterilite 2248N4 with its rim 210 mm ab
 
 ## V2 dimensions
 
-Dimensions are millimeters. The [editable geometry](models/tote-topper/v2/geometry.py) defines the profiles. The [assembly view](models/tote-topper/v2/assembly.png) and [socket section](models/tote-topper/v2/socket-section.png) show their relationship.
+Dimensions are millimeters. The [editable geometry](models/tote-topper/v2/cad/geometry.py) defines the profiles. The [assembly view](models/tote-topper/v2/cad/assembly.png) and [socket section](models/tote-topper/v2/cad/socket-section.png) show their relationship.
 
 | Feature | Geometry and purpose |
 | --- | --- |
 | Working heights | 80 × 80 foot, 25.2 overall, 3.6 sole. Leg 181.2 shoulder to shoulder. The plate underside is at 206.4. Its uninterrupted 3.6 deck seats the rim at 210. Foot and upright key print 25.2 tall, pins 3.6 tall. |
-| Stackable plate | Four 15-high rim guides and the center receiver finish at 18.6 overall. The receiver tapers directly to its top face. Stack bare plates in the same orientation on four guide lands and the receiver. Two plates occupy 37.2 in height. See the [stack](models/tote-topper/v2/stacked-plates.png) and [pinned section](models/tote-topper/v2/plate-pin-section.png). |
+| Stackable plate | Four 15-high rim guides and the center receiver finish at 18.6 overall. The receiver tapers directly to its top face. Stack bare plates in the same orientation on four guide lands and the receiver. Two plates occupy 37.2 in height. See the [stack](models/tote-topper/v2/cad/stacked-plates.png) and [pinned section](models/tote-topper/v2/cad/plate-pin-section.png). |
 | Rim interface | Perpendicular 30-long channels have 15.4 working width, beveled entries and sloping roots meeting the top boundary of the deck chamfer. The owner's rim measured about 15 wide, 16.5 high and 1.8 thick. Socket center lies 35 from each rim datum. Test the molded turn at all four corners. |
 | Reversible leg | Side-print the 34.8 across-flats octagon on its broad diagonal face. Both ends have identical sockets and pin stations. The slicer controls midspan density. Flat-ended housing passages print vertically in this orientation. |
 | Cardboard guides | Machine two adjacent 3.4-deep grooves into the leg envelope. Each starts on a broad facet, offset 3.5 from the post centerline, with a 0.35 mouth break. The 2.75 board uses a 3.00 slot and the 1.75 board a 2.00 slot. Test each stock at nominal, +0.15 and +0.25. A full-length 5.0-deep material witness behind each groove fits inside the solid. The shortest measured distance from either cut to the socket is 5.50, including the entrance. |

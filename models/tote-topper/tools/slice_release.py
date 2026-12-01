@@ -41,4 +41,5 @@ if __name__ == "__main__":
     dry_slice.WORK = dry_slice.ROOT / ".tmp/tote-release/slice" / folder.name
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         report = dict(pool.map(measure, jobs))
-    (folder / "slices.json").write_text(json.dumps(report, indent=2) + "\n")
+    report_dir = folder / "validation" if folder.name == "v2" else folder
+    (report_dir / "slices.json").write_text(json.dumps(report, indent=2) + "\n")
