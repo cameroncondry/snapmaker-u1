@@ -1,29 +1,8 @@
 {
-  "coupon-amazon": {
-    "25.25": {
-      "Inner wall": 0.561,
-      "Outer wall": 0.052
-    },
-    "25.45": {
-      "Inner wall": 0.661,
-      "Outer wall": 0.252
-    }
-  },
-  "coupon-spool": {
-    "25.65": {
-      "Inner wall": 0.585,
-      "Outer wall": 0.099
-    },
-    "25.85": {
-      "Inner wall": 0.685,
-      "Outer wall": 0.299
-    }
-  },
-  "foot-low-amazon": {
+  "foot-low-board-1p75": {
     "23.05": {
       "Inner wall": 0.963,
-      "Outer wall": 0.406,
-      "Sparse infill": 1.988
+      "Outer wall": 0.406
     },
     "23.25": {
       "Inner wall": 0.624,
@@ -31,7 +10,7 @@
       "Bridge": 1.153
     }
   },
-  "foot-low-spool": {
+  "foot-low-board-2p75": {
     "23.05": {
       "Inner wall": 0.963,
       "Outer wall": 0.406
@@ -53,28 +32,14 @@
       "Bridge": 1.153
     }
   },
-  "gauge-amazon": {
-    "7.65": {
-      "Inner wall": 0.624,
-      "Outer wall": 0.21,
-      "Internal solid infill": 0.994
+  "gauge-cardboard": {
+    "4.65": {
+      "Top surface": 0.055
     },
-    "7.85": {
-      "Inner wall": 0.625,
-      "Outer wall": 0.21,
-      "Internal solid infill": 1.045
-    }
-  },
-  "gauge-spool": {
-    "7.65": {
-      "Inner wall": 0.624,
-      "Outer wall": 0.21,
-      "Internal solid infill": 0.994
-    },
-    "7.85": {
-      "Inner wall": 0.625,
-      "Outer wall": 0.21,
-      "Internal solid infill": 1.045
+    "4.85": {
+      "Inner wall": 1.474,
+      "Outer wall": 0.33,
+      "Internal solid infill": 1.841
     }
   },
   "key-loose": {
@@ -107,24 +72,26 @@
       "Bridge": 0.822
     }
   },
-  "leg-amazon": {
-    "25.25": {
-      "Inner wall": 0.561,
-      "Outer wall": 0.052
-    },
-    "25.45": {
-      "Inner wall": 0.661,
-      "Outer wall": 0.252
-    }
-  },
-  "leg-spool": {
+  "leg-board-1p75": {
     "25.65": {
-      "Inner wall": 0.585,
-      "Outer wall": 0.099
+      "Inner wall": 0.406,
+      "Outer wall": 0.007,
+      "Internal solid infill": 0.861
     },
     "25.85": {
-      "Inner wall": 0.685,
-      "Outer wall": 0.299
+      "Inner wall": 0.632,
+      "Outer wall": 0.193
+    }
+  },
+  "leg-board-2p75": {
+    "25.25": {
+      "Inner wall": 0.378,
+      "Outer wall": 0.036,
+      "Internal solid infill": 0.861
+    },
+    "25.45": {
+      "Inner wall": 0.618,
+      "Outer wall": 0.164
     }
   },
   "pin-loose": {

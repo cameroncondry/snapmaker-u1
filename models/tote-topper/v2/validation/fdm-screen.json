@@ -1,83 +1,5 @@
 {
-  "coupon-amazon": {
-    "min_wall_mm": 3.42398265195904,
-    "min_wall_at": [
-      -10.000000000000002,
-      14.978878648134666,
-      25.307810936269668
-    ],
-    "overhang": {
-      "area_mm2": 0.0,
-      "max_angle_deg": 45.000000000077954,
-      "regions": []
-    },
-    "assertions": [
-      {
-        "name": "wall_min:1.5",
-        "passed": true,
-        "detail": null,
-        "value": null,
-        "measured": null,
-        "witness_mm": null,
-        "waived": null,
-        "skipped": null,
-        "poses": null,
-        "worst_at": null
-      },
-      {
-        "name": "overhang_max:45",
-        "passed": true,
-        "detail": null,
-        "value": null,
-        "measured": null,
-        "witness_mm": null,
-        "waived": null,
-        "skipped": null,
-        "poses": null,
-        "worst_at": null
-      }
-    ]
-  },
-  "coupon-spool": {
-    "min_wall_mm": 3.9239826519586503,
-    "min_wall_at": [
-      -10.000000000000002,
-      14.625325257541668,
-      25.66136432686267
-    ],
-    "overhang": {
-      "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000000051,
-      "regions": []
-    },
-    "assertions": [
-      {
-        "name": "wall_min:1.5",
-        "passed": true,
-        "detail": null,
-        "value": null,
-        "measured": null,
-        "witness_mm": null,
-        "waived": null,
-        "skipped": null,
-        "poses": null,
-        "worst_at": null
-      },
-      {
-        "name": "overhang_max:45",
-        "passed": true,
-        "detail": null,
-        "value": null,
-        "measured": null,
-        "witness_mm": null,
-        "waived": null,
-        "skipped": null,
-        "poses": null,
-        "worst_at": null
-      }
-    ]
-  },
-  "foot-low-amazon": {
+  "foot-low-board-1p75": {
     "min_wall_mm": 2.0601166571614766,
     "min_wall_at": [
       12.303658,
@@ -116,7 +38,7 @@
       }
     ]
   },
-  "foot-low-spool": {
+  "foot-low-board-2p75": {
     "min_wall_mm": 2.0601166571614766,
     "min_wall_at": [
       12.303658,
@@ -194,62 +116,23 @@
       }
     ]
   },
-  "gauge-amazon": {
-    "min_wall_mm": 3.9430739539868496,
+  "gauge-cardboard": {
+    "min_wall_mm": 0.004049396788056582,
     "min_wall_at": [
-      13.305303030302749,
-      0.4833333333331874,
-      7.85
+      -3.791128228980411,
+      -1.5550473036337686,
+      4.708333333333334
     ],
     "overhang": {
       "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000000001,
+      "max_angle_deg": 44.999999999999986,
       "regions": []
     },
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": true,
-        "detail": null,
-        "value": null,
-        "measured": null,
-        "witness_mm": null,
-        "waived": null,
-        "skipped": null,
-        "poses": null,
-        "worst_at": null
-      },
-      {
-        "name": "overhang_max:45",
-        "passed": true,
-        "detail": null,
-        "value": null,
-        "measured": null,
-        "witness_mm": null,
-        "waived": null,
-        "skipped": null,
-        "poses": null,
-        "worst_at": null
-      }
-    ]
-  },
-  "gauge-spool": {
-    "min_wall_mm": 3.9430739539868496,
-    "min_wall_at": [
-      13.305303030302749,
-      0.4833333333331874,
-      7.85
-    ],
-    "overhang": {
-      "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000000001,
-      "regions": []
-    },
-    "assertions": [
-      {
-        "name": "wall_min:1.5",
-        "passed": true,
-        "detail": null,
+        "passed": false,
+        "detail": "min wall 0.0040mm below min 1.5mm at (-3.79, -1.56, 4.71), alignment 0.99",
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -436,16 +319,16 @@
       }
     ]
   },
-  "leg-amazon": {
-    "min_wall_mm": 3.42398265195905,
+  "leg-board-1p75": {
+    "min_wall_mm": 4.073982651958687,
     "min_wall_at": [
       -120.79999999999998,
-      14.978878648134659,
-      25.30781093626967
+      14.519259240363661,
+      25.767430344040672
     ],
     "overhang": {
       "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000007795,
+      "max_angle_deg": 45.00000000000138,
       "regions": []
     },
     "assertions": [
@@ -475,16 +358,16 @@
       }
     ]
   },
-  "leg-spool": {
-    "min_wall_mm": 3.923982651958659,
+  "leg-board-2p75": {
+    "min_wall_mm": 3.5489826519585987,
     "min_wall_at": [
       -120.79999999999998,
-      14.62532525754166,
-      25.661364326862675
+      14.89049030048666,
+      25.396199283917674
     ],
     "overhang": {
       "area_mm2": 0.0,
-      "max_angle_deg": 45.00000000000138,
+      "max_angle_deg": 45.00000000007793,
       "regions": []
     },
     "assertions": [

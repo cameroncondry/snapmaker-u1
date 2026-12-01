@@ -26,7 +26,7 @@ def meta(node, key, value):
 def project(printer):
     mini = printer == "mini"
     side = 180 if mini else 270
-    label = "A1 Mini" if mini else "U1"
+    label = "A1 Mini 0.2 mm" if mini else "U1"
     suffix = "-mini" if mini else ""
 
     def row(*names):
@@ -38,9 +38,17 @@ def project(printer):
         ]
 
     plates = [
-        ("01 Cardboard gauges", row("gauge-amazon", "gauge-spool")),
+        ("Top plate", row("plate")),
+        ("Vent foot", row("foot-vent")),
+        ("Leg - 2.75 mm board", row("leg-board-2p75" + suffix)),
+        ("Leg - 1.75 mm board", row("leg-board-1p75" + suffix)),
+        ("Low foot - 2.75 mm board", row("foot-low-board-2p75")),
+        ("Low foot - 1.75 mm board", row("foot-low-board-1p75")),
+        ("One corner - Snug hardware", hardware("snug")),
+        ("One corner - Loose hardware", hardware("loose")),
+        ("Cardboard fit", row("gauge-cardboard")),
         (
-            "02 Pin comparison",
+            "Hardware fit",
             [
                 ("pin-snug", -24, -12),
                 ("pin-snug-095", 24, -12),
@@ -48,15 +56,6 @@ def project(printer):
                 ("pin-pusher", 17, 17),
             ],
         ),
-        ("03 Short joint", [("coupon-amazon", -32, 0), ("coupon-spool", 32, 0)]),
-        ("04 Top plate", row("plate")),
-        ("05 Vent foot", row("foot-vent")),
-        ("06 Leg - 2.75 mm board", row("leg-amazon" + suffix)),
-        ("07 Leg - 1.75 mm board", row("leg-spool" + suffix)),
-        ("08 Low foot - 2.75 mm board", row("foot-low-amazon")),
-        ("09 Low foot - 1.75 mm board", row("foot-low-spool")),
-        ("10 One corner - Snug hardware", hardware("snug")),
-        ("11 One corner - Loose hardware", hardware("loose")),
     ]
     cols = ceil(sqrt(len(plates)))
     app, vendor, machine, process, filament = dry_slice.MINI if mini else dry_slice.U1
@@ -146,8 +145,6 @@ def project(printer):
                 rels = z.read("_rels/.rels")
             vtx = obj.findall(".//" + tag("vertex"))
             xy = [(float(v.get("x")), float(v.get("y"))) for v in vtx]
-            if mini and name.startswith("coupon-"):
-                xy = [((x - y) / sqrt(2), (x + y) / sqrt(2)) for x, y in xy]
             lo, hi = zip(*[(min(a), max(a)) for a in zip(*xy)])
             for v, (vx, vy) in zip(vtx, xy):
                 v.set("x", str(vx - (lo[0] + hi[0]) / 2))

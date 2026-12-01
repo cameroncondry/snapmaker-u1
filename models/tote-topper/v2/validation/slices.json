@@ -1,36 +1,6 @@
 {
-  "u1/coupon-amazon": {
-    "grams": 11.2,
-    "height_mm": 34.85,
-    "features": [
-      "Bottom surface",
-      "Bridge",
-      "Custom",
-      "Inner wall",
-      "Internal Bridge",
-      "Internal solid infill",
-      "Outer wall",
-      "Sparse infill",
-      "Top surface"
-    ]
-  },
-  "u1/coupon-spool": {
-    "grams": 11.25,
-    "height_mm": 34.85,
-    "features": [
-      "Bottom surface",
-      "Bridge",
-      "Custom",
-      "Inner wall",
-      "Internal Bridge",
-      "Internal solid infill",
-      "Outer wall",
-      "Sparse infill",
-      "Top surface"
-    ]
-  },
-  "u1/foot-low-amazon": {
-    "grams": 23.16,
+  "u1/foot-low-board-1p75": {
+    "grams": 23.21,
     "height_mm": 25.25,
     "features": [
       "Bottom surface",
@@ -44,8 +14,8 @@
       "Top surface"
     ]
   },
-  "u1/foot-low-spool": {
-    "grams": 23.2,
+  "u1/foot-low-board-2p75": {
+    "grams": 23.17,
     "height_mm": 25.25,
     "features": [
       "Bottom surface",
@@ -74,23 +44,9 @@
       "Top surface"
     ]
   },
-  "u1/gauge-amazon": {
-    "grams": 1.89,
-    "height_mm": 8.05,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Inner wall",
-      "Internal Bridge",
-      "Internal solid infill",
-      "Outer wall",
-      "Sparse infill",
-      "Top surface"
-    ]
-  },
-  "u1/gauge-spool": {
-    "grams": 1.93,
-    "height_mm": 8.05,
+  "u1/gauge-cardboard": {
+    "grams": 0.93,
+    "height_mm": 5.05,
     "features": [
       "Bottom surface",
       "Custom",
@@ -134,8 +90,8 @@
       "Top surface"
     ]
   },
-  "u1/leg-amazon": {
-    "grams": 57.66,
+  "u1/leg-board-1p75": {
+    "grams": 57.82,
     "height_mm": 34.85,
     "features": [
       "Bottom surface",
@@ -150,8 +106,8 @@
       "Top surface"
     ]
   },
-  "u1/leg-spool": {
-    "grams": 57.87,
+  "u1/leg-board-2p75": {
+    "grams": 57.65,
     "height_mm": 34.85,
     "features": [
       "Bottom surface",
@@ -231,59 +187,9 @@
       "Top surface"
     ]
   },
-  "mini/coupon-amazon": {
-    "grams": 10.86,
-    "height_mm": 34.78,
-    "features": [
-      "Bottom surface",
-      "Bridge",
-      "Custom",
-      "Floating vertical shell",
-      "Gap infill",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Overhang wall",
-      "Sparse infill",
-      "Top surface"
-    ]
-  },
-  "mini/coupon-spool": {
-    "grams": 10.91,
-    "height_mm": 34.78,
-    "features": [
-      "Bottom surface",
-      "Bridge",
-      "Custom",
-      "Floating vertical shell",
-      "Gap infill",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Overhang wall",
-      "Sparse infill",
-      "Top surface"
-    ]
-  },
-  "mini/gauge-amazon": {
-    "grams": 1.84,
-    "height_mm": 8.02,
-    "features": [
-      "Bottom surface",
-      "Bridge",
-      "Custom",
-      "Floating vertical shell",
-      "Gap infill",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Sparse infill",
-      "Top surface"
-    ]
-  },
-  "mini/gauge-spool": {
-    "grams": 1.88,
-    "height_mm": 8.02,
+  "mini/gauge-cardboard": {
+    "grams": 0.91,
+    "height_mm": 5.02,
     "features": [
       "Bottom surface",
       "Bridge",
@@ -314,8 +220,8 @@
       "Top surface"
     ]
   },
-  "mini/leg-amazon": {
-    "grams": 56.15,
+  "mini/leg-board-1p75": {
+    "grams": 56.4,
     "height_mm": 34.78,
     "features": [
       "Bottom surface",
@@ -332,8 +238,8 @@
       "Top surface"
     ]
   },
-  "mini/leg-spool": {
-    "grams": 56.32,
+  "mini/leg-board-2p75": {
+    "grams": 56.19,
     "height_mm": 34.78,
     "features": [
       "Bottom surface",

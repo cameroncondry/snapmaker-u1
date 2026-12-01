@@ -16,7 +16,7 @@ KEY = 16.0
 LENGTH = SEAT - SLAB - GROUP
 CENTER = 35.0
 PANEL = -3.5
-PANELS = {"amazon": (2.75, 3.0), "spool": (1.75, 2.0)}
+PANELS = {"board-2p75": (2.75, 2.75), "board-1p75": (1.75, 1.70)}
 FITS = {"snug": 0.10, "loose": 0.20}
 TOOL_W = 3.5
 
@@ -198,13 +198,13 @@ def pusher():
     return relieved_solid(side + [(x, -y) for x, y in reversed(side)], 3.0, bevel=0.18)
 
 
-def leg(width, h=LENGTH, coupon=False):
+def leg(width):
+    h = LENGTH
     shell = octloft(
         [(0, POST - 0.7), (0.35, POST), (h - 0.35, POST), (h, POST - 0.7)]
     ).cut(gap_cut(width, h, 0))
     shell = shell.cut(socket(0, True, True)).cut(guide(PIN_Z, True))
-    if not coupon:
-        shell = shell.cut(socket(h, False, True)).cut(guide(h - PIN_Z, True))
+    shell = shell.cut(socket(h, False, True)).cut(guide(h - PIN_Z, True))
     return shell
 
 
@@ -213,21 +213,27 @@ def side_print(s):
     return s.translate((0, 0, -s.val().BoundingBox().zmin))
 
 
-def gap_cut(width, height, z):
-    # Cut matching, open-ended tracks into the flared pedestal or through the plate.
+def groove_profile(width):
+    """Section in depth/lateral coordinates, with the mouth at depth zero."""
     a = width / 2
-    r = POST / 2 - GROOVE_DEPTH
+    floor = -GROOVE_DEPTH
+    return [
+        (floor, -a + 0.45),
+        (floor + 0.45, -a),
+        (-0.35, -a),
+        (0, -a - 0.35),
+        (80, -a - 0.35),
+        (80, a + 0.35),
+        (0, a + 0.35),
+        (-0.35, a),
+        (floor + 0.45, a),
+        (floor, a - 0.45),
+    ]
+
+
+def gap_cut(width, height, z):
     p = [
-        (r, PANEL - a + 0.45),
-        (r + 0.45, PANEL - a),
-        (POST / 2 - 0.35, PANEL - a),
-        (POST / 2, PANEL - a - 0.35),
-        (90, PANEL - a - 0.35),
-        (90, PANEL + a + 0.35),
-        (POST / 2, PANEL + a + 0.35),
-        (POST / 2 - 0.35, PANEL + a),
-        (r + 0.45, PANEL + a),
-        (r, PANEL + a - 0.45),
+        (POST / 2 + depth, PANEL + lateral) for depth, lateral in groove_profile(width)
     ]
     cut = prism(p, height, z)
     return cut.union(prism([(y, x) for x, y in p], height, z))
@@ -350,28 +356,21 @@ def plate():
     return s
 
 
-def gauge(nominal):
-    # Three equal-depth groove specimens. The marked end has one notch at
-    # nominal, then two / three notches at the successively wider entrances.
-    block = (
+def gauge():
+    """Two labeled working throats with the same floor and entry as the post."""
+    body = (
         cq.Workplane("XY")
-        .box(34, 12, 8, centered=(True, False, False))
+        .box(25, 10, 5, centered=(True, True, False))
         .edges()
-        .chamfer(0.45)
+        .chamfer(0.35)
     )
-    for i, extra in enumerate((0, 0.15, 0.25)):
-        x = -11 + 11 * i
-        w = nominal + extra
-        profile = [
-            (x - w / 2 + 0.40, 8.2),
-            (x + w / 2 - 0.40, 8.2),
-            (x + w / 2, 8.6),
-            (x + w / 2, 13),
-            (x - w / 2, 13),
-            (x - w / 2, 8.6),
-        ]
-        block = block.cut(prism(profile, 9))
-        for j in range(i + 1):
-            m = x + (j - i / 2) * 2
-            block = block.cut(prism([(m - 0.65, -0.1), (m + 0.65, -0.1), (m, 1)], 9))
-    return block
+    for x, (_, width) in zip((-6, 6), PANELS.values()):
+        section = [(x + offset, 5 + depth) for depth, offset in groove_profile(width)]
+        body = body.cut(prism(section, 5))
+        label = (
+            cq.Workplane("XY")
+            .text(f"{width:.2f}", 3.5, 0.5, font="Arial", kind="bold")
+            .translate((x, -2, 4.65))
+        )
+        body = body.cut(label)
+    return body

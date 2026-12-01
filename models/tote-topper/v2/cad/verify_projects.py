@@ -15,7 +15,7 @@ def read_plate(node, key):
 def check(printer):
     mini = printer == "mini"
     app = (dry_slice.MINI if mini else dry_slice.U1)[0]
-    label = "A1 Mini" if mini else "U1"
+    label = "A1 Mini 0.2 mm" if mini else "U1"
     project = OUT / f"Tote Topper V2 - {label}.3mf"
     scratch = OUT.parents[2] / ".tmp/tote-release/project-check"
     scratch.mkdir(parents=True, exist_ok=True)
@@ -45,14 +45,22 @@ def check(printer):
             cmd, cwd=job, stdout=log, stderr=subprocess.STDOUT, timeout=240, check=True
         )
     plates = config.findall("plate")
-    assert len(plates) == len(list(job.glob("*.gcode"))) == 11
+    assert len(plates) == len(list(job.glob("*.gcode"))) == 10
     result = {}
     for i, p in enumerate(plates, 1):
         name = read_plate(p, "plater_name")
-        assert int(read_plate(p, "plater_id")) == i and name.startswith(f"{i:02} ")
+        assert int(read_plate(p, "plater_id")) == i and not name[0].isdigit()
         names = [
             parts[read_plate(obj, "object_id")] for obj in p.findall("model_instance")
         ]
+        if i == 9:
+            assert name == "Cardboard fit" and names == ["gauge-cardboard"]
+        if i == 10:
+            assert name == "Hardware fit" and sorted(names) == sorted(
+                ["pin-snug", "pin-snug-095", "key-snug", "pin-pusher"]
+            )
+        if i < 10:
+            assert "pin-pusher" not in names
         data = (job / f"plate_{i}.gcode").read_text()
         z = float(re.search(r"max_z_height: ([\d.]+)", data)[1])
         assert abs(z - max(heights[n] for n in names)) < 0.15

@@ -175,7 +175,29 @@
     "watertight": true,
     "cad_valid": true
   },
-  "parts/leg-amazon": {
+  "parts/gauge-cardboard": {
+    "bounds_mm": [
+      [
+        -12.5,
+        -5.0,
+        0.0
+      ],
+      [
+        12.5,
+        5.0,
+        5.0
+      ]
+    ],
+    "size_mm": [
+      25.0,
+      10.0,
+      5.0
+    ],
+    "solid_volume_mm3": 1161.8797705869983,
+    "watertight": true,
+    "cad_valid": true
+  },
+  "parts/leg-board-2p75": {
     "bounds_mm": [
       [
         -181.1999969482422,
@@ -193,11 +215,11 @@
       34.79999923706055,
       34.799999137060546
     ],
-    "solid_volume_mm3": 171766.4841134669,
+    "solid_volume_mm3": 172074.46162135582,
     "watertight": true,
     "cad_valid": true
   },
-  "parts/leg-amazon-mini": {
+  "parts/leg-board-2p75-mini": {
     "bounds_mm": [
       [
         -140.1839141845703,
@@ -215,11 +237,11 @@
       152.24008464813232,
       34.799999137060546
     ],
-    "solid_volume_mm3": 171766.4770119177,
+    "solid_volume_mm3": 172074.4567125808,
     "watertight": true,
     "cad_valid": true
   },
-  "parts/foot-low-amazon": {
+  "parts/foot-low-board-2p75": {
     "bounds_mm": [
       [
         -40.0,
@@ -237,55 +259,11 @@
       80.0,
       25.200000762939457
     ],
-    "solid_volume_mm3": 44894.55932696885,
+    "solid_volume_mm3": 44947.011558526465,
     "watertight": true,
     "cad_valid": true
   },
-  "parts/gauge-amazon": {
-    "bounds_mm": [
-      [
-        -17.0,
-        0.0,
-        0.0
-      ],
-      [
-        17.0,
-        12.0,
-        8.0
-      ]
-    ],
-    "size_mm": [
-      34.0,
-      12.0,
-      8.0
-    ],
-    "solid_volume_mm3": 2958.1044945848967,
-    "watertight": true,
-    "cad_valid": true
-  },
-  "parts/coupon-amazon": {
-    "bounds_mm": [
-      [
-        -30.0,
-        -17.399999618530273,
-        1.0000000116860974e-07
-      ],
-      [
-        1.892930172282597e-15,
-        17.399999618530273,
-        34.79999923706055
-      ]
-    ],
-    "size_mm": [
-      30.000000000000004,
-      34.79999923706055,
-      34.799999137060546
-    ],
-    "solid_volume_mm3": 26305.74077261561,
-    "watertight": true,
-    "cad_valid": true
-  },
-  "parts/leg-spool": {
+  "parts/leg-board-1p75": {
     "bounds_mm": [
       [
         -181.1999969482422,
@@ -303,11 +281,11 @@
       34.79999923706055,
       34.799999137060546
     ],
-    "solid_volume_mm3": 172998.39854011653,
+    "solid_volume_mm3": 173367.97242264973,
     "watertight": true,
     "cad_valid": true
   },
-  "parts/leg-spool-mini": {
+  "parts/leg-board-1p75-mini": {
     "bounds_mm": [
       [
         -140.1839141845703,
@@ -325,11 +303,11 @@
       152.24008464813232,
       34.799999137060546
     ],
-    "solid_volume_mm3": 172998.39190620257,
+    "solid_volume_mm3": 173367.96494980637,
     "watertight": true,
     "cad_valid": true
   },
-  "parts/foot-low-spool": {
+  "parts/foot-low-board-1p75": {
     "bounds_mm": [
       [
         -40.0,
@@ -347,51 +325,7 @@
       80.0,
       25.200000762939457
     ],
-    "solid_volume_mm3": 45104.36826160952,
-    "watertight": true,
-    "cad_valid": true
-  },
-  "parts/gauge-spool": {
-    "bounds_mm": [
-      [
-        -17.0,
-        0.0,
-        0.0
-      ],
-      [
-        17.0,
-        12.0,
-        8.0
-      ]
-    ],
-    "size_mm": [
-      34.0,
-      12.0,
-      8.0
-    ],
-    "solid_volume_mm3": 3048.6970027751704,
-    "watertight": true,
-    "cad_valid": true
-  },
-  "parts/coupon-spool": {
-    "bounds_mm": [
-      [
-        -30.0,
-        -17.399999618530273,
-        1.0000000116860974e-07
-      ],
-      [
-        1.892930172282597e-15,
-        17.399999618530273,
-        34.79999923706055
-      ]
-    ],
-    "size_mm": [
-      30.000000000000004,
-      34.79999923706055,
-      34.799999137060546
-    ],
-    "solid_volume_mm3": 26509.4956808565,
+    "solid_volume_mm3": 45167.310960358736,
     "watertight": true,
     "cad_valid": true
   }

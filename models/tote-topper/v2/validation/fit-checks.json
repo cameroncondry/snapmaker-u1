@@ -1,30 +1,76 @@
 {
-  "print_packages": 18,
+  "print_packages": 15,
+  "exported_slots": {
+    "board-2p75": {
+      "stock_mm": 2.75,
+      "slot_mm": 2.75,
+      "mesh_width_range_mm": {
+        "gauge": [
+          2.75,
+          2.75
+        ],
+        "leg-board-2p75": [
+          2.75,
+          2.75
+        ],
+        "leg-board-2p75-mini": [
+          2.75,
+          2.75
+        ],
+        "foot-low-board-2p75": [
+          2.75,
+          2.75
+        ]
+      }
+    },
+    "board-1p75": {
+      "stock_mm": 1.75,
+      "slot_mm": 1.7,
+      "mesh_width_range_mm": {
+        "gauge": [
+          1.7,
+          1.7
+        ],
+        "leg-board-1p75": [
+          1.7,
+          1.7
+        ],
+        "leg-board-1p75-mini": [
+          1.7,
+          1.7
+        ],
+        "foot-low-board-1p75": [
+          1.7,
+          1.7
+        ]
+      }
+    }
+  },
   "families": {
-    "amazon-vent-snug": {
+    "board-2p75-vent-snug": {
       "gap_mm": 25.2,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 8.807,
+      "groove_to_pin_mm": 8.895,
       "tabletop_margin_mm": 5.81,
       "assembly_pairs": 36
     },
-    "amazon-vent-loose": {
+    "board-2p75-vent-loose": {
       "gap_mm": 25.2,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 8.807,
+      "groove_to_pin_mm": 8.895,
       "tabletop_margin_mm": 5.71,
       "assembly_pairs": 36
     },
-    "amazon-low-snug": {
+    "board-2p75-low-snug": {
       "gap_mm": 3.6,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 8.807,
+      "groove_to_pin_mm": 8.895,
       "tabletop_margin_mm": 5.81,
       "assembly_pairs": 36,
       "pin_free_travel_mm": {
@@ -70,12 +116,12 @@
         }
       }
     },
-    "amazon-low-loose": {
+    "board-2p75-low-loose": {
       "gap_mm": 3.6,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 8.807,
+      "groove_to_pin_mm": 8.895,
       "tabletop_margin_mm": 5.71,
       "assembly_pairs": 36,
       "pin_free_travel_mm": {
@@ -121,39 +167,39 @@
         }
       }
     },
-    "spool-vent-snug": {
+    "board-1p75-vent-snug": {
       "gap_mm": 25.2,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 9.16,
+      "groove_to_pin_mm": 9.267,
       "tabletop_margin_mm": 5.81,
       "assembly_pairs": 36
     },
-    "spool-vent-loose": {
+    "board-1p75-vent-loose": {
       "gap_mm": 25.2,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 9.16,
+      "groove_to_pin_mm": 9.267,
       "tabletop_margin_mm": 5.71,
       "assembly_pairs": 36
     },
-    "spool-low-snug": {
+    "board-1p75-low-snug": {
       "gap_mm": 3.6,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 9.16,
+      "groove_to_pin_mm": 9.267,
       "tabletop_margin_mm": 5.81,
       "assembly_pairs": 36
     },
-    "spool-low-loose": {
+    "board-1p75-low-loose": {
       "gap_mm": 3.6,
       "panel_top_mm": 206.4,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
-      "groove_to_pin_mm": 9.16,
+      "groove_to_pin_mm": 9.267,
       "tabletop_margin_mm": 5.71,
       "assembly_pairs": 36
     }

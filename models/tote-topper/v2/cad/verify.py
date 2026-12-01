@@ -98,12 +98,79 @@ def packages():
             assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
             assert isclose(m.volume, vol(p), rel_tol=0.0003)
         count += 1
-    assert count == 18
+    assert count == 15
     return count
 
 
+def slot_width(mesh, center, axis):
+    """Measure between the nearest two mesh faces intersected by a lateral line."""
+    normal = mesh.face_normals
+    denom = normal @ axis
+    mask = np.abs(denom) > 1e-8
+    triangles = mesh.triangles[mask]
+    distance = (
+        np.einsum("ij,ij->i", triangles[:, 0] - center, normal[mask]) / denom[mask]
+    )
+    hits = center + distance[:, None] * axis
+    inside = (trimesh.triangles.points_to_barycentric(triangles, hits) >= -1e-7).all(
+        axis=1
+    )
+    t = distance[inside]
+    return round(float(t[t > 0].min() - t[t < 0].max()), 4)
+
+
+def check_exported_slots():
+    parts = OUT / "parts"
+    gauge = trimesh.load_mesh(parts / "gauge-cardboard.stl")
+    result = {}
+    # Undo the delivered bed placement so probes use the assembly datums.
+    spin = trimesh.transformations.rotation_matrix
+    bed = np.eye(4)
+    bed[2, 3] = g.POST / 2
+    bed = bed @ spin(-np.pi / 2, [0, 1, 0]) @ spin(-np.pi / 4, [0, 0, 1])
+    for x, (family, (stock, width)) in zip((-6, 6), g.PANELS.items()):
+        values = {
+            "gauge": [slot_width(gauge, np.array([x, 3.3, 2.5]), np.array([1, 0, 0]))]
+        }
+        for name in ("leg-" + family, "leg-" + family + "-mini", "foot-low-" + family):
+            mesh = trimesh.load_mesh(parts / (name + ".stl"))
+            zs = (g.SLAB + 1, g.GROUP - 1)
+            if name.startswith("leg-"):
+                placement = (
+                    spin(np.pi / 4, [0, 0, 1]) @ bed if name.endswith("mini") else bed
+                )
+                mesh.apply_transform(np.linalg.inv(placement))
+                zs = (1, g.PIN_Z, g.LENGTH / 2, g.LENGTH - g.PIN_Z, g.LENGTH - 1)
+            readings = []
+            for z in zs:
+                for depth in (0.8, 2.5):
+                    c = np.array([g.POST / 2 - depth, g.PANEL, z])
+                    readings.extend(
+                        [
+                            slot_width(mesh, c, np.array([0, 1, 0])),
+                            slot_width(mesh, c[[1, 0, 2]], np.array([1, 0, 0])),
+                        ]
+                    )
+            values[name] = readings
+        assert all(
+            abs(v - width) < 0.002 for readings in values.values() for v in readings
+        ), values
+        result[family] = {
+            "stock_mm": stock,
+            "slot_mm": width,
+            "mesh_width_range_mm": {
+                k: [min(readings), max(readings)] for k, readings in values.items()
+            },
+        }
+    return result
+
+
 def main():
-    report = {"print_packages": packages(), "families": {}}
+    report = {
+        "print_packages": packages(),
+        "exported_slots": check_exported_slots(),
+        "families": {},
+    }
     plate = g.plate()
     assert abs(plate.val().BoundingBox().zmax - g.PLATE_HEIGHT) < 0.001
     stacked = plate.translate((0, 0, g.PLATE_HEIGHT))
@@ -141,17 +208,6 @@ def main():
         mouth_gap = groove.val().distance(g.guide(g.PIN_Z, True).val())
         assert min(socket_gap, mouth_gap) > 5.0, (family, socket_gap, mouth_gap)
         assert vol(g.foot(width).cut(g.foot())) < 1e-6
-        section = g.gauge(nom)
-        for i, extra in enumerate((0, 0.15, 0.25)):
-            centre = -11 + 11 * i
-            assert (
-                overlap(section, box(nom + extra - 0.002, 2, 5, (centre, 10.5, 4)))
-                < 1e-6
-            )
-            assert (
-                overlap(section, box(nom + extra + 0.02, 2, 5, (centre, 10.5, 4)))
-                > 0.01
-            )
         for style, foot, floor in (
             ("vent", g.foot(), g.GROUP),
             ("low", g.foot(width), g.SLAB),
@@ -193,10 +249,11 @@ def main():
                             )
                             > 1e-5
                         ) == hit
-                # Real rectangular panels enter both slots and stop at the specified plane.
+                # The thin stock must compress by 0.05 mm to enter. Check the
+                # seated envelope independently of the cardboard's springback.
                 panel = box(
                     65,
-                    nom,
+                    min(nom, width),
                     top - floor,
                     (
                         g.POST / 2 - g.GROOVE_DEPTH + 0.55 + 32.5,
@@ -248,7 +305,7 @@ def main():
                     tabletop_margin_mm=round(margin, 2),
                     assembly_pairs=36,
                 )
-                if family == "amazon" and style == "low":
+                if family == "board-2p75" and style == "low":
                     for holder, insert, z in (
                         ("foot", "lower_key", g.GROUP - g.PIN_Z),
                         ("post", "lower_key", g.GROUP + g.PIN_Z),

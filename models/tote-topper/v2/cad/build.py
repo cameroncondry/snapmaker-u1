@@ -93,7 +93,8 @@ def main():
         save("pin-" + label, p)
         fits[label] = k, p
     save("pin-snug-095", g.pin(0.1, 0.95))
-    for family, (nominal, width) in g.PANELS.items():
+    save("gauge-cardboard", g.gauge())
+    for family, (_, width) in g.PANELS.items():
         post = g.leg(width)
         side = g.side_print(post)
         low = g.foot(width)
@@ -104,8 +105,6 @@ def main():
             False,
         )
         save("foot-low-" + family, low)
-        save("gauge-" + family, g.gauge(nominal))
-        save("coupon-" + family, g.side_print(g.leg(width, 30, True)))
         for style, base in (("vent", vent), ("low", low)):
             for label, (key, pin) in fits.items():
                 parts = assembly(post, base, plate, key, pin)
@@ -127,7 +126,11 @@ def main():
         focus=(0, 0, 106),
         scale=3.35,
     )
-    section = g.leg(g.PANELS["amazon"][1], 30, True).rotate((0, 0, 15), (1, 1, 15), 180)
+    section = (
+        g.leg(g.PANELS["board-2p75"][1])
+        .intersect(cq.Workplane("XY").box(80, 80, 30, centered=(True, True, False)))
+        .rotate((0, 0, 15), (1, 1, 15), 180)
+    )
     mask = cq.Workplane("XY").box(100, 80, 80).translate((0, -46, 20))
     render_scene(
         [
