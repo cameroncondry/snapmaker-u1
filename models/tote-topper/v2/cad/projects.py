@@ -31,18 +31,12 @@ def project(printer, baseline_path=None):
     def row(*names):
         return [(n, (i - (len(names) - 1) / 2) * 43, 0) for i, n in enumerate(names)]
 
-    def hardware(fit):
-        return [("key-" + fit, x, -17) for x in (-16, 16)] + [
-            ("pin-" + fit, x, y) for x in (-23, 23) for y in (8, 22)
+    def hardware(key_fit, pin_fit):
+        return [("key-" + key_fit, x, -17) for x in (-16, 16)] + [
+            ("pin-" + pin_fit, x, y) for x in (-23, 23) for y in (8, 22)
         ]
 
-    trials = ["pin-trial-000", "pin-interference-005", "pin-interference-010"]
     plates = [
-        (
-            "Pin experiment and cardboard fit",
-            [(name, x, -9) for name, x in zip(trials, (-43, 0, 43))]
-            + [("gauge-cardboard", 0, 12)],
-        ),
         (
             "Starter kit - pin fits and cardboard",
             [
@@ -58,8 +52,9 @@ def project(printer, baseline_path=None):
         ("Vent foot", row("foot-vent")),
         ("Low foot - 2.75 mm board", row("foot-low-board-2p75")),
         ("Low foot - 1.75 mm board", row("foot-low-board-1p75")),
-        ("One corner - Snug hardware", hardware("snug")),
-        ("One corner - Loose hardware", hardware("loose")),
+        ("One corner - Perfect hardware", hardware("snug", "perfect")),
+        ("One corner - Snug hardware", hardware("snug", "snug")),
+        ("One corner - Loose hardware", hardware("loose", "loose")),
         ("Leg - 2.75 mm board", row("leg-board-2p75" + suffix)),
         ("Leg - 1.75 mm board", row("leg-board-1p75" + suffix)),
     ]
@@ -70,6 +65,9 @@ def project(printer, baseline_path=None):
     with ZipFile(baseline_path or dest) as baseline:
         settings_bytes = baseline.read("Metadata/project_settings.config")
         settings = json.loads(settings_bytes)
+        if mini and settings.get("fill_multiline") != "1":
+            settings["fill_multiline"] = "1"
+            settings_bytes = json.dumps(settings, indent=2, ensure_ascii=False).encode()
         expected_machine = "Bambu Lab A1 mini" if mini else "Snapmaker U1"
         expected_nozzles = [0.2] if mini else [0.4] * 4
         if (

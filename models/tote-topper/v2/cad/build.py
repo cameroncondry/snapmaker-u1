@@ -93,7 +93,7 @@ def main():
         save("pin-" + label, p)
         fits[label] = k, p
     save("pin-snug-095", g.pin(0.1, 0.95))
-    save("pin-perfect", g.trial_pin(0.00, dots=False))
+    save("pin-perfect", g.perfect_pin())
     for name, gap in g.TRIAL_PINS.items():
         save(name, g.trial_pin(gap))
     save("gauge-cardboard", g.gauge())

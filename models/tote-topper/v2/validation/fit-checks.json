@@ -46,7 +46,7 @@
       }
     }
   },
-  "trial_pins": {
+  "detent_pins": {
     "pin-trial-000": {
       "land_width_mm": 4.8,
       "peak_width_mm": 5.2,
@@ -73,6 +73,17 @@
       "head_marks": 3,
       "relaxed_seating": true,
       "compressed_path_angle_deg": 1.45
+    },
+    "pin-perfect": {
+      "land_width_mm": 5.04,
+      "peak_width_mm": 5.46,
+      "pocket_relief_per_face_mm": 0.05,
+      "slit_mm": 0.85,
+      "head_marks": 1,
+      "relaxed_seating": true,
+      "compressed_path_angle_deg": 1.5,
+      "compressed_throat_margin_mm": 0.0094,
+      "compressed_tip_gap_mm": 0.0309
     }
   },
   "pin_identification": {

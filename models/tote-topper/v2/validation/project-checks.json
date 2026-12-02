@@ -1,15 +1,5 @@
 {
   "A1 Mini": {
-    "Pin experiment and cardboard fit": {
-      "objects": [
-        "pin-trial-000",
-        "pin-interference-005",
-        "pin-interference-010",
-        "gauge-cardboard"
-      ],
-      "all_objects_tool": 1,
-      "layout_verified": true
-    },
     "Starter kit - pin fits and cardboard": {
       "objects": [
         "pin-perfect",
@@ -46,6 +36,18 @@
     "Low foot - 1.75 mm board": {
       "objects": [
         "foot-low-board-1p75"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true
+    },
+    "One corner - Perfect hardware": {
+      "objects": [
+        "key-snug",
+        "key-snug",
+        "pin-perfect",
+        "pin-perfect",
+        "pin-perfect",
+        "pin-perfect"
       ],
       "all_objects_tool": 1,
       "layout_verified": true
@@ -90,16 +92,6 @@
     }
   },
   "U1": {
-    "Pin experiment and cardboard fit": {
-      "objects": [
-        "pin-trial-000",
-        "pin-interference-005",
-        "pin-interference-010",
-        "gauge-cardboard"
-      ],
-      "all_objects_tool": 1,
-      "layout_verified": true
-    },
     "Starter kit - pin fits and cardboard": {
       "objects": [
         "pin-perfect",
@@ -136,6 +128,18 @@
     "Low foot - 1.75 mm board": {
       "objects": [
         "foot-low-board-1p75"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true
+    },
+    "One corner - Perfect hardware": {
+      "objects": [
+        "key-snug",
+        "key-snug",
+        "pin-perfect",
+        "pin-perfect",
+        "pin-perfect",
+        "pin-perfect"
       ],
       "all_objects_tool": 1,
       "layout_verified": true

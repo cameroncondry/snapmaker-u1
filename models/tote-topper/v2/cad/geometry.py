@@ -174,7 +174,15 @@ def pin(gap, slit_width=1.14):
     return mark_head(body, {0.10: 2, 0.20: 3}[gap], dots=False)
 
 
-def trial_pin(gap, dots=True):
+def trial_pin(gap):
+    return mark_head(detent_pin(gap, 0.20), 1 + round(-gap / 0.05), dots=True)
+
+
+def perfect_pin():
+    return mark_head(detent_pin(-0.12, 0.21), 1, dots=False)
+
+
+def detent_pin(gap, bump_rise):
     # Clearance is measured on the short lands inside the key pocket.
     # The shank passing through the seated throat has 0.08 mm relief per face.
     land = 2.40 - gap
@@ -186,8 +194,8 @@ def trial_pin(gap, dots=True):
         (-3.15, 2.32),
         (-2.05, land),
         (-1.15, land),
-        (-0.65, land + 0.20),
-        (0.45, land + 0.20),
+        (-0.65, land + bump_rise),
+        (0.45, land + bump_rise),
         (1.85, land),
         (2.05, land),
         (3.15, 2.32),
@@ -196,8 +204,7 @@ def trial_pin(gap, dots=True):
         (16.65, 2.38),
         (17.15, 2.34),
     ]
-    p = fork(side, 0.85, 1.66)
-    return mark_head(p, 1 + round(-gap / 0.05), dots)
+    return fork(side, 0.85, 1.66)
 
 
 def mark_head(pin, count, dots):

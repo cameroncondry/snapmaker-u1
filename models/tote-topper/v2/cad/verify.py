@@ -209,7 +209,7 @@ def check_head_marks():
     return result
 
 
-def check_trial_pins():
+def check_detent_pins():
     # The pocket and both key bores are identical in Snug and Loose keys.
     key = g.key(0.10).translate((0, 0, -g.HALF))
     fixtures = {
@@ -218,8 +218,12 @@ def check_trial_pins():
         "foot": (g.foot().translate((0, 0, -g.GROUP)), -g.PIN_Z),
     }
     result = {}
-    for mark, (name, gap) in enumerate(g.TRIAL_PINS.items(), 1):
-        pin = g.trial_pin(gap)
+    cases = [
+        (name, gap, g.trial_pin(gap), mark, 0.40, 1.45)
+        for mark, (name, gap) in enumerate(g.TRIAL_PINS.items(), 1)
+    ]
+    cases.append(("pin-perfect", -0.12, g.perfect_pin(), 1, 0.42, 1.50))
+    for name, gap, pin, mark, peak_increment, angle in cases:
         mesh = trimesh.load_mesh(OUT / "parts" / (name + ".stl"))
 
         # Recover the two outermost Y intersections from the actual mesh at mid-height.
@@ -230,11 +234,11 @@ def check_trial_pins():
         width = width_at(-1.6)
         peak = width_at(0)
         assert abs(width - (4.8 - 2 * gap)) < 0.001
-        assert abs(peak - width - 0.40) < 0.001
+        assert abs(peak - width - peak_increment) < 0.001
         slit = slot_width(mesh, np.array([-2, 0, 1.8]), np.array([0, 1, 0]))
         assert abs(slit - 0.85) < 0.001
         for housing, z in fixtures.values():
-            pins(housing, key, pin, z, angle=1.45)
+            pins(housing, key, pin, z, angle=angle)
         # In the bare key the seated detent blocks rigid translation either way.
         for d in (-3, 3):
             assert (
@@ -248,8 +252,24 @@ def check_trial_pins():
             slit_mm=slit,
             head_marks=mark,
             relaxed_seating=True,
-            compressed_path_angle_deg=1.45,
+            compressed_path_angle_deg=angle,
         )
+        if name == "pin-perfect":
+            # Sweep clearance: all portions of the spring that enter the 4.80
+            # throat must fit the full width, even between sampled axial poses.
+            moving = compress(pin, angle)
+            spring = moving.intersect(box(31, 10, 5, (5.5, 0, 0)))
+            bounds = spring.val().BoundingBox()
+            throat_margin = 2.40 - max(bounds.ymax, -bounds.ymin)
+            assert throat_margin > 0, throat_margin
+            tips = moving.intersect(box(0.25, 10, 5, (17.0, 0, 0))).solids().vals()
+            assert len(tips) == 2
+            tip_gap = tips[0].distance(tips[1])
+            assert tip_gap > 0.001, tip_gap
+            result[name].update(
+                compressed_throat_margin_mm=round(throat_margin, 4),
+                compressed_tip_gap_mm=round(tip_gap, 4),
+            )
     return result
 
 
@@ -257,7 +277,7 @@ def main():
     report = {
         "print_packages": packages(),
         "exported_slots": check_exported_slots(),
-        "trial_pins": check_trial_pins(),
+        "detent_pins": check_detent_pins(),
         "pin_identification": check_head_marks(),
         "families": {},
     }

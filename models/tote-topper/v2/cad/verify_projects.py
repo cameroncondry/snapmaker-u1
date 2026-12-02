@@ -21,9 +21,7 @@ def check(printer, gcode_dir=None, baseline=None):
     label = "A1 Mini" if mini else "U1"
     side = 180 if mini else 270
     suffix = "-mini" if mini else ""
-    trials = ["pin-trial-000", "pin-interference-005", "pin-interference-010"]
     expected = {
-        "Pin experiment and cardboard fit": trials + ["gauge-cardboard"],
         "Starter kit - pin fits and cardboard": [
             "pin-perfect",
             "pin-snug",
@@ -36,6 +34,7 @@ def check(printer, gcode_dir=None, baseline=None):
         "Vent foot": ["foot-vent"],
         "Low foot - 2.75 mm board": ["foot-low-board-2p75"],
         "Low foot - 1.75 mm board": ["foot-low-board-1p75"],
+        "One corner - Perfect hardware": ["key-snug"] * 2 + ["pin-perfect"] * 4,
         "One corner - Snug hardware": ["key-snug"] * 2 + ["pin-snug"] * 4,
         "One corner - Loose hardware": ["key-loose"] * 2 + ["pin-loose"] * 4,
         "Leg - 2.75 mm board": ["leg-board-2p75" + suffix],
@@ -54,9 +53,14 @@ def check(printer, gcode_dir=None, baseline=None):
         [0.2] if mini else [0.4] * 4
     )
     assert settings["print_settings_id"] and any(settings["filament_settings_id"])
+    assert settings["fill_multiline"] == "1"
     if baseline:
         with ZipFile(baseline) as saved:
-            assert raw_settings == saved.read("Metadata/project_settings.config")
+            prepared = saved.read("Metadata/project_settings.config")
+            if mini:
+                assert settings == (json.loads(prepared) | {"fill_multiline": "1"})
+            else:
+                assert raw_settings == prepared
             old_plates = ET.fromstring(
                 saved.read("Metadata/model_settings.config")
             ).findall("plate")
@@ -78,6 +82,7 @@ def check(printer, gcode_dir=None, baseline=None):
     heights = json.loads((OUT / "validation/mesh-checks.json").read_text())
     plates = config.findall("plate")
     assert [meta(p, "plater_name") for p in plates] == list(expected)
+    assert all(item.get("printable") == "1" for item in items.values())
     used = []
     result = {}
     for i, plate in enumerate(plates):
