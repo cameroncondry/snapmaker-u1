@@ -398,11 +398,11 @@
     ]
   },
   "pin-interference-005": {
-    "min_wall_mm": 0.1367073110294008,
+    "min_wall_mm": 1.4999999999999982,
     "min_wall_at": [
-      -17.246666666666666,
-      -0.96,
-      3.5233333333333348
+      -17.4,
+      -2.36,
+      1.7999999999999998
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -412,8 +412,8 @@
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": false,
-        "detail": "min wall 0.1367mm below min 1.5mm at (-17.25, -0.96, 3.52), alignment 0.71",
+        "passed": true,
+        "detail": null,
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -437,11 +437,11 @@
     ]
   },
   "pin-interference-010": {
-    "min_wall_mm": 0.1367073110294008,
+    "min_wall_mm": 1.3625466352877496,
     "min_wall_at": [
-      -17.246666666666666,
-      -0.96,
-      3.5233333333333348
+      -17.08,
+      -1.7320674999999999,
+      1.89108
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -452,7 +452,7 @@
       {
         "name": "wall_min:1.5",
         "passed": false,
-        "detail": "min wall 0.1367mm below min 1.5mm at (-17.25, -0.96, 3.52), alignment 0.71",
+        "detail": "min wall 1.3625mm below min 1.5mm at (-17.08, -1.73, 1.89), alignment 0.87",
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -476,11 +476,11 @@
     ]
   },
   "pin-loose": {
-    "min_wall_mm": 1.4999999999999982,
+    "min_wall_mm": 1.1418689804212283,
     "min_wall_at": [
-      -15.9,
-      2.8133333333333335,
-      1.2766666666666666
+      -17.36356172207492,
+      -1.517271071722601,
+      0.8067824138726222
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -490,8 +490,8 @@
     "assertions": [
       {
         "name": "wall_min:1.5",
-        "passed": true,
-        "detail": null,
+        "passed": false,
+        "detail": "min wall 1.1419mm below min 1.5mm at (-17.36, -1.52, 0.81), alignment 0.71",
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -515,11 +515,11 @@
     ]
   },
   "pin-perfect": {
-    "min_wall_mm": 0.1367073110294008,
+    "min_wall_mm": 1.1418689804212283,
     "min_wall_at": [
-      -17.246666666666666,
-      -0.96,
-      3.5233333333333348
+      -17.36356172207492,
+      -0.017271071722601134,
+      0.8067824138726222
     ],
     "overhang": {
       "area_mm2": 0.0,
@@ -530,7 +530,7 @@
       {
         "name": "wall_min:1.5",
         "passed": false,
-        "detail": "min wall 0.1367mm below min 1.5mm at (-17.25, -0.96, 3.52), alignment 0.71",
+        "detail": "min wall 1.1419mm below min 1.5mm at (-17.36, -0.02, 0.81), alignment 0.71",
         "value": null,
         "measured": null,
         "witness_mm": null,
@@ -593,6 +593,45 @@
     ]
   },
   "pin-snug": {
+    "min_wall_mm": 1.1418689804211368,
+    "min_wall_at": [
+      -17.363561722074856,
+      -0.7327289282773962,
+      2.7932175861274433
+    ],
+    "overhang": {
+      "area_mm2": 0.0,
+      "max_angle_deg": 45.000000000061846,
+      "regions": []
+    },
+    "assertions": [
+      {
+        "name": "wall_min:1.5",
+        "passed": false,
+        "detail": "min wall 1.1419mm below min 1.5mm at (-17.36, -0.73, 2.79), alignment 0.71",
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      },
+      {
+        "name": "overhang_max:45",
+        "passed": true,
+        "detail": null,
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      }
+    ]
+  },
+  "pin-snug-095": {
     "min_wall_mm": 1.4999999999999982,
     "min_wall_at": [
       -15.9,
@@ -631,11 +670,11 @@
       }
     ]
   },
-  "pin-snug-095": {
+  "pin-trial-000": {
     "min_wall_mm": 1.4999999999999982,
     "min_wall_at": [
       -15.9,
-      2.8466666666666662,
+      2.8533333333333326,
       1.2766666666666666
     ],
     "overhang": {

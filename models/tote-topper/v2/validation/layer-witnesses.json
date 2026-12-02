@@ -94,65 +94,11 @@
       "Outer wall": 0.164
     }
   },
-  "pin-interference-005": {
-    "3.45": {
-      "Outer wall": 0.028,
-      "Inner wall": 0.99
-    },
-    "3.65": {
-      "Outer wall": 0.674,
-      "Top surface": 1.934
-    }
-  },
-  "pin-interference-010": {
-    "3.45": {
-      "Outer wall": 0.028,
-      "Inner wall": 0.99
-    },
-    "3.65": {
-      "Outer wall": 0.674
-    }
-  },
-  "pin-loose": {
-    "1.25": {
-      "Inner wall": 0.648,
-      "Outer wall": 0.21,
-      "Internal solid infill": 1.569
-    },
-    "1.45": {
-      "Inner wall": 0.648,
-      "Outer wall": 0.21,
-      "Internal solid infill": 1.569
-    }
-  },
-  "pin-perfect": {
-    "3.45": {
-      "Inner wall": 0.99,
-      "Outer wall": 0.028,
-      "Internal solid infill": 1.737
-    },
-    "3.65": {
-      "Outer wall": 0.674,
-      "Top surface": 1.049
-    }
-  },
   "pin-pusher": {
     "0.25": {
       "Inner wall": 0.116,
       "Outer wall": 0.357,
       "Bottom surface": 0.451
-    }
-  },
-  "pin-snug": {
-    "1.25": {
-      "Inner wall": 0.663,
-      "Outer wall": 0.21,
-      "Internal solid infill": 1.505
-    },
-    "1.45": {
-      "Inner wall": 0.663,
-      "Outer wall": 0.21,
-      "Internal solid infill": 1.505
     }
   },
   "pin-snug-095": {

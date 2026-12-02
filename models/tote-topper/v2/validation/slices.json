@@ -122,54 +122,6 @@
       "Top surface"
     ]
   },
-  "u1/pin-interference-005": {
-    "grams": 0.58,
-    "height_mm": 3.65,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Top surface"
-    ]
-  },
-  "u1/pin-interference-010": {
-    "grams": 0.58,
-    "height_mm": 3.65,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Top surface"
-    ]
-  },
-  "u1/pin-loose": {
-    "grams": 0.53,
-    "height_mm": 3.65,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Top surface"
-    ]
-  },
-  "u1/pin-perfect": {
-    "grams": 0.58,
-    "height_mm": 3.65,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Top surface"
-    ]
-  },
   "u1/pin-pusher": {
     "grams": 1.17,
     "height_mm": 3.05,
@@ -186,18 +138,6 @@
   },
   "u1/pin-snug-095": {
     "grams": 0.58,
-    "height_mm": 3.65,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Top surface"
-    ]
-  },
-  "u1/pin-snug": {
-    "grams": 0.56,
     "height_mm": 3.65,
     "features": [
       "Bottom surface",
@@ -289,45 +229,6 @@
       "Outer wall",
       "Overhang wall",
       "Sparse infill",
-      "Top surface"
-    ]
-  },
-  "mini/pin-interference-005": {
-    "grams": 0.64,
-    "height_mm": 3.58,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Gap infill",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Top surface"
-    ]
-  },
-  "mini/pin-interference-010": {
-    "grams": 0.64,
-    "height_mm": 3.58,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Gap infill",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
-      "Top surface"
-    ]
-  },
-  "mini/pin-perfect": {
-    "grams": 0.64,
-    "height_mm": 3.58,
-    "features": [
-      "Bottom surface",
-      "Custom",
-      "Gap infill",
-      "Inner wall",
-      "Internal solid infill",
-      "Outer wall",
       "Top surface"
     ]
   }

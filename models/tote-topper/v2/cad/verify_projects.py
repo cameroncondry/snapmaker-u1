@@ -9,24 +9,29 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from projects import OUT, dry_slice
+from projects import OUT
 
 
 def meta(node, key):
     return node.find(f"metadata[@key='{key}']").get("value")
 
 
-def check(printer, gcode_dir=None):
+def check(printer, gcode_dir=None, baseline=None):
     mini = printer == "mini"
     label = "A1 Mini" if mini else "U1"
     side = 180 if mini else 270
     suffix = "-mini" if mini else ""
-    trials = ["pin-perfect", "pin-interference-005", "pin-interference-010"]
+    trials = ["pin-trial-000", "pin-interference-005", "pin-interference-010"]
     expected = {
         "Pin experiment and cardboard fit": trials + ["gauge-cardboard"],
-        "Key, pin fits and pusher": ["pin-loose", "pin-snug", "pin-snug-095"]
-        + trials
-        + ["key-snug", "pin-pusher"],
+        "Starter kit - pin fits and cardboard": [
+            "pin-perfect",
+            "pin-snug",
+            "pin-loose",
+            "key-snug",
+            "gauge-cardboard",
+            "pin-pusher",
+        ],
         "Top plate": ["plate"],
         "Vent foot": ["foot-vent"],
         "Low foot - 2.75 mm board": ["foot-low-board-2p75"],
@@ -38,28 +43,36 @@ def check(printer, gcode_dir=None):
     }
     with ZipFile(OUT / f"Tote Topper V2 - {label}.3mf") as package:
         assert package.testzip() is None
-        settings = json.loads(package.read("Metadata/project_settings.config"))
+        raw_settings = package.read("Metadata/project_settings.config")
+        settings = json.loads(raw_settings)
         config = ET.fromstring(package.read("Metadata/model_settings.config"))
         model = ET.fromstring(package.read("3D/3dmodel.model"))
-    assert settings.keys() <= {
-        "printer_settings_id",
-        "printer_model",
-        "printer_variant",
-        "nozzle_diameter",
-        "printable_area",
-        "printable_height",
-        "bed_exclude_area",
-        "print_settings_id",
-        "filament_settings_id",
-    }
-    assert (
-        settings["printer_settings_id"] == (dry_slice.MINI if mini else dry_slice.U1)[2]
+    assert settings["printer_model"] == (
+        "Bambu Lab A1 mini" if mini else "Snapmaker U1"
     )
-    assert settings["print_settings_id"] == "" and settings["filament_settings_id"] == [
-        ""
-    ]
+    assert list(map(float, settings["nozzle_diameter"])) == (
+        [0.2] if mini else [0.4] * 4
+    )
+    assert settings["print_settings_id"] and any(settings["filament_settings_id"])
+    if baseline:
+        with ZipFile(baseline) as saved:
+            assert raw_settings == saved.read("Metadata/project_settings.config")
+            old_plates = ET.fromstring(
+                saved.read("Metadata/model_settings.config")
+            ).findall("plate")
+        for k in ("locked", "filament_map_mode", "filament_maps"):
+
+            def values(plates):
+                return {
+                    el.get("value")
+                    for p in plates
+                    for el in p.findall(f"metadata[@key='{k}']")
+                }
+
+            assert values(config.findall("plate")) == values(old_plates)
     assert model.get("unit") == "millimeter"
     objects = {o.get("id"): o for o in config.findall("object")}
+    assert all(meta(o, "extruder") == "1" for o in objects.values())
     resources = {o.get("id"): o for o in model.findall(".//{*}resources/{*}object")}
     items = {o.get("objectid"): o for o in model.findall(".//{*}build/{*}item")}
     heights = json.loads((OUT / "validation/mesh-checks.json").read_text())
@@ -112,7 +125,7 @@ def check(printer, gcode_dir=None):
             a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1]
             for a, b in combinations(boxes, 2)
         )
-        record = {"objects": names, "layout_verified": True}
+        record = {"objects": names, "all_objects_tool": 1, "layout_verified": True}
         gcode = gcode_dir / f"plate_{i+1}.gcode" if gcode_dir else None
         if gcode and gcode.is_file():
             data = gcode.read_text()
@@ -148,9 +161,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mini-gcode", type=Path)
     parser.add_argument("--u1-gcode", type=Path)
+    parser.add_argument("--mini-baseline", type=Path)
+    parser.add_argument("--u1-baseline", type=Path)
     args = parser.parse_args()
     result = dict(
-        check(p, d) for p, d in (("mini", args.mini_gcode), ("u1", args.u1_gcode))
+        check(p, d, args.mini_baseline if p == "mini" else args.u1_baseline)
+        for p, d in (("mini", args.mini_gcode), ("u1", args.u1_gcode))
     )
     (OUT / "validation/project-checks.json").write_text(
         json.dumps(result, indent=2) + "\n"

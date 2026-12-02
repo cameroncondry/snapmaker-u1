@@ -98,7 +98,7 @@ def packages():
             assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
             assert isclose(m.volume, vol(p), rel_tol=0.0003)
         count += 1
-    assert count == 18
+    assert count == 19
     return count
 
 
@@ -165,6 +165,50 @@ def check_exported_slots():
     return result
 
 
+def check_head_marks():
+    # Section the delivered STL inside the exposed face: an outer boundary
+    # plus one closed loop per engraving. Fit parts stay in assembly coordinates.
+    result = {}
+    for name, (count, dots) in {
+        "pin-perfect": (1, False),
+        "pin-snug": (2, False),
+        "pin-loose": (3, False),
+        **{n: (i, True) for i, n in enumerate(g.TRIAL_PINS, 1)},
+    }.items():
+        mesh = trimesh.load_mesh(OUT / "parts" / (name + ".stl"))
+
+        def section(x):
+            from scipy.sparse import coo_matrix
+            from scipy.sparse.csgraph import connected_components
+
+            segments = trimesh.intersections.mesh_plane(mesh, [1, 0, 0], [x, 0, 0])
+            points, indices = np.unique(
+                np.round(segments.reshape(-1, 3), 6), axis=0, return_inverse=True
+            )
+            edges = indices.reshape(-1, 2)
+            assert np.all(np.bincount(indices.flatten()) == 2), "Open contour"
+            graph = coo_matrix(
+                (np.ones(len(edges)), edges.T), shape=(len(points), len(points))
+            )
+            n, component = connected_components(graph, directed=False)
+            return [points[component == i] for i in range(n)]
+
+        loops = [path for path in section(-17.35) if np.ptp(path[:, 1]) < 2]
+        assert len(loops) == count and len(section(-17.07)) == 1, name
+        for i, path in enumerate(sorted(loops, key=lambda p: p[:, 1].min())):
+            lo, hi = path.min(axis=0), path.max(axis=0)
+            assert abs((lo[1] + hi[1]) / 2 - (i - (count - 1) / 2) * 1.5) < 0.02
+            assert abs((lo[2] + hi[2]) / 2 - g.SLAB / 2) < 0.02
+            dims = hi - lo
+            assert abs(dims[2] - dims[1] - (0 if dots else 1.12)) < 0.04
+        result[name] = {
+            "face": "outward (-X)",
+            "mark": "dot" if dots else "line",
+            "count": count,
+        }
+    return result
+
+
 def check_trial_pins():
     # The pocket and both key bores are identical in Snug and Loose keys.
     key = g.key(0.10).translate((0, 0, -g.HALF))
@@ -189,10 +233,6 @@ def check_trial_pins():
         assert abs(peak - width - 0.40) < 0.001
         slit = slot_width(mesh, np.array([-2, 0, 1.8]), np.array([0, 1, 0]))
         assert abs(slit - 0.85) < 0.001
-        # Mark bottoms are 0.425 mm below the head surface, clear of the spring.
-        for i in range(3):
-            probe = box(0.1, 0.2, 0.1, (-16.85 + i, 0, g.SLAB - 0.15))
-            assert (overlap(pin, probe) < 1e-6) == (i < mark)
         for housing, z in fixtures.values():
             pins(housing, key, pin, z, angle=1.45)
         # In the bare key the seated detent blocks rigid translation either way.
@@ -218,6 +258,7 @@ def main():
         "print_packages": packages(),
         "exported_slots": check_exported_slots(),
         "trial_pins": check_trial_pins(),
+        "pin_identification": check_head_marks(),
         "families": {},
     }
     plate = g.plate()

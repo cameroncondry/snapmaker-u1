@@ -19,7 +19,7 @@ PANEL = -3.5
 PANELS = {"board-2p75": (2.75, 2.75), "board-1p75": (1.75, 1.70)}
 FITS = {"snug": 0.10, "loose": 0.20}
 TRIAL_PINS = {
-    "pin-perfect": 0.00,
+    "pin-trial-000": 0.00,
     "pin-interference-005": -0.05,
     "pin-interference-010": -0.10,
 }
@@ -168,10 +168,13 @@ def pin(gap, slit_width=1.14):
         (16.65, a),
         (17.15, a - 0.05),
     ]
-    return fork(side, slit_width, 1.30)
+    body = fork(side, slit_width, 1.30)
+    if slit_width == 0.95:  # Retained as the original, unmarked comparison pin.
+        return body
+    return mark_head(body, {0.10: 2, 0.20: 3}[gap], dots=False)
 
 
-def trial_pin(gap):
+def trial_pin(gap, dots=True):
     # Clearance is measured on the short lands inside the key pocket.
     # The shank passing through the seated throat has 0.08 mm relief per face.
     land = 2.40 - gap
@@ -194,15 +197,24 @@ def trial_pin(gap):
         (17.15, 2.34),
     ]
     p = fork(side, 0.85, 1.66)
-    # Shallow tactile marks stay behind the flexure and clear of the head stop.
-    for i in range(1 + round(-gap / 0.05)):
-        mark = (
-            cq.Workplane("XY")
-            .box(0.60, 2.5, 0.45)
-            .translate((-16.85 + i, 0, SLAB - 0.20))
-        )
-        p = p.cut(mark)
-    return p
+    return mark_head(p, 1 + round(-gap / 0.05), dots)
+
+
+def mark_head(pin, count, dots):
+    # The exposed end is the -X face at x=-17.40. The bed face is Z=0.
+    # A tapered recess rises 0.32 mm over 0.32 mm, including its rounded ends.
+    for i in range(count):
+        y = (i - (count - 1) / 2) * 1.50
+        wires = []
+        for x, inset in ((-17.41, 0), (-17.08, 0.33)):
+            face = cq.Workplane("YZ").workplane(offset=x).center(y, SLAB / 2)
+            if dots:
+                outline = face.circle(0.58 - inset)
+            else:
+                outline = face.slot2D(2.08 - 2 * inset, 0.96 - 2 * inset, angle=90)
+            wires.append(outline.val())
+        pin = pin.cut(cq.Solid.makeLoft(wires, ruled=True))
+    return pin
 
 
 def fork(side, slit_width, tip_width):

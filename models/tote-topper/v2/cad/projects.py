@@ -1,15 +1,14 @@
 """Build unsliced, named-plate projects with the installed printer profiles."""
 
+import argparse
+import tempfile
 from math import ceil, sqrt
 from pathlib import Path
 import json
-import sys
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
 OUT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(OUT.parent / "tools"))
-import dry_slice
 
 CORE = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
 ET.register_namespace("", CORE)
@@ -23,7 +22,7 @@ def meta(node, key, value):
     ET.SubElement(node, "metadata", key=key, value=str(value))
 
 
-def project(printer):
+def project(printer, baseline_path=None):
     mini = printer == "mini"
     side = 180 if mini else 270
     label = "A1 Mini" if mini else "U1"
@@ -37,7 +36,7 @@ def project(printer):
             ("pin-" + fit, x, y) for x in (-23, 23) for y in (8, 22)
         ]
 
-    trials = ["pin-perfect", "pin-interference-005", "pin-interference-010"]
+    trials = ["pin-trial-000", "pin-interference-005", "pin-interference-010"]
     plates = [
         (
             "Pin experiment and cardboard fit",
@@ -45,14 +44,14 @@ def project(printer):
             + [("gauge-cardboard", 0, 12)],
         ),
         (
-            "Key, pin fits and pusher",
+            "Starter kit - pin fits and cardboard",
             [
-                ("pin-loose", -43, -22),
-                ("pin-snug", 0, -22),
-                ("pin-snug-095", 43, -22),
-                *[(name, x, -5) for name, x in zip(trials, (-43, 0, 43))],
-                ("key-snug", -32, 19),
-                ("pin-pusher", 20, 19),
+                ("pin-perfect", -43, -13),
+                ("pin-snug", 0, -13),
+                ("pin-loose", 43, -13),
+                ("key-snug", -45, 14),
+                ("gauge-cardboard", -10, 14),
+                ("pin-pusher", 34, 14),
             ],
         ),
         ("Top plate", row("plate")),
@@ -65,26 +64,42 @@ def project(printer):
         ("Leg - 1.75 mm board", row("leg-board-1p75" + suffix)),
     ]
     cols = ceil(sqrt(len(plates)))
-    app, vendor, machine, _, _ = dry_slice.MINI if mini else dry_slice.U1
-    profiles = (
-        Path("/Applications") / (app + ".app") / "Contents/Resources/profiles" / vendor
-    )
-    machine_config = dry_slice.flattened(profiles / "machine", machine)
-    settings = {
-        k: machine_config[k]
-        for k in (
-            "printer_model",
-            "printer_variant",
-            "nozzle_diameter",
-            "printable_area",
-            "printable_height",
-            "bed_exclude_area",
-        )
-        if k in machine_config
-    }
-    settings["printer_settings_id"] = machine
-    # Both native readers require these metadata slots even for a layout-only project.
-    settings.update(print_settings_id="", filament_settings_id=[""])
+    dest = OUT / f"Tote Topper V2 - {label}.3mf"
+    plate_options = {}
+    # Start with a prepared project, or carry the last delivery's settings forward.
+    with ZipFile(baseline_path or dest) as baseline:
+        settings_bytes = baseline.read("Metadata/project_settings.config")
+        settings = json.loads(settings_bytes)
+        expected_machine = "Bambu Lab A1 mini" if mini else "Snapmaker U1"
+        expected_nozzles = [0.2] if mini else [0.4] * 4
+        if (
+            settings.get("printer_model") != expected_machine
+            or list(map(float, settings["nozzle_diameter"])) != expected_nozzles
+        ):
+            raise ValueError(
+                f"Choose a prepared {expected_machine} project with nozzles {expected_nozzles}"
+            )
+        if not settings.get("print_settings_id") or not all(
+            settings.get("filament_settings_id") or [""]
+        ):
+            raise ValueError(
+                f"The {label} baseline needs saved process and filament presets"
+            )
+        previous = ET.fromstring(
+            baseline.read("Metadata/model_settings.config")
+        ).findall("plate")
+        for key in ("filament_map_mode", "locked", "filament_maps"):
+            values = {
+                v.get("value")
+                for plate in previous
+                for v in plate.findall(f"metadata[@key='{key}']")
+            }
+            if len(values) > 1:
+                raise ValueError(
+                    f"Mixed per-plate {key} settings require explicit plate mapping"
+                )
+            if values:
+                plate_options[key] = values.pop()
     root = ET.Element(
         tag("model"),
         {
@@ -106,6 +121,8 @@ def project(printer):
         plate = ET.SubElement(config, "plate")
         meta(plate, "plater_id", i + 1)
         meta(plate, "plater_name", title)
+        for key, value in plate_options.items():
+            meta(plate, key, value)
         ox = (i % cols) * side * 1.2
         oy = -(i // cols) * side * 1.2
         bounds = []
@@ -166,14 +183,19 @@ def project(printer):
                 abs(x - a) > wx + w or abs(y - b) > wy + h for a, b, w, h in bounds
             ), name
             bounds.append((x, y, wx, wy))
-    dest = OUT / f"Tote Topper V2 - {label}.3mf"
-    with ZipFile(dest, "w", ZIP_DEFLATED) as z:
+    scratch = OUT.parents[2] / ".tmp/tote-release"
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        dir=scratch, suffix=".3mf", delete=False
+    ) as temporary:
+        output = Path(temporary.name)
+    with ZipFile(output, "w", ZIP_DEFLATED) as z:
         for path, node in (
             ("3D/3dmodel.model", root),
             ("Metadata/model_settings.config", config),
         ):
             z.writestr(path, ET.tostring(node, encoding="utf-8", xml_declaration=True))
-        z.writestr("Metadata/project_settings.config", json.dumps(settings, indent=2))
+        z.writestr("Metadata/project_settings.config", settings_bytes)
         manifest = ET.fromstring(package_types)
         namespace = manifest.tag.split("}")[0] + "}"
         ET.SubElement(
@@ -187,9 +209,18 @@ def project(printer):
             ET.tostring(manifest, encoding="utf-8", xml_declaration=True),
         )
         z.writestr("_rels/.rels", rels)
+    output.replace(dest)
     return dest
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mini-baseline", type=Path)
+    parser.add_argument("--u1-baseline", type=Path)
+    args = parser.parse_args()
     for printer in ("mini", "u1"):
-        print(project(printer))
+        print(
+            project(
+                printer, args.mini_baseline if printer == "mini" else args.u1_baseline
+            )
+        )

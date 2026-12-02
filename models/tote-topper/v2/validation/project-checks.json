@@ -2,49 +2,52 @@
   "A1 Mini": {
     "Pin experiment and cardboard fit": {
       "objects": [
-        "pin-perfect",
+        "pin-trial-000",
         "pin-interference-005",
         "pin-interference-010",
         "gauge-cardboard"
       ],
-      "layout_verified": true,
-      "sliced_height_mm": 5.02
+      "all_objects_tool": 1,
+      "layout_verified": true
     },
-    "Key, pin fits and pusher": {
+    "Starter kit - pin fits and cardboard": {
       "objects": [
-        "pin-loose",
-        "pin-snug",
-        "pin-snug-095",
         "pin-perfect",
-        "pin-interference-005",
-        "pin-interference-010",
+        "pin-snug",
+        "pin-loose",
         "key-snug",
+        "gauge-cardboard",
         "pin-pusher"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Top plate": {
       "objects": [
         "plate"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Vent foot": {
       "objects": [
         "foot-vent"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Low foot - 2.75 mm board": {
       "objects": [
         "foot-low-board-2p75"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Low foot - 1.75 mm board": {
       "objects": [
         "foot-low-board-1p75"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "One corner - Snug hardware": {
@@ -56,6 +59,7 @@
         "pin-snug",
         "pin-snug"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "One corner - Loose hardware": {
@@ -67,67 +71,73 @@
         "pin-loose",
         "pin-loose"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Leg - 2.75 mm board": {
       "objects": [
         "leg-board-2p75-mini"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Leg - 1.75 mm board": {
       "objects": [
         "leg-board-1p75-mini"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     }
   },
   "U1": {
     "Pin experiment and cardboard fit": {
       "objects": [
-        "pin-perfect",
+        "pin-trial-000",
         "pin-interference-005",
         "pin-interference-010",
         "gauge-cardboard"
       ],
-      "layout_verified": true,
-      "sliced_height_mm": 5.05
+      "all_objects_tool": 1,
+      "layout_verified": true
     },
-    "Key, pin fits and pusher": {
+    "Starter kit - pin fits and cardboard": {
       "objects": [
-        "pin-loose",
-        "pin-snug",
-        "pin-snug-095",
         "pin-perfect",
-        "pin-interference-005",
-        "pin-interference-010",
+        "pin-snug",
+        "pin-loose",
         "key-snug",
+        "gauge-cardboard",
         "pin-pusher"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Top plate": {
       "objects": [
         "plate"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Vent foot": {
       "objects": [
         "foot-vent"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Low foot - 2.75 mm board": {
       "objects": [
         "foot-low-board-2p75"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Low foot - 1.75 mm board": {
       "objects": [
         "foot-low-board-1p75"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "One corner - Snug hardware": {
@@ -139,6 +149,7 @@
         "pin-snug",
         "pin-snug"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "One corner - Loose hardware": {
@@ -150,18 +161,21 @@
         "pin-loose",
         "pin-loose"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Leg - 2.75 mm board": {
       "objects": [
         "leg-board-2p75"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     },
     "Leg - 1.75 mm board": {
       "objects": [
         "leg-board-1p75"
       ],
+      "all_objects_tool": 1,
       "layout_verified": true
     }
   }
