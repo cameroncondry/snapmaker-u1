@@ -26,7 +26,7 @@ def meta(node, key, value):
 def project(printer):
     mini = printer == "mini"
     side = 180 if mini else 270
-    label = "A1 Mini 0.2 mm" if mini else "U1"
+    label = "A1 Mini" if mini else "U1"
     suffix = "-mini" if mini else ""
 
     def row(*names):
@@ -37,79 +37,54 @@ def project(printer):
             ("pin-" + fit, x, y) for x in (-23, 23) for y in (8, 22)
         ]
 
+    trials = ["pin-perfect", "pin-interference-005", "pin-interference-010"]
     plates = [
+        (
+            "Pin experiment and cardboard fit",
+            [(name, x, -9) for name, x in zip(trials, (-43, 0, 43))]
+            + [("gauge-cardboard", 0, 12)],
+        ),
+        (
+            "Key, pin fits and pusher",
+            [
+                ("pin-loose", -43, -22),
+                ("pin-snug", 0, -22),
+                ("pin-snug-095", 43, -22),
+                *[(name, x, -5) for name, x in zip(trials, (-43, 0, 43))],
+                ("key-snug", -32, 19),
+                ("pin-pusher", 20, 19),
+            ],
+        ),
         ("Top plate", row("plate")),
         ("Vent foot", row("foot-vent")),
-        ("Leg - 2.75 mm board", row("leg-board-2p75" + suffix)),
-        ("Leg - 1.75 mm board", row("leg-board-1p75" + suffix)),
         ("Low foot - 2.75 mm board", row("foot-low-board-2p75")),
         ("Low foot - 1.75 mm board", row("foot-low-board-1p75")),
         ("One corner - Snug hardware", hardware("snug")),
         ("One corner - Loose hardware", hardware("loose")),
-        ("Cardboard fit", row("gauge-cardboard")),
-        (
-            "Hardware fit",
-            [
-                ("pin-snug", -24, -12),
-                ("pin-snug-095", 24, -12),
-                ("key-snug", -28, 17),
-                ("pin-pusher", 17, 17),
-            ],
-        ),
+        ("Leg - 2.75 mm board", row("leg-board-2p75" + suffix)),
+        ("Leg - 1.75 mm board", row("leg-board-1p75" + suffix)),
     ]
     cols = ceil(sqrt(len(plates)))
-    app, vendor, machine, process, filament = dry_slice.MINI if mini else dry_slice.U1
+    app, vendor, machine, _, _ = dry_slice.MINI if mini else dry_slice.U1
     profiles = (
         Path("/Applications") / (app + ".app") / "Contents/Resources/profiles" / vendor
     )
-    settings = {}
-    for kind, name in (
-        ("machine", machine),
-        ("process", process),
-        ("filament", filament),
-    ):
-        config = dry_slice.flattened(profiles / kind, name)
-        if mini and kind == "filament":
-            saved = (
-                dry_slice.ROOT.parent
-                / "calibration/results/2026-11-05-petg-hf-black-a1m-0.2mm/BBL PETG HF 02 - CM.json"
-            )
-            custom = json.loads(saved.read_text())
-            for k in config.keys() & custom.keys():
-                if k not in (
-                    "name",
-                    "version",
-                    "from",
-                    "setting_id",
-                    "filament_settings_id",
-                ):
-                    config[k] = custom[k]
-        settings.update(
-            {
-                k: v
-                for k, v in config.items()
-                if k
-                not in (
-                    "type",
-                    "name",
-                    "from",
-                    "version",
-                    "instantiation",
-                    "setting_id",
-                    "inherits",
-                )
-            }
+    machine_config = dry_slice.flattened(profiles / "machine", machine)
+    settings = {
+        k: machine_config[k]
+        for k in (
+            "printer_model",
+            "printer_variant",
+            "nozzle_diameter",
+            "printable_area",
+            "printable_height",
+            "bed_exclude_area",
         )
-    settings.update(
-        printer_settings_id=machine,
-        print_settings_id=process,
-        filament_settings_id=[filament],
-        enable_support="0",
-        enable_prime_tower="0",
-        brim_type="no_brim",
-        skirt_loops="0",
-        curr_bed_type="Textured PEI Plate" if mini else "High Temp Plate",
-    )
+        if k in machine_config
+    }
+    settings["printer_settings_id"] = machine
+    # Both native readers require these metadata slots even for a layout-only project.
+    settings.update(print_settings_id="", filament_settings_id=[""])
     root = ET.Element(
         tag("model"),
         {

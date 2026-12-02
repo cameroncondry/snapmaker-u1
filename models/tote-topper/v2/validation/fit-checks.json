@@ -1,5 +1,5 @@
 {
-  "print_packages": 15,
+  "print_packages": 18,
   "exported_slots": {
     "board-2p75": {
       "stock_mm": 2.75,
@@ -44,6 +44,35 @@
           1.7
         ]
       }
+    }
+  },
+  "trial_pins": {
+    "pin-perfect": {
+      "land_width_mm": 4.8,
+      "peak_width_mm": 5.2,
+      "pocket_relief_per_face_mm": 0.18,
+      "slit_mm": 0.85,
+      "head_marks": 1,
+      "relaxed_seating": true,
+      "compressed_path_angle_deg": 1.45
+    },
+    "pin-interference-005": {
+      "land_width_mm": 4.9,
+      "peak_width_mm": 5.3,
+      "pocket_relief_per_face_mm": 0.13,
+      "slit_mm": 0.85,
+      "head_marks": 2,
+      "relaxed_seating": true,
+      "compressed_path_angle_deg": 1.45
+    },
+    "pin-interference-010": {
+      "land_width_mm": 5.0,
+      "peak_width_mm": 5.4,
+      "pocket_relief_per_face_mm": 0.08,
+      "slit_mm": 0.85,
+      "head_marks": 3,
+      "relaxed_seating": true,
+      "compressed_path_angle_deg": 1.45
     }
   },
   "families": {

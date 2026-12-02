@@ -1,131 +1,134 @@
 {
-  "A1 Mini 0.2 mm": {
+  "A1 Mini": {
+    "Pin experiment and cardboard fit": {
+      "objects": [
+        "pin-perfect",
+        "pin-interference-005",
+        "pin-interference-010",
+        "gauge-cardboard"
+      ],
+      "layout_verified": true,
+      "sliced_height_mm": 5.02
+    },
+    "Key, pin fits and pusher": {
+      "objects": [
+        "pin-loose",
+        "pin-snug",
+        "pin-snug-095",
+        "pin-perfect",
+        "pin-interference-005",
+        "pin-interference-010",
+        "key-snug",
+        "pin-pusher"
+      ],
+      "layout_verified": true
+    },
     "Top plate": {
       "objects": [
         "plate"
       ],
-      "printed_height_mm": 18.58,
-      "brim": false
+      "layout_verified": true
     },
     "Vent foot": {
       "objects": [
         "foot-vent"
       ],
-      "printed_height_mm": 25.18,
-      "brim": false
+      "layout_verified": true
+    },
+    "Low foot - 2.75 mm board": {
+      "objects": [
+        "foot-low-board-2p75"
+      ],
+      "layout_verified": true
+    },
+    "Low foot - 1.75 mm board": {
+      "objects": [
+        "foot-low-board-1p75"
+      ],
+      "layout_verified": true
+    },
+    "One corner - Snug hardware": {
+      "objects": [
+        "key-snug",
+        "key-snug",
+        "pin-snug",
+        "pin-snug",
+        "pin-snug",
+        "pin-snug"
+      ],
+      "layout_verified": true
+    },
+    "One corner - Loose hardware": {
+      "objects": [
+        "key-loose",
+        "key-loose",
+        "pin-loose",
+        "pin-loose",
+        "pin-loose",
+        "pin-loose"
+      ],
+      "layout_verified": true
     },
     "Leg - 2.75 mm board": {
       "objects": [
         "leg-board-2p75-mini"
       ],
-      "printed_height_mm": 34.78,
-      "brim": true
+      "layout_verified": true
     },
     "Leg - 1.75 mm board": {
       "objects": [
         "leg-board-1p75-mini"
       ],
-      "printed_height_mm": 34.78,
-      "brim": true
-    },
-    "Low foot - 2.75 mm board": {
-      "objects": [
-        "foot-low-board-2p75"
-      ],
-      "printed_height_mm": 25.18,
-      "brim": false
-    },
-    "Low foot - 1.75 mm board": {
-      "objects": [
-        "foot-low-board-1p75"
-      ],
-      "printed_height_mm": 25.18,
-      "brim": false
-    },
-    "One corner - Snug hardware": {
-      "objects": [
-        "key-snug",
-        "key-snug",
-        "pin-snug",
-        "pin-snug",
-        "pin-snug",
-        "pin-snug"
-      ],
-      "printed_height_mm": 25.18,
-      "brim": false
-    },
-    "One corner - Loose hardware": {
-      "objects": [
-        "key-loose",
-        "key-loose",
-        "pin-loose",
-        "pin-loose",
-        "pin-loose",
-        "pin-loose"
-      ],
-      "printed_height_mm": 25.18,
-      "brim": false
-    },
-    "Cardboard fit": {
-      "objects": [
-        "gauge-cardboard"
-      ],
-      "printed_height_mm": 5.02,
-      "brim": false
-    },
-    "Hardware fit": {
-      "objects": [
-        "pin-snug",
-        "pin-snug-095",
-        "key-snug",
-        "pin-pusher"
-      ],
-      "printed_height_mm": 25.18,
-      "brim": false
+      "layout_verified": true
     }
   },
   "U1": {
+    "Pin experiment and cardboard fit": {
+      "objects": [
+        "pin-perfect",
+        "pin-interference-005",
+        "pin-interference-010",
+        "gauge-cardboard"
+      ],
+      "layout_verified": true,
+      "sliced_height_mm": 5.05
+    },
+    "Key, pin fits and pusher": {
+      "objects": [
+        "pin-loose",
+        "pin-snug",
+        "pin-snug-095",
+        "pin-perfect",
+        "pin-interference-005",
+        "pin-interference-010",
+        "key-snug",
+        "pin-pusher"
+      ],
+      "layout_verified": true
+    },
     "Top plate": {
       "objects": [
         "plate"
       ],
-      "printed_height_mm": 18.65,
-      "brim": false
+      "layout_verified": true
     },
     "Vent foot": {
       "objects": [
         "foot-vent"
       ],
-      "printed_height_mm": 25.25,
-      "brim": false
-    },
-    "Leg - 2.75 mm board": {
-      "objects": [
-        "leg-board-2p75"
-      ],
-      "printed_height_mm": 34.85,
-      "brim": true
-    },
-    "Leg - 1.75 mm board": {
-      "objects": [
-        "leg-board-1p75"
-      ],
-      "printed_height_mm": 34.85,
-      "brim": true
+      "layout_verified": true
     },
     "Low foot - 2.75 mm board": {
       "objects": [
         "foot-low-board-2p75"
       ],
-      "printed_height_mm": 25.25,
-      "brim": false
+      "layout_verified": true
     },
     "Low foot - 1.75 mm board": {
       "objects": [
         "foot-low-board-1p75"
       ],
-      "printed_height_mm": 25.25,
-      "brim": false
+      "layout_verified": true
     },
     "One corner - Snug hardware": {
       "objects": [
@@ -136,8 +139,7 @@
         "pin-snug",
         "pin-snug"
       ],
-      "printed_height_mm": 25.25,
-      "brim": false
+      "layout_verified": true
     },
     "One corner - Loose hardware": {
       "objects": [
@@ -148,25 +150,19 @@
         "pin-loose",
         "pin-loose"
       ],
-      "printed_height_mm": 25.25,
-      "brim": false
+      "layout_verified": true
     },
-    "Cardboard fit": {
+    "Leg - 2.75 mm board": {
       "objects": [
-        "gauge-cardboard"
+        "leg-board-2p75"
       ],
-      "printed_height_mm": 5.05,
-      "brim": false
+      "layout_verified": true
     },
-    "Hardware fit": {
+    "Leg - 1.75 mm board": {
       "objects": [
-        "pin-snug",
-        "pin-snug-095",
-        "key-snug",
-        "pin-pusher"
+        "leg-board-1p75"
       ],
-      "printed_height_mm": 25.25,
-      "brim": false
+      "layout_verified": true
     }
   }
 }

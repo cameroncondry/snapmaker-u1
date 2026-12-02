@@ -24,7 +24,7 @@ def box(x, y, z, at):
     return cq.Workplane("XY").box(x, y, z).translate(at)
 
 
-def compress(pin):
+def compress(pin, angle=1.10):
     # Piecewise rigid witness for the motion envelope, not a force calculation.
     root = -13.6
     p = pin.translate((0, 0, -g.SLAB / 2))
@@ -33,13 +33,13 @@ def compress(pin):
     for sign in (-1, 1):
         f = p.intersect(box(40, 8, 6, (root + 20, sign * 4, 0)))
         fingers.append(
-            f.rotate((root, sign * 1.4, 0), (root, sign * 1.4, 1), -sign * 1.10)
+            f.rotate((root, sign * 1.4, 0), (root, sign * 1.4, 1), -sign * angle)
         )
     assert overlap(*fingers) < 1e-5
     return front.union(fingers[0]).union(fingers[1])
 
 
-def pins(housing, insert, pin, z):
+def pins(housing, insert, pin, z, angle=1.10):
     p = pin.translate((0, 0, -g.SLAB / 2))
 
     def pose(shape, d):
@@ -50,7 +50,7 @@ def pins(housing, insert, pin, z):
     assert overlap(housing, pose(p, 0.4)) > 0.02
     assert overlap(insert.translate((0, 0, 1.2)), pose(p, 0)) > 0.2
     assert overlap(housing.translate((0, 0, 1.2)), pose(p, 0)) > 0.2
-    moving = compress(pin)
+    moving = compress(pin, angle)
     for d in (0, 1, 2, 3, 4, 5, 7, 8, 10, 12, 15, 19, 24, 30, 36):
         pos = pose(moving, -d)
         assert overlap(insert, pos) + overlap(housing, pos) < 1e-5, ("compressed", z, d)
@@ -98,7 +98,7 @@ def packages():
             assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
             assert isclose(m.volume, vol(p), rel_tol=0.0003)
         count += 1
-    assert count == 15
+    assert count == 18
     return count
 
 
@@ -165,10 +165,59 @@ def check_exported_slots():
     return result
 
 
+def check_trial_pins():
+    # The pocket and both key bores are identical in Snug and Loose keys.
+    key = g.key(0.10).translate((0, 0, -g.HALF))
+    fixtures = {
+        "plate": (g.plate(), g.PIN_Z),
+        "leg": (g.leg(2.75), g.PIN_Z),
+        "foot": (g.foot().translate((0, 0, -g.GROUP)), -g.PIN_Z),
+    }
+    result = {}
+    for mark, (name, gap) in enumerate(g.TRIAL_PINS.items(), 1):
+        pin = g.trial_pin(gap)
+        mesh = trimesh.load_mesh(OUT / "parts" / (name + ".stl"))
+
+        # Recover the two outermost Y intersections from the actual mesh at mid-height.
+        def width_at(x):
+            section = mesh.section(plane_normal=[1, 0, 0], plane_origin=[x, 0, 0])
+            return float(np.ptp(section.vertices[:, 1]))
+
+        width = width_at(-1.6)
+        peak = width_at(0)
+        assert abs(width - (4.8 - 2 * gap)) < 0.001
+        assert abs(peak - width - 0.40) < 0.001
+        slit = slot_width(mesh, np.array([-2, 0, 1.8]), np.array([0, 1, 0]))
+        assert abs(slit - 0.85) < 0.001
+        # Mark bottoms are 0.425 mm below the head surface, clear of the spring.
+        for i in range(3):
+            probe = box(0.1, 0.2, 0.1, (-16.85 + i, 0, g.SLAB - 0.15))
+            assert (overlap(pin, probe) < 1e-6) == (i < mark)
+        for housing, z in fixtures.values():
+            pins(housing, key, pin, z, angle=1.45)
+        # In the bare key the seated detent blocks rigid translation either way.
+        for d in (-3, 3):
+            assert (
+                overlap(key, g.frame(pin.translate((d, 0, -g.SLAB / 2)), g.PIN_Z))
+                > 0.01
+            )
+        result[name] = dict(
+            land_width_mm=round(width, 3),
+            peak_width_mm=round(peak, 3),
+            pocket_relief_per_face_mm=round((5.56 - peak) / 2, 3),
+            slit_mm=slit,
+            head_marks=mark,
+            relaxed_seating=True,
+            compressed_path_angle_deg=1.45,
+        )
+    return result
+
+
 def main():
     report = {
         "print_packages": packages(),
         "exported_slots": check_exported_slots(),
+        "trial_pins": check_trial_pins(),
         "families": {},
     }
     plate = g.plate()

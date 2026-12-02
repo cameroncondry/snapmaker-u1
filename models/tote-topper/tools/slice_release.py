@@ -36,7 +36,10 @@ if __name__ == "__main__":
         ("mini", p)
         for p in files
         if folder.name == "v2"
-        and (p.stem.startswith(("leg-", "gauge-")) or p.stem == "key-snug")
+        and (
+            p.stem.startswith(("leg-", "gauge-", "pin-interference-", "pin-perfect"))
+            or p.stem == "key-snug"
+        )
     ]
     dry_slice.WORK = dry_slice.ROOT / ".tmp/tote-release/slice" / folder.name
     with concurrent.futures.ThreadPoolExecutor(2) as pool:

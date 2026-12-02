@@ -397,6 +397,84 @@
       }
     ]
   },
+  "pin-interference-005": {
+    "min_wall_mm": 0.1367073110294008,
+    "min_wall_at": [
+      -17.246666666666666,
+      -0.96,
+      3.5233333333333348
+    ],
+    "overhang": {
+      "area_mm2": 0.0,
+      "max_angle_deg": 45.000000000061846,
+      "regions": []
+    },
+    "assertions": [
+      {
+        "name": "wall_min:1.5",
+        "passed": false,
+        "detail": "min wall 0.1367mm below min 1.5mm at (-17.25, -0.96, 3.52), alignment 0.71",
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      },
+      {
+        "name": "overhang_max:45",
+        "passed": true,
+        "detail": null,
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      }
+    ]
+  },
+  "pin-interference-010": {
+    "min_wall_mm": 0.1367073110294008,
+    "min_wall_at": [
+      -17.246666666666666,
+      -0.96,
+      3.5233333333333348
+    ],
+    "overhang": {
+      "area_mm2": 0.0,
+      "max_angle_deg": 45.000000000061846,
+      "regions": []
+    },
+    "assertions": [
+      {
+        "name": "wall_min:1.5",
+        "passed": false,
+        "detail": "min wall 0.1367mm below min 1.5mm at (-17.25, -0.96, 3.52), alignment 0.71",
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      },
+      {
+        "name": "overhang_max:45",
+        "passed": true,
+        "detail": null,
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      }
+    ]
+  },
   "pin-loose": {
     "min_wall_mm": 1.4999999999999982,
     "min_wall_at": [
@@ -414,6 +492,45 @@
         "name": "wall_min:1.5",
         "passed": true,
         "detail": null,
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      },
+      {
+        "name": "overhang_max:45",
+        "passed": true,
+        "detail": null,
+        "value": null,
+        "measured": null,
+        "witness_mm": null,
+        "waived": null,
+        "skipped": null,
+        "poses": null,
+        "worst_at": null
+      }
+    ]
+  },
+  "pin-perfect": {
+    "min_wall_mm": 0.1367073110294008,
+    "min_wall_at": [
+      -17.246666666666666,
+      -0.96,
+      3.5233333333333348
+    ],
+    "overhang": {
+      "area_mm2": 0.0,
+      "max_angle_deg": 45.000000000061846,
+      "regions": []
+    },
+    "assertions": [
+      {
+        "name": "wall_min:1.5",
+        "passed": false,
+        "detail": "min wall 0.1367mm below min 1.5mm at (-17.25, -0.96, 3.52), alignment 0.71",
         "value": null,
         "measured": null,
         "witness_mm": null,

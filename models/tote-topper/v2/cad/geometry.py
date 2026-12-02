@@ -18,6 +18,11 @@ CENTER = 35.0
 PANEL = -3.5
 PANELS = {"board-2p75": (2.75, 2.75), "board-1p75": (1.75, 1.70)}
 FITS = {"snug": 0.10, "loose": 0.20}
+TRIAL_PINS = {
+    "pin-perfect": 0.00,
+    "pin-interference-005": -0.05,
+    "pin-interference-010": -0.10,
+}
 TOOL_W = 3.5
 
 
@@ -163,6 +168,44 @@ def pin(gap, slit_width=1.14):
         (16.65, a),
         (17.15, a - 0.05),
     ]
+    return fork(side, slit_width, 1.30)
+
+
+def trial_pin(gap):
+    # Clearance is measured on the short lands inside the key pocket.
+    # The shank passing through the seated throat has 0.08 mm relief per face.
+    land = 2.40 - gap
+    side = [
+        (-17.4, 2.88),
+        (-17.12, 3.12),
+        (-15.90, 3.12),
+        (-15.90, 2.32),
+        (-3.15, 2.32),
+        (-2.05, land),
+        (-1.15, land),
+        (-0.65, land + 0.20),
+        (0.45, land + 0.20),
+        (1.85, land),
+        (2.05, land),
+        (3.15, 2.32),
+        (9.5, 2.32),
+        (12, 2.38),
+        (16.65, 2.38),
+        (17.15, 2.34),
+    ]
+    p = fork(side, 0.85, 1.66)
+    # Shallow tactile marks stay behind the flexure and clear of the head stop.
+    for i in range(1 + round(-gap / 0.05)):
+        mark = (
+            cq.Workplane("XY")
+            .box(0.60, 2.5, 0.45)
+            .translate((-16.85 + i, 0, SLAB - 0.20))
+        )
+        p = p.cut(mark)
+    return p
+
+
+def fork(side, slit_width, tip_width):
     p = relieved_solid(side + [(x, -y) for x, y in reversed(side)], SLAB, bevel=0.23)
     root = -13.6
     half_slit = slit_width / 2
@@ -170,10 +213,10 @@ def pin(gap, slit_width=1.14):
         [
             (root, -half_slit),
             (-1, -half_slit),
-            (17.6, -0.65),
-            (18, -0.65),
-            (18, 0.65),
-            (17.6, 0.65),
+            (17.6, -tip_width / 2),
+            (18, -tip_width / 2),
+            (18, tip_width / 2),
+            (17.6, tip_width / 2),
             (-1, half_slit),
             (root, half_slit),
         ],

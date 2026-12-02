@@ -93,6 +93,8 @@ def main():
         save("pin-" + label, p)
         fits[label] = k, p
     save("pin-snug-095", g.pin(0.1, 0.95))
+    for name, gap in g.TRIAL_PINS.items():
+        save(name, g.trial_pin(gap))
     save("gauge-cardboard", g.gauge())
     for family, (_, width) in g.PANELS.items():
         post = g.leg(width)
