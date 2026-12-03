@@ -44,7 +44,7 @@ def plate_views(plate):
         scale=6.0,
     )
     key = g.key(0.1).translate((0, 0, -g.HALF))
-    pin = g.frame(g.pin(0.1).translate((0, 0, -g.SLAB / 2)), g.PIN_Z)
+    pin = g.frame(g.production_pin("snug").translate((0, 0, -g.SLAB / 2)), g.PIN_Z)
     clip = (
         cq.Workplane("XY")
         .box(180, 90, 80)
@@ -88,14 +88,18 @@ def main():
     save("pin-pusher", tool)
     fits = {}
     for label, gap in g.FITS.items():
-        k, p = g.key(gap), g.pin(gap)
+        k, p = g.key(gap), g.production_pin(label)
         save("key-" + label, k)
         save("pin-" + label, p)
         fits[label] = k, p
     save("pin-snug-095", g.pin(0.1, 0.95))
-    save("pin-perfect", g.perfect_pin())
+    save("pin-perfect", g.production_pin("perfect"))
     for name, gap in g.TRIAL_PINS.items():
         save(name, g.trial_pin(gap))
+    for name, total_gap in g.WIDTH_TRIALS.items():
+        save(name, g.width_trial_pin(total_gap))
+    for name, params in g.DETENT_TRIALS.items():
+        save(name, g.width_trial_pin(*params))
     save("gauge-cardboard", g.gauge())
     for family, (_, width) in g.PANELS.items():
         post = g.leg(width)

@@ -16,6 +16,19 @@ def meta(node, key):
     return node.find(f"metadata[@key='{key}']").get("value")
 
 
+def mesh_signature(mesh):
+    vertices = [
+        tuple(float(v.get(k)) for k in "xyz") for v in mesh.findall(".//{*}vertex")
+    ]
+    origin = vertices[0]
+    offsets = [tuple(round(x - o, 6) for x, o in zip(v, origin)) for v in vertices]
+    faces = [
+        tuple(int(t.get(k)) for k in ("v1", "v2", "v3"))
+        for t in mesh.findall(".//{*}triangle")
+    ]
+    return offsets, faces
+
+
 def check(printer, gcode_dir=None, baseline=None):
     mini = printer == "mini"
     label = "A1 Mini" if mini else "U1"
@@ -39,7 +52,19 @@ def check(printer, gcode_dir=None, baseline=None):
         "One corner - Loose hardware": ["key-loose"] * 2 + ["pin-loose"] * 4,
         "Leg - 2.75 mm board": ["leg-board-2p75" + suffix],
         "Leg - 1.75 mm board": ["leg-board-1p75" + suffix],
+        "Pin width test": [
+            "pin-width-perfect-000",
+            "pin-width-snug-010",
+            "pin-width-loose-020",
+        ],
     }
+    expected["Pin interference and bump test"] = [
+        "pin-test-1-interference-010",
+        "pin-test-2-interference-020",
+        "pin-test-3-snug-bump-150",
+        "pin-test-4-snug-bump-200",
+    ]
+    expected["Perfect pin confirmation"] = ["pin-perfect"]
     with ZipFile(OUT / f"Tote Topper V2 - {label}.3mf") as package:
         assert package.testzip() is None
         raw_settings = package.read("Metadata/project_settings.config")
@@ -83,6 +108,7 @@ def check(printer, gcode_dir=None, baseline=None):
     plates = config.findall("plate")
     assert [meta(p, "plater_name") for p in plates] == list(expected)
     assert all(item.get("printable") == "1" for item in items.values())
+    references = {}
     used = []
     result = {}
     for i, plate in enumerate(plates):
@@ -99,6 +125,15 @@ def check(printer, gcode_dir=None, baseline=None):
             wrapper = resources[k]
             mesh = resources[wrapper.find(".//{*}component").get("objectid")].find(
                 "{*}mesh"
+            )
+            if name not in references:
+                with ZipFile(OUT / "parts" / (name + ".3mf")) as neutral:
+                    source = ET.fromstring(neutral.read("3D/3dmodel.model"))
+                    references[name] = mesh_signature(source.find(".//{*}mesh"))
+            assert mesh_signature(mesh) == references[name], (
+                title,
+                name,
+                "mesh mismatch",
             )
             vertices = [
                 tuple(float(v.get(c)) for c in "xyz")
@@ -130,7 +165,12 @@ def check(printer, gcode_dir=None, baseline=None):
             a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1]
             for a, b in combinations(boxes, 2)
         )
-        record = {"objects": names, "all_objects_tool": 1, "layout_verified": True}
+        record = {
+            "objects": names,
+            "all_objects_tool": 1,
+            "layout_verified": True,
+            "part_meshes_verified": True,
+        }
         gcode = gcode_dir / f"plate_{i+1}.gcode" if gcode_dir else None
         if gcode and gcode.is_file():
             data = gcode.read_text()

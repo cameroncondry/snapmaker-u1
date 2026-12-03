@@ -10,35 +10,40 @@
         "pin-pusher"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Top plate": {
       "objects": [
         "plate"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Vent foot": {
       "objects": [
         "foot-vent"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Low foot - 2.75 mm board": {
       "objects": [
         "foot-low-board-2p75"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Low foot - 1.75 mm board": {
       "objects": [
         "foot-low-board-1p75"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "One corner - Perfect hardware": {
       "objects": [
@@ -50,7 +55,8 @@
         "pin-perfect"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "One corner - Snug hardware": {
       "objects": [
@@ -62,7 +68,8 @@
         "pin-snug"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "One corner - Loose hardware": {
       "objects": [
@@ -74,21 +81,53 @@
         "pin-loose"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Leg - 2.75 mm board": {
       "objects": [
         "leg-board-2p75-mini"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Leg - 1.75 mm board": {
       "objects": [
         "leg-board-1p75-mini"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
+    },
+    "Pin width test": {
+      "objects": [
+        "pin-width-perfect-000",
+        "pin-width-snug-010",
+        "pin-width-loose-020"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true,
+      "part_meshes_verified": true
+    },
+    "Pin interference and bump test": {
+      "objects": [
+        "pin-test-1-interference-010",
+        "pin-test-2-interference-020",
+        "pin-test-3-snug-bump-150",
+        "pin-test-4-snug-bump-200"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true,
+      "part_meshes_verified": true
+    },
+    "Perfect pin confirmation": {
+      "objects": [
+        "pin-perfect"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true,
+      "part_meshes_verified": true
     }
   },
   "U1": {
@@ -102,35 +141,40 @@
         "pin-pusher"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Top plate": {
       "objects": [
         "plate"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Vent foot": {
       "objects": [
         "foot-vent"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Low foot - 2.75 mm board": {
       "objects": [
         "foot-low-board-2p75"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Low foot - 1.75 mm board": {
       "objects": [
         "foot-low-board-1p75"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "One corner - Perfect hardware": {
       "objects": [
@@ -142,7 +186,8 @@
         "pin-perfect"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "One corner - Snug hardware": {
       "objects": [
@@ -154,7 +199,8 @@
         "pin-snug"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "One corner - Loose hardware": {
       "objects": [
@@ -166,21 +212,53 @@
         "pin-loose"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Leg - 2.75 mm board": {
       "objects": [
         "leg-board-2p75"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
     },
     "Leg - 1.75 mm board": {
       "objects": [
         "leg-board-1p75"
       ],
       "all_objects_tool": 1,
-      "layout_verified": true
+      "layout_verified": true,
+      "part_meshes_verified": true
+    },
+    "Pin width test": {
+      "objects": [
+        "pin-width-perfect-000",
+        "pin-width-snug-010",
+        "pin-width-loose-020"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true,
+      "part_meshes_verified": true
+    },
+    "Pin interference and bump test": {
+      "objects": [
+        "pin-test-1-interference-010",
+        "pin-test-2-interference-020",
+        "pin-test-3-snug-bump-150",
+        "pin-test-4-snug-bump-200"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true,
+      "part_meshes_verified": true
+    },
+    "Perfect pin confirmation": {
+      "objects": [
+        "pin-perfect"
+      ],
+      "all_objects_tool": 1,
+      "layout_verified": true,
+      "part_meshes_verified": true
     }
   }
 }

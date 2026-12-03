@@ -1,6 +1,8 @@
 """Build unsliced, named-plate projects with the installed printer profiles."""
 
 import argparse
+import os
+import sys
 import tempfile
 from math import ceil, sqrt
 from pathlib import Path
@@ -20,6 +22,34 @@ def tag(name):
 
 def meta(node, key, value):
     ET.SubElement(node, "metadata", key=key, value=str(value))
+
+
+def warn_open_mini(destination):
+    """A live macOS recovery record can flag an old window before a rebuild."""
+    if sys.platform != "darwin":
+        return
+    cache = Path(tempfile.gettempdir()) / "bamboo_model"
+    for origin in cache.glob("*/*/origin.txt"):
+        try:
+            pid = int(origin.parent.name.split("#")[1])
+            if pid <= 0 or Path(origin.read_text().strip()).resolve() != destination:
+                continue
+        except (IndexError, ValueError, OSError):
+            continue
+        try:
+            os.kill(pid, 0)  # Probe process existence without sending a signal.
+        except PermissionError:
+            pass  # A process exists but belongs to another security context.
+        except (OSError, OverflowError):
+            continue
+        print(
+            f"Bambu Studio may still have {destination.name} open. "
+            "Save any edits under a different name, or close the old window "
+            "without saving. Reopen the rebuilt project to slice it.",
+            file=sys.stderr,
+            flush=True,
+        )
+        return
 
 
 def project(printer, baseline_path=None):
@@ -57,9 +87,27 @@ def project(printer, baseline_path=None):
         ("One corner - Loose hardware", hardware("loose", "loose")),
         ("Leg - 2.75 mm board", row("leg-board-2p75" + suffix)),
         ("Leg - 1.75 mm board", row("leg-board-1p75" + suffix)),
+        (
+            "Pin width test",
+            row("pin-width-perfect-000", "pin-width-snug-010", "pin-width-loose-020"),
+        ),
     ]
+    plates.append(
+        (
+            "Pin interference and bump test",
+            row(
+                "pin-test-1-interference-010",
+                "pin-test-2-interference-020",
+                "pin-test-3-snug-bump-150",
+                "pin-test-4-snug-bump-200",
+            ),
+        )
+    )
+    plates.append(("Perfect pin confirmation", row("pin-perfect")))
     cols = ceil(sqrt(len(plates)))
     dest = OUT / f"Tote Topper V2 - {label}.3mf"
+    if mini:
+        warn_open_mini(dest.resolve())
     plate_options = {}
     # Start with a prepared project, or carry the last delivery's settings forward.
     with ZipFile(baseline_path or dest) as baseline:

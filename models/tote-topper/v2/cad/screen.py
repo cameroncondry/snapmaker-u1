@@ -13,7 +13,10 @@ WORK = OUT.parents[2] / ".tmp/tote-release"
 def main():
     result = {}
     names = sorted(p.stem for p in (WORK / "v2-steps").glob("*.step"))
-    assert len(names) == 17, names
+    expected = json.loads((OUT / "validation/mesh-checks.json").read_text())
+    assert names == sorted(
+        Path(part).name for part in expected if not part.endswith("-mini")
+    ), names
     for name in names:
         try:
             inspect(

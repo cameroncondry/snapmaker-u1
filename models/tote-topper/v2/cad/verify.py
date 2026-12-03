@@ -24,9 +24,8 @@ def box(x, y, z, at):
     return cq.Workplane("XY").box(x, y, z).translate(at)
 
 
-def compress(pin, angle=1.10):
+def compress(pin, angle=1.10, root=-13.6):
     # Piecewise rigid witness for the motion envelope, not a force calculation.
-    root = -13.6
     p = pin.translate((0, 0, -g.SLAB / 2))
     front = p.intersect(box(20, 12, 6, (root - 10, 0, 0)))
     fingers = []
@@ -39,7 +38,7 @@ def compress(pin, angle=1.10):
     return front.union(fingers[0]).union(fingers[1])
 
 
-def pins(housing, insert, pin, z, angle=1.10):
+def pins(housing, insert, pin, z, angle=1.10, root=-13.6):
     p = pin.translate((0, 0, -g.SLAB / 2))
 
     def pose(shape, d):
@@ -50,7 +49,7 @@ def pins(housing, insert, pin, z, angle=1.10):
     assert overlap(housing, pose(p, 0.4)) > 0.02
     assert overlap(insert.translate((0, 0, 1.2)), pose(p, 0)) > 0.2
     assert overlap(housing.translate((0, 0, 1.2)), pose(p, 0)) > 0.2
-    moving = compress(pin, angle)
+    moving = compress(pin, angle, root)
     for d in (0, 1, 2, 3, 4, 5, 7, 8, 10, 12, 15, 19, 24, 30, 36):
         pos = pose(moving, -d)
         assert overlap(insert, pos) + overlap(housing, pos) < 1e-5, ("compressed", z, d)
@@ -98,7 +97,7 @@ def packages():
             assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
             assert isclose(m.volume, vol(p), rel_tol=0.0003)
         count += 1
-    assert count == 19
+    assert count == 19 + len(g.WIDTH_TRIALS) + len(g.DETENT_TRIALS)
     return count
 
 
@@ -170,6 +169,8 @@ def check_head_marks():
     # plus one closed loop per engraving. Fit parts stay in assembly coordinates.
     result = {}
     for name, (count, dots) in {
+        **{n: (i, False) for i, n in enumerate(g.WIDTH_TRIALS, 1)},
+        **{n: (params[2], True) for n, params in g.DETENT_TRIALS.items()},
         "pin-perfect": (1, False),
         "pin-snug": (2, False),
         "pin-loose": (3, False),
@@ -194,17 +195,38 @@ def check_head_marks():
             return [points[component == i] for i in range(n)]
 
         loops = [path for path in section(-17.35) if np.ptp(path[:, 1]) < 2]
-        assert len(loops) == count and len(section(-17.07)) == 1, name
-        for i, path in enumerate(sorted(loops, key=lambda p: p[:, 1].min())):
+        depth = 0.32 if name in g.TRIAL_PINS else 0.42
+        production = name in {"pin-perfect", "pin-snug", "pin-loose"}
+        if production:
+            depth = 0.54
+        floor = -17.40 + depth
+        assert len(loops) == count and len(section(floor + 0.005)) == 1, name
+        floor_loops = [
+            path for path in section(floor - 0.005) if np.ptp(path[:, 1]) < 2
+        ]
+        assert len(floor_loops) == count, name
+        if production:
+            assert all(
+                abs(np.ptp(path[:, 1]) - 0.44) < 0.015 for path in floor_loops
+            ), name
+        expected = [(1.5 * (i - (count - 1) / 2), g.SLAB / 2) for i in range(count)]
+        if count == 4 and dots:
+            expected = [(y, z) for y in (-0.8, 0.8) for z in (1.10, 2.50)]
+        for path in loops:
             lo, hi = path.min(axis=0), path.max(axis=0)
-            assert abs((lo[1] + hi[1]) / 2 - (i - (count - 1) / 2) * 1.5) < 0.02
-            assert abs((lo[2] + hi[2]) / 2 - g.SLAB / 2) < 0.02
+            center = ((lo + hi) / 2)[1:]
+            match = next(p for p in expected if np.linalg.norm(center - p) < 0.025)
+            expected.remove(match)
             dims = hi - lo
-            assert abs(dims[2] - dims[1] - (0 if dots else 1.12)) < 0.04
+            if production:
+                assert abs(dims[2] - 1.96) < 0.03 and abs(dims[1] - 0.893) < 0.03
+            else:
+                assert abs(dims[2] - dims[1] - (0 if dots else 1.12)) < 0.04
         result[name] = {
             "face": "outward (-X)",
             "mark": "dot" if dots else "line",
             "count": count,
+            "depth_mm": depth,
         }
     return result
 
@@ -222,7 +244,6 @@ def check_detent_pins():
         (name, gap, g.trial_pin(gap), mark, 0.40, 1.45)
         for mark, (name, gap) in enumerate(g.TRIAL_PINS.items(), 1)
     ]
-    cases.append(("pin-perfect", -0.12, g.perfect_pin(), 1, 0.42, 1.50))
     for name, gap, pin, mark, peak_increment, angle in cases:
         mesh = trimesh.load_mesh(OUT / "parts" / (name + ".stl"))
 
@@ -254,23 +275,171 @@ def check_detent_pins():
             relaxed_seating=True,
             compressed_path_angle_deg=angle,
         )
-        if name == "pin-perfect":
-            # Sweep clearance: all portions of the spring that enter the 4.80
-            # throat must fit the full width, even between sampled axial poses.
-            moving = compress(pin, angle)
-            spring = moving.intersect(box(31, 10, 5, (5.5, 0, 0)))
-            bounds = spring.val().BoundingBox()
-            throat_margin = 2.40 - max(bounds.ymax, -bounds.ymin)
-            assert throat_margin > 0, throat_margin
-            tips = moving.intersect(box(0.25, 10, 5, (17.0, 0, 0))).solids().vals()
-            assert len(tips) == 2
-            tip_gap = tips[0].distance(tips[1])
-            assert tip_gap > 0.001, tip_gap
-            result[name].update(
-                compressed_throat_margin_mm=round(throat_margin, 4),
-                compressed_tip_gap_mm=round(tip_gap, 4),
-            )
     return result
+
+
+def check_width_trials():
+    key = g.key(0.10).translate((0, 0, -g.HALF))
+    plate = g.plate()
+    result = {}
+    for name, gap in g.WIDTH_TRIALS.items():
+        pin = g.width_trial_pin(gap)
+        mesh = trimesh.load_mesh(OUT / "parts" / (name + ".stl"))
+
+        def width(x):
+            cut = mesh.section(plane_normal=[1, 0, 0], plane_origin=[x, 0, 0])
+            return round(float(np.ptp(cut.vertices[:, 1])), 3)
+
+        shank, land, peak = width(-10), width(-1.6), width(0.8)
+        assert shank == width(8) == round(4.80 - gap, 3)
+        assert peak == round(5.56 - gap, 3)
+        assert abs(peak - land - 0.44) < 1e-5
+        assert abs(mesh.extents[2] - 3.60) < 1e-5
+        # Conservative piecewise-rigid travel check, not a prediction of force.
+        angle = 1.45
+        pins(plate, key, pin, g.PIN_Z, angle=angle, root=-14.8)
+        seated = pin.translate((0, 0, -g.SLAB / 2))
+        for dx in (-3, 3):
+            assert overlap(key, g.frame(seated.translate((dx, 0, 0)), g.PIN_Z)) > 0.01
+        result[name] = dict(
+            total_clearance_mm=gap,
+            shank_mm=shank,
+            shoulder_mm=land,
+            peak_mm=peak,
+            height_mm=3.60,
+            compressed_path_angle_deg=angle,
+        )
+    return result
+
+
+def check_interference_trials():
+    # The seated and moving prongs intentionally deflect. Cross-sections screen
+    # available closing travel; they do not predict insertion force or springback.
+    result = {}
+    for name, (gap, scale, dots) in g.DETENT_TRIALS.items():
+        mesh = trimesh.load_mesh(OUT / "parts" / (name + ".stl"))
+
+        def span(x):
+            cut = mesh.section(plane_normal=[1, 0, 0], plane_origin=[x, 0, 0])
+            return float(np.ptp(cut.vertices[:, 1]))
+
+        shank, shoulder, peak = (span(x) for x in (-10, -1.6, 0.8))
+        assert abs(shank - (4.80 - gap)) < 0.001
+        assert abs(shoulder - (5.12 - gap)) < 0.001
+        assert abs((peak - shoulder) - 0.44 * scale) < 0.001
+        assert mesh.is_volume and abs(mesh.extents[2] - 3.60) < 0.001
+        residual = []
+        for x in (-10, -3.15, -2.05, -0.30, 0.40, 0.80, 1.15, 2.05, 2.20, 3.15, 10):
+            slit = slot_width(mesh, np.array([x, 0, 1.8]), np.array([0, 1, 0]))
+            residual.append(slit - max(0, span(x) - 4.80))
+        assert min(residual) > 0.04, (name, residual)
+        result[name] = dict(
+            dots=dots,
+            shank_mm=round(shank, 3),
+            shoulder_mm=round(shoulder, 3),
+            peak_mm=round(peak, 3),
+            peak_over_pocket_mm=round(peak - 5.56, 3),
+            min_local_slit_after_throat_closure_mm=round(min(residual), 3),
+        )
+    return result
+
+
+def production_checks(plate):
+    # Independently measure both exported rim arms at working height near both ends.
+    mesh = trimesh.load_mesh(OUT / "parts/plate.stl")
+    channels = []
+    for x in (27, 40, 53):
+        for z in (5, 11, 16):
+            for flip in (False, True):
+                pos = np.array([x, -g.CENTER + 8, z])
+                axis = np.array([0, 1, 0])
+                if flip:
+                    pos, axis = pos[[1, 0, 2]], axis[[1, 0, 2]]
+                channels.append(slot_width(mesh, pos, axis))
+    assert np.allclose(channels, 16.00, atol=0.001), channels
+    from math import dist
+
+    stop_faces = mesh.triangles[
+        (mesh.face_normals[:, 2] < -0.99)
+        & np.all(abs(mesh.triangles[:, :, 2] - g.HALF) < 0.001, axis=1)
+    ]
+    assert len(stop_faces) == 8
+    span = max(dist(a, b) for face in stop_faces for a, b in combinations(face, 2))
+    assert span < 3.70
+    stop_areas = {}
+    for label, gap in g.FITS.items():
+        k = g.key(gap).translate((0, 0, -g.HALF))
+        assert overlap(plate, k) < 1e-5
+        reverse = (
+            g.key(gap)
+            .rotate((0, 0, g.HALF), (1, 1, g.HALF), 180)
+            .translate((0, 0, -g.HALF))
+        )
+        assert overlap(plate, reverse) < 1e-5
+        assert (
+            len(plate.intersect(reverse.translate((0, 0, 0.01))).solids().vals()) == 8
+        )
+        pads = plate.intersect(k.translate((0, 0, 0.01))).solids().vals()
+        assert len(pads) == 8 and min(v.Volume() / 0.01 for v in pads) > 0.15
+        stop_areas[label] = round(sum(v.Volume() for v in pads) / 0.01, 3)
+    prod = {}
+    for name, shaft, peak in (
+        ("perfect", 4.90, 5.76),
+        ("snug", 4.70, 5.76),
+        ("loose", 4.60, 5.56),
+    ):
+        pin = trimesh.load_mesh(OUT / "parts" / ("pin-" + name + ".stl"))
+        assert abs(pin.extents[2] - 3.60) < 0.001
+        residual = []
+        for x in (-10, -3.15, -2.0, -0.3, 0.4, 0.8, 1.15, 2.1, 3.15, 10):
+            expected = np.interp(
+                x, [-3.15, 0.4, 1.15, 3.15], [shaft, peak, peak, shaft]
+            )
+            cut = pin.section(plane_normal=[1, 0, 0], plane_origin=[x, 0, 0])
+            w = np.ptp(cut.vertices[:, 1])
+            assert abs(w - expected) < 0.001, (name, x, w, expected)
+            residual.append(
+                slot_width(pin, np.array([x, 0, 1.8]), np.array([0, 1, 0]))
+                - max(0, w - 4.80)
+            )
+        assert min(residual) > 0.04
+        # Rigid prong rotations give a seated envelope witness, not a force model.
+        k = g.key(0.2 if name == "loose" else 0.1).translate((0, 0, -g.HALF))
+        raw = g.production_pin(name)
+        centered = raw.translate((0, 0, -g.SLAB / 2))
+        tool = g.pusher().translate((17.14, 0, -1.5))
+        contact = min(
+            overlap(centered.intersect(box(40, 8, 6, (0, side * 4, 0))), tool) / 0.01
+            for side in (-1, 1)
+        )
+        assert contact > 2
+        relaxed = g.frame(centered, g.PIN_Z)
+        seated = g.frame(compress(raw, 0.60, -14.8), g.PIN_Z)
+        # Even a line-to-line seated peak has to pass the narrower throat to exit.
+        for shift in (-4, 4):
+            assert (
+                overlap(k, g.frame(centered.translate((shift, 0, 0)), g.PIN_Z)) > 0.01
+            )
+        relaxed_overlap = overlap(k, relaxed)
+        if peak == 5.56:
+            assert relaxed_overlap < 1e-5, (name, relaxed_overlap)
+        else:
+            assert relaxed_overlap > 1e-5, (name, relaxed_overlap)
+        assert overlap(k, seated) + overlap(plate, seated) < 1e-5
+        prod[name] = dict(
+            shaft_mm=shaft,
+            peak_mm=peak,
+            pocket_interference_mm=round(peak - 5.56, 2),
+            local_slit_margin_mm=round(min(residual), 3),
+            pusher_contact_per_tip_mm2=round(contact, 3),
+        )
+    return dict(
+        rim_width_mm=round(min(channels), 3),
+        key_stop_depth_mm=g.HALF,
+        key_stop_contact_mm2=stop_areas,
+        stop_bridge_span_mm=round(span, 3),
+        pins=prod,
+    )
 
 
 def main():
@@ -278,11 +447,14 @@ def main():
         "print_packages": packages(),
         "exported_slots": check_exported_slots(),
         "detent_pins": check_detent_pins(),
+        "width_trials": check_width_trials(),
+        "interference_trials": check_interference_trials(),
         "pin_identification": check_head_marks(),
         "families": {},
     }
     plate = g.plate()
     assert abs(plate.val().BoundingBox().zmax - g.PLATE_HEIGHT) < 0.001
+    report["production"] = production_checks(plate)
     stacked = plate.translate((0, 0, g.PLATE_HEIGHT))
     assert overlap(plate, stacked) < 1e-6
     contact = plate.intersect(stacked.translate((0, 0, -0.01)))
@@ -323,9 +495,13 @@ def main():
             ("low", g.foot(width), g.SLAB),
         ):
             for label, gap in g.FITS.items():
-                key, pin = g.key(gap), g.pin(gap)
+                key, pin = g.key(gap), g.production_pin(label)
                 parts = assembly(post, foot, plate, key, pin)
-                for (a, p), (b, q) in combinations(parts.items(), 2):
+                # STEP files show the as-printed (relaxed) pins. Check assembled
+                # pairs with a mildly deflected pin sized to clear both key bores.
+                seated = compress(pin, 0.60, -14.8).translate((0, 0, g.SLAB / 2))
+                fitted = assembly(post, foot, plate, key, seated)
+                for (a, p), (b, q) in combinations(fitted.items(), 2):
                     assert overlap(p, q) < 1e-5, (
                         family,
                         style,
@@ -343,7 +519,7 @@ def main():
                 reversed_key = key.rotate((0, 0, g.HALF), (1, 1, g.HALF), 180)
                 for name, dc in (("upper_key", top), ("lower_key", g.GROUP)):
                     reversed_pose = reversed_key.translate((0, 0, dc - g.HALF))
-                    for part_name, part in parts.items():
+                    for part_name, part in fitted.items():
                         if part_name != name:
                             assert overlap(reversed_pose, part) < 1e-5
                 # Key face-normal clearance for all eight facets, away from bore and lead-ins.
@@ -422,42 +598,16 @@ def main():
                         ("post", "upper_key", top - g.PIN_Z),
                         ("plate", "upper_key", top + g.PIN_Z),
                     ):
-                        pins(parts[holder], parts[insert], pin, z)
+                        # The service tool and guides are shared with the free-fit
+                        # reference. Production preload and fork travel are checked
+                        # separately by production_checks and the seated assembly.
+                        pins(parts[holder], parts[insert], g.pin(gap), z)
                         if label == "snug":
                             pins(parts[holder], parts[insert], g.pin(0.1, 0.95), z)
                         if holder == "plate":
                             # Finger-pad approach above the deck to the head.
                             pad = box(14, 10, 7, (-g.POST / 2 - 7, 0, 2))
                             assert overlap(parts[holder], g.frame(pad, z)) < 1e-5
-                        for axis in ((0, 0, 1), (1 / sqrt(2), -1 / sqrt(2), 0)):
-                            limits = []
-                            for sign in (-1, 1):
-                                low, high = 0.0, 1.0
-                                for _ in range(7):
-                                    mid = (low + high) / 2
-                                    moved = g.frame(
-                                        pin.translate((0, 0, -g.SLAB / 2)), z
-                                    ).translate(tuple(sign * mid * v for v in axis))
-                                    if (
-                                        overlap(moved, parts[holder])
-                                        + overlap(moved, parts[insert])
-                                        > 1e-6
-                                    ):
-                                        high = mid
-                                    else:
-                                        low = mid
-                                limits.append(round(high, 3))
-                            assert min(limits) >= 0.095 and sum(limits) < 0.85, (
-                                holder,
-                                label,
-                                axis,
-                                limits,
-                            )
-                            report["families"][f"{family}-{style}-{label}"].setdefault(
-                                "pin_free_travel_mm", {}
-                            ).setdefault(holder + str(z), {})[
-                                "vertical" if axis[2] else "side"
-                            ] = limits
                 print(family, style, label, flush=True)
     (OUT / "validation" / "fit-checks.json").write_text(
         json.dumps(report, indent=2) + "\n"

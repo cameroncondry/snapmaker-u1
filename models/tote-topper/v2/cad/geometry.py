@@ -1,11 +1,12 @@
 """Tote Topper V2. Local receiver axis is at (0,0); tabletop Z is zero."""
 
-from math import sqrt
+from math import dist, sqrt
 import cadquery as cq
 
 SEAT = 210.0
 SLAB = 3.6
 GROUP = 25.2
+RIM_WIDTH = 16.0
 RIM_GUIDE = 15.0
 PLATE_HEIGHT = SLAB + RIM_GUIDE
 HALF = GROUP / 2
@@ -22,6 +23,24 @@ TRIAL_PINS = {
     "pin-trial-000": 0.00,
     "pin-interference-005": -0.05,
     "pin-interference-010": -0.10,
+}
+WIDTH_TRIALS = {
+    "pin-width-perfect-000": 0.00,
+    "pin-width-snug-010": 0.10,
+    "pin-width-loose-020": 0.20,
+}
+# Total width clearance, multiplier on the shoulder-to-peak rise, head dots.
+DETENT_TRIALS = {
+    "pin-test-1-interference-010": (-0.10, 1.0, 1),
+    "pin-test-2-interference-020": (-0.20, 1.0, 2),
+    "pin-test-3-snug-bump-150": (0.10, 1.5, 3),
+    "pin-test-4-snug-bump-200": (0.10, 2.0, 4),
+}
+# Relaxed full widths at the shaft and peak, followed by flush-head lines.
+PIN_FITS = {
+    "perfect": (4.90, 5.76, 1),
+    "snug": (4.70, 5.76, 2),
+    "loose": (4.60, 5.56, 3),
 }
 TOOL_W = 3.5
 
@@ -178,10 +197,6 @@ def trial_pin(gap):
     return mark_head(detent_pin(gap, 0.20), 1 + round(-gap / 0.05), dots=True)
 
 
-def perfect_pin():
-    return mark_head(detent_pin(-0.12, 0.21), 1, dots=False)
-
-
 def detent_pin(gap, bump_rise):
     # Clearance is measured on the short lands inside the key pocket.
     # The shank passing through the seated throat has 0.08 mm relief per face.
@@ -207,26 +222,107 @@ def detent_pin(gap, bump_rise):
     return fork(side, 0.85, 1.66)
 
 
-def mark_head(pin, count, dots):
+def width_trial_pin(total_gap, bump_scale=1.0, dots=0):
+    # Half widths of the unchanged key at mid-height. Clearance is diametral.
+    shank = (4.80 - total_gap) / 2
+    standard_peak = (5.56 - total_gap) / 2
+    # A 0.44 mm width step is 0.02 mm more pronounced than the previous stop.
+    land = standard_peak - 0.44 / 2
+    peak = land + 0.22 * bump_scale
+    side = [
+        (-17.4, 2.88),
+        (-17.12, 3.12),
+        (-15.90, 3.12),
+        (-15.90, shank),
+        (-3.15, shank),
+        (-2.05, land),
+        (-0.30, land),
+        (0.40, peak),
+        (1.15, peak),
+        (2.05, land),
+        (2.20, land),
+        (3.15, shank),
+        (16.65, shank),
+        (17.15, shank - 0.05),
+    ]
+    # A longer spring reaches the throat width while keeping both tips on the pusher.
+    body = fork(side, 0.85, 1.66, root=-14.8)
+    if dots:
+        body = flex_relief(body, peak)
+    return mark_head(
+        body, dots or 1 + round(total_gap * 10), dots=bool(dots), depth=0.42
+    )
+
+
+def production_pin(label):
+    shaft, bump, marks = PIN_FITS[label]
+    a, peak = shaft / 2, bump / 2
+    # Two uninterrupted ramps replace the recessed shoulders on the dotted trials.
+    side = [
+        (-17.40, 2.88),
+        (-17.12, 3.12),
+        (-15.90, 3.12),
+        (-15.90, a),
+        (-3.15, a),
+        (0.40, peak),
+        (1.15, peak),
+        (3.15, a),
+        (16.65, a),
+        (17.15, a - 0.05),
+    ]
+    body = flex_relief(fork(side, 0.85, 1.66, root=-14.8), peak)
+    return mark_head(body, marks, dots=False, depth=0.54, floor_width=0.44)
+
+
+def flex_relief(body, peak):
+    # Leave 0.06 mm between the inner faces when the peak passes the throat.
+    # Widen only the local slit where the tested fork would bottom out.
+    extra = max(0.0, 2 * peak - 4.80 + 0.06 - 0.91)
+    if extra:
+
+        def inner(x):
+            return (0.85 + (1.66 - 0.85) * max(0, x + 1) / 18.6) / 2
+
+        lip = [
+            (x, inner(x) + offset)
+            for x, offset in [
+                (-3.15, 0),
+                (-0.30, extra / 2),
+                (2.20, extra / 2),
+                (4.0, 0),
+            ]
+        ]
+        body = body.cut(prism(lip + [(x, -y) for x, y in reversed(lip)], SLAB))
+    return body
+
+
+def mark_head(pin, count, dots, depth=0.32, floor_width=None):
     # The exposed end is the -X face at x=-17.40. The bed face is Z=0.
-    # A tapered recess rises 0.32 mm over 0.32 mm, including its rounded ends.
-    for i in range(count):
-        y = (i - (count - 1) / 2) * 1.50
+    # Use a square on the four-dot head to keep the dots inside the bevel.
+    centers = [(1.50 * (i - (count - 1) / 2), SLAB / 2) for i in range(count)]
+    if dots and count == 4:
+        centers = [(y, SLAB / 2 + dz) for y in (-0.80, 0.80) for dz in (-0.70, 0.70)]
+    for y, z in centers:
         wires = []
-        for x, inset in ((-17.41, 0), (-17.08, 0.33)):
-            face = cq.Workplane("YZ").workplane(offset=x).center(y, SLAB / 2)
+        for x, inset in ((-17.41, 0), (-17.40 + depth, depth + 0.01)):
+            face = cq.Workplane("YZ").workplane(offset=x).center(y, z)
             if dots:
                 outline = face.circle(0.58 - inset)
             else:
-                outline = face.slot2D(2.08 - 2 * inset, 0.96 - 2 * inset, angle=90)
+                width = 0.96 - 2 * inset
+                if floor_width is not None:
+                    # Keep the existing 0.94 mm opening; blunt the floor so the
+                    # extra depth is visible to both 0.22 and 0.42 mm outlines.
+                    fraction = (x + 17.40) / depth
+                    width = 0.94 + fraction * (floor_width - 0.94)
+                outline = face.slot2D(2.08 - 2 * inset, width, angle=90)
             wires.append(outline.val())
         pin = pin.cut(cq.Solid.makeLoft(wires, ruled=True))
     return pin
 
 
-def fork(side, slit_width, tip_width):
+def fork(side, slit_width, tip_width, root=-13.6):
     p = relieved_solid(side + [(x, -y) for x, y in reversed(side)], SLAB, bevel=0.23)
-    root = -13.6
     half_slit = slit_width / 2
     slit = prism(
         [
@@ -326,11 +422,11 @@ def foot(width=None):
 
 
 def plate():
-    # Original 15.4 mm rim channel and 30 mm straight arms in tote coordinates.
+    # Keep the datum-side wall and shift the opposite wall and deck facet together.
     toe = -10.9
     low = toe - 0.5
     high = 90.5
-    diagonal = 90 + 15.4 - toe + sqrt(2) * 0.5 - high
+    diagonal = 90 + RIM_WIDTH - toe + sqrt(2) * 0.5 - high
     outline = [
         (low + 2, low),
         (high - 2, low),
@@ -353,7 +449,7 @@ def plate():
         (-6, SLAB + 12),
         (toe + 4.8, SLAB + 9.6),
     ]
-    for points in (profile, [(15.4 - x, z) for x, z in profile]):
+    for points in (profile, [(RIM_WIDTH - x, z) for x, z in profile]):
         arm = (
             cq.Workplane("XZ")
             .polyline(points)
@@ -378,7 +474,7 @@ def plate():
         arms.append(arm)
     guides = arms[0].union(arms[1])
     for y, direction in ((60, 1), (90, -1)):
-        for x, outward in ((0, -1), (15.4, 1)):
+        for x, outward in ((0, -1), (RIM_WIDTH, 1)):
             guides = guides.cut(
                 prism([(x, y), (x + outward, y), (x, y + 2 * direction)], 16, SLAB)
             )
@@ -402,20 +498,28 @@ def plate():
         bevel=0.35,
     )
     boss = boss.intersect(trim)
-    s = deck.union(boss).cut(guide(PIN_Z)).cut(socket(0, True))
-    # A shoulder centers the protruding key. The through opening eliminates the
-    # roof above a blind pocket when the plate is printed right side up.
-    s = s.cut(
-        key_loft(
-            [
-                (HALF + 0.15, KEY),
-                (HALF + 0.20, KEY),
-                (HALF + 1.30, KEY - 2.2),
-                (PLATE_HEIGHT + 0.1, KEY - 2.2),
-            ]
-        )
+    # Follow the key's 0.9 mm end bevel with clearance up to its flat end.
+    lower_bore = key_loft(
+        [
+            (-0.1, KEY + 1),
+            (0, KEY + 1),
+            (0.5, KEY),
+            (HALF - 0.9, KEY),
+            (HALF, KEY - 1.8),
+        ]
     )
-    return s
+    # Clip each corner of the upper opening. The resulting eight small seats
+    # bridge between adjacent socket walls and leave the center open.
+    ring = key_wire(KEY - 1.8)
+    opening = []
+    for i, corner in enumerate(ring):
+        for adjacent in (ring[i - 1], ring[(i + 1) % len(ring)]):
+            fraction = 2.0 / dist(corner, adjacent)
+            opening.append(
+                tuple(a + (b - a) * fraction for a, b in zip(corner, adjacent))
+            )
+    upper_bore = prism(opening, PLATE_HEIGHT - HALF + 0.1, HALF)
+    return deck.union(boss).cut(guide(PIN_Z)).cut(lower_bore.union(upper_bore))
 
 
 def gauge():
