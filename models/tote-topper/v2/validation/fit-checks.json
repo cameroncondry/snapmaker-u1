@@ -1,5 +1,5 @@
 {
-  "print_packages": 26,
+  "print_packages": 24,
   "exported_slots": {
     "board-2p75": {
       "stock_mm": 2.75,
@@ -10,10 +10,6 @@
           2.75
         ],
         "leg-board-2p75": [
-          2.75,
-          2.75
-        ],
-        "leg-board-2p75-mini": [
           2.75,
           2.75
         ],
@@ -32,10 +28,6 @@
           1.7
         ],
         "leg-board-1p75": [
-          1.7,
-          1.7
-        ],
-        "leg-board-1p75-mini": [
           1.7,
           1.7
         ],
@@ -217,8 +209,9 @@
   },
   "families": {
     "board-2p75-vent-snug": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 25.2,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 8.895,
@@ -226,8 +219,9 @@
       "assembly_pairs": 36
     },
     "board-2p75-vent-loose": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 25.2,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 8.895,
@@ -235,8 +229,9 @@
       "assembly_pairs": 36
     },
     "board-2p75-low-snug": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 3.6,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 8.895,
@@ -244,8 +239,9 @@
       "assembly_pairs": 36
     },
     "board-2p75-low-loose": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 3.6,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 8.895,
@@ -253,8 +249,9 @@
       "assembly_pairs": 36
     },
     "board-1p75-vent-snug": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 25.2,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 9.267,
@@ -262,8 +259,9 @@
       "assembly_pairs": 36
     },
     "board-1p75-vent-loose": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 25.2,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 9.267,
@@ -271,8 +269,9 @@
       "assembly_pairs": 36
     },
     "board-1p75-low-snug": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 3.6,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 9.267,
@@ -280,8 +279,9 @@
       "assembly_pairs": 36
     },
     "board-1p75-low-loose": {
+      "rim_seat_mm": 260.8,
       "gap_mm": 3.6,
-      "panel_top_mm": 206.4,
+      "panel_top_mm": 257.2,
       "tested_groove_backing_mm": 5.0,
       "groove_to_socket_mm": 5.5,
       "groove_to_pin_mm": 9.267,

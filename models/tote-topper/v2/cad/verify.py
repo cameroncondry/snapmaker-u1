@@ -89,15 +89,14 @@ def packages():
         assert np.array_equal(t, m.faces) and np.allclose(
             v - v.min(axis=0), m.vertices - m.bounds[0]
         )
-        if f.stem.endswith("mini"):
-            assert max(m.extents[:2]) + 10 < 180
-        else:
-            p = cq.importers.importStep(str(WORK / "v2-steps" / (f.stem + ".step")))
-            b = p.val().BoundingBox()
-            assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
-            assert isclose(m.volume, vol(p), rel_tol=0.0003)
+        if f.stem.startswith("leg-"):
+            assert np.allclose(m.extents, (232, 34.8, 34.8), atol=0.001), f
+        p = cq.importers.importStep(str(WORK / "v2-steps" / (f.stem + ".step")))
+        b = p.val().BoundingBox()
+        assert np.allclose(m.extents, [b.xlen, b.ylen, b.zlen], atol=0.04)
+        assert isclose(m.volume, vol(p), rel_tol=0.0003)
         count += 1
-    assert count == 19 + len(g.WIDTH_TRIALS) + len(g.DETENT_TRIALS)
+    assert count == 17 + len(g.WIDTH_TRIALS) + len(g.DETENT_TRIALS)
     return count
 
 
@@ -131,14 +130,11 @@ def check_exported_slots():
         values = {
             "gauge": [slot_width(gauge, np.array([x, 3.3, 2.5]), np.array([1, 0, 0]))]
         }
-        for name in ("leg-" + family, "leg-" + family + "-mini", "foot-low-" + family):
+        for name in ("leg-" + family, "foot-low-" + family):
             mesh = trimesh.load_mesh(parts / (name + ".stl"))
             zs = (g.SLAB + 1, g.GROUP - 1)
             if name.startswith("leg-"):
-                placement = (
-                    spin(np.pi / 4, [0, 0, 1]) @ bed if name.endswith("mini") else bed
-                )
-                mesh.apply_transform(np.linalg.inv(placement))
+                mesh.apply_transform(np.linalg.inv(bed))
                 zs = (1, g.PIN_Z, g.LENGTH / 2, g.LENGTH - g.PIN_Z, g.LENGTH - 1)
             readings = []
             for z in zs:
@@ -497,6 +493,16 @@ def main():
             for label, gap in g.FITS.items():
                 key, pin = g.key(gap), g.production_pin(label)
                 parts = assembly(post, foot, plate, key, pin)
+                # Measure the deck surface inside a rim channel from the foot sole.
+                deck = (
+                    parts["plate"]
+                    .val()
+                    .intersect(
+                        box(1, 1, 500, (40, -g.CENTER + g.RIM_WIDTH / 2, 150)).val()
+                    )
+                )
+                seat = deck.BoundingBox().zmax - foot.val().BoundingBox().zmin
+                assert abs(seat - 260.8) < 0.001, (family, style, seat)
                 # STEP files show the as-printed (relaxed) pins. Check assembled
                 # pairs with a mildly deflected pin sized to clear both key bores.
                 seated = compress(pin, 0.60, -14.8).translate((0, 0, g.SLAB / 2))
@@ -583,6 +589,7 @@ def main():
                     and isclose(vol(step), sum(map(vol, parts.values())), rel_tol=1e-6)
                 )
                 report["families"][f"{family}-{style}-{label}"] = dict(
+                    rim_seat_mm=round(seat, 3),
                     gap_mm=floor,
                     panel_top_mm=top,
                     tested_groove_backing_mm=5.0,

@@ -84,22 +84,6 @@
       "layout_verified": true,
       "part_meshes_verified": true
     },
-    "Leg - 2.75 mm board": {
-      "objects": [
-        "leg-board-2p75-mini"
-      ],
-      "all_objects_tool": 1,
-      "layout_verified": true,
-      "part_meshes_verified": true
-    },
-    "Leg - 1.75 mm board": {
-      "objects": [
-        "leg-board-1p75-mini"
-      ],
-      "all_objects_tool": 1,
-      "layout_verified": true,
-      "part_meshes_verified": true
-    },
     "Pin width test": {
       "objects": [
         "pin-width-perfect-000",
@@ -215,16 +199,18 @@
       "layout_verified": true,
       "part_meshes_verified": true
     },
-    "Leg - 2.75 mm board": {
+    "Leg pair - 2.75 mm board": {
       "objects": [
+        "leg-board-2p75",
         "leg-board-2p75"
       ],
       "all_objects_tool": 1,
       "layout_verified": true,
       "part_meshes_verified": true
     },
-    "Leg - 1.75 mm board": {
+    "Leg pair - 1.75 mm board": {
       "objects": [
+        "leg-board-1p75",
         "leg-board-1p75"
       ],
       "all_objects_tool": 1,

@@ -37,7 +37,7 @@ if __name__ == "__main__":
         for p in files
         if folder.name == "v2"
         and (
-            p.stem.startswith(("leg-", "gauge-", "pin-interference-", "pin-perfect"))
+            p.stem.startswith(("gauge-", "pin-interference-", "pin-perfect"))
             or p.stem == "key-snug"
         )
     ]

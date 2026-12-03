@@ -4,7 +4,7 @@ Models here may be printed on either machine when their dimensions and documente
 
 | Model | Current entry point | Status |
 | --- | --- | --- |
-| Tote Topper 210 | [Production versions](tote-topper/README.md) | Complete files by hardware generation. |
+| Tote Topper | [Production versions](tote-topper/README.md) | Complete files by hardware generation. |
 | Poker deck box | [Instructions](poker-deck-box/README.md) | Moved unchanged |
 | EDC slide box 160 x 78 x 40 | [Instructions](edc-slide-box-160x78x40/README.md) | Moved unchanged; retains sibling poker-box helper |
 | Pocket pill box | [Instructions](pocket-pill-box/README.md) | Existing project, unchanged |

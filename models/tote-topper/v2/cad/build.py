@@ -69,14 +69,16 @@ def main():
     steps.mkdir(exist_ok=True, parents=True)
     report = {}
 
-    def save(name, part, inspect=True):
+    def save(name, part):
         folder = OUT / "parts"
         folder.mkdir(exist_ok=True, parents=True)
         report[f"parts/{name}"] = export(
-            folder, name, part, (180, 180, 180) if "mini" in name else (270, 270, 270)
+            folder,
+            name,
+            part,
+            (270, 270, 270) if name.startswith("leg-") else (180, 180, 180),
         )
-        if inspect:
-            cq.exporters.export(part, str(steps / (name + ".step")))
+        cq.exporters.export(part, str(steps / (name + ".step")))
         print(name, flush=True)
 
     plate = g.plate()
@@ -106,11 +108,6 @@ def main():
         side = g.side_print(post)
         low = g.foot(width)
         save("leg-" + family, side)
-        save(
-            "leg-" + family + "-mini",
-            side.rotate((0, 0, 0), (0, 0, 1), 45),
-            False,
-        )
         save("foot-low-" + family, low)
         for style, base in (("vent", vent), ("low", low)):
             for label, (key, pin) in fits.items():
@@ -130,8 +127,8 @@ def main():
     render_scene(
         [(s, colors.get(n, (0.24, 0.24, 0.28))) for n, s in parts.items()],
         OUT / "cad" / "assembly.png",
-        focus=(0, 0, 106),
-        scale=3.35,
+        focus=(0, 0, (g.SEAT + g.RIM_GUIDE) / 2),
+        scale=2.85,
     )
     section = (
         g.leg(g.PANELS["board-2p75"][1])

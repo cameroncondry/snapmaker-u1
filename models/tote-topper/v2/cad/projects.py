@@ -56,7 +56,6 @@ def project(printer, baseline_path=None):
     mini = printer == "mini"
     side = 180 if mini else 270
     label = "A1 Mini" if mini else "U1"
-    suffix = "-mini" if mini else ""
 
     def row(*names):
         return [(n, (i - (len(names) - 1) / 2) * 43, 0) for i, n in enumerate(names)]
@@ -85,13 +84,18 @@ def project(printer, baseline_path=None):
         ("One corner - Perfect hardware", hardware("snug", "perfect")),
         ("One corner - Snug hardware", hardware("snug", "snug")),
         ("One corner - Loose hardware", hardware("loose", "loose")),
-        ("Leg - 2.75 mm board", row("leg-board-2p75" + suffix)),
-        ("Leg - 1.75 mm board", row("leg-board-1p75" + suffix)),
+    ]
+    if not mini:
+        for stock, part in (("2.75", "leg-board-2p75"), ("1.75", "leg-board-1p75")):
+            plates.append(
+                (f"Leg pair - {stock} mm board", [(part, 0, -30), (part, 0, 30)])
+            )
+    plates.append(
         (
             "Pin width test",
             row("pin-width-perfect-000", "pin-width-snug-010", "pin-width-loose-020"),
-        ),
-    ]
+        )
+    )
     plates.append(
         (
             "Pin interference and bump test",

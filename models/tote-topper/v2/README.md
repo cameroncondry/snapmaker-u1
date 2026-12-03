@@ -1,8 +1,8 @@
 # Tote Topper V2
 
-Open the [A1 Mini project](<Tote Topper V2 - A1 Mini.3mf>) for the 0.2 mm nozzle and diagonal legs, or the [U1 project](<Tote Topper V2 - U1.3mf>) for the 0.4 mm nozzle. The Mini keeps the previous V2 project's High Temp Plate selection, the `0.10 Optimal 02 - CM` process and `BBL PETG HF 02 - CM` filament. The U1 keeps the V2 Snorca presets: `Snapmaker U1 SnOrca - CM - Community`, `0.16 Optimal PETG 04 - CM`, and `BBL PETG Basic 04 - CM` on all four tools. Both projects use fill multiline 1 and start all objects on tool 1. Both layouts place a 5 mm outer brim on each leg.
+Open the [A1 Mini project](<Tote Topper V2 - A1 Mini.3mf>) for the 0.2 mm nozzle, feet, top plates and hardware, or the [U1 project](<Tote Topper V2 - U1.3mf>) for the 0.4 mm nozzle. The Mini keeps the previous V2 project's High Temp Plate selection, the `0.10 Optimal 02 - CM` process and `BBL PETG HF 02 - CM` filament. The U1 keeps the V2 Snorca presets: `Snapmaker U1 SnOrca - CM - Community`, `0.16 Optimal PETG 04 - CM`, and `BBL PETG Basic 04 - CM` on all four tools. Both projects use fill multiline 1 and start all objects on tool 1. The U1 lays two 232 mm legs side by side with individual 5 mm outer brims.
 
-| Position | Plate | Contents and use |
+| Plate position | Plate | Contents and use |
 | --- | --- | --- |
 | 1 | Starter kit - pin fits and cardboard | Left to right, Perfect (one line, −0.10 mm total shaft clearance), Snug (two lines, +0.10) and Loose (three lines, +0.20). The kit includes one Snug key, pusher and cardboard gauge. All six objects are printable. |
 | 2 | Top plate | Fit the corner plate on the tote. |
@@ -10,16 +10,16 @@ Open the [A1 Mini project](<Tote Topper V2 - A1 Mini.3mf>) for the 0.2 mm nozzle
 | 4 / 5 | Low foot - 2.75 / 1.75 mm board | Matching grooves extend to the 3.6 mm sole. |
 | 6 | One corner - Perfect hardware | Two Snug keys and four one-line Perfect pins. Confirm the new pin in both printed keys before running this plate. |
 | 7 / 8 | One corner - Snug / Loose hardware | Two matching keys and four matching pins per corner. |
-| 9 / 10 | Leg - 2.75 / 1.75 mm board | Choose one side-printed leg. Actual slots are 2.75 and 1.70 mm respectively. |
-| 11 | Pin width test | Earlier reference pins, left to right: Perfect, Snug, Loose. One, two and three head lines respectively, each 0.42 mm deep. |
-| 12 | Pin interference and bump test | Earlier four 0.42 mm-deep dotted pins. Left to right: −0.10, −0.20, Snug with 1.5× bump, Snug with 2× bump. |
-| 13 | Perfect pin confirmation | One current production Perfect. Use the same part again if this test passes. |
+| U1 9 / 10 | Leg pair - 2.75 / 1.75 mm board | Two identical legs per plate. Slots measure 2.75 and 1.70 mm respectively. Disable either copy for a single leg. |
+| U1 11 · Mini 9 | Pin width test | Earlier reference pins, left to right: Perfect, Snug, Loose. One, two and three head lines respectively, each 0.42 mm deep. |
+| U1 12 · Mini 10 | Pin interference and bump test | Earlier four 0.42 mm-deep dotted pins. Left to right: −0.10, −0.20, Snug with 1.5× bump, Snug with 2× bump. |
+| U1 13 · Mini 11 | Perfect pin confirmation | One current production Perfect. Use the same part again if this test passes. |
 
 Each complete corner takes one leg, one foot, one plate, two keys and four pins. A full frame needs four corners and one shared pusher. Individual 3MF/STL spares are in [parts](parts). Editable geometry, STEP assemblies and previews are in [cad](cad). Dimensions and the reason for each fit are in [DESIGN.md](../../../DESIGN.md).
 
 ## Changed objects for manual import
 
-The head marks deepen from 0.42 to 0.54 mm on all three production pins. Fit dimensions change on [Snug](parts/pin-snug.3mf) and [Loose](parts/pin-loose.3mf). The shaft and peak widths are 4.90/5.76 mm for Perfect, 4.70/5.76 for Snug and 4.60/5.56 for Loose. The starter kit and corner hardware plates use these production meshes. The [one-line Perfect](parts/pin-perfect.3mf) retains the fit geometry from the last confirmation. Previously printed Perfect pins are interchangeable. Plates 11 and 12 retain the earlier calibration hardware.
+Only the [2.75 mm slot leg](parts/leg-board-2p75.3mf) and [1.70 mm slot leg](parts/leg-board-1p75.3mf) change shape. The earlier 181.2 mm leg is 50.8 mm shorter. Reuse all other V2 parts. The diagonal Mini leg exports belonged to the shorter build, preserved at commit `ce63956`. The two U1 sizes have the same 232 × 34.8 × 34.8 mm envelope.
 
 ## Assembly
 
@@ -27,11 +27,11 @@ Insert a key into the foot and pin it. Slide the leg over the other half until i
 
 ## Rolling print queue
 
-1. **Hardware.** Use the four Perfect pins already planned. Plate 6 also includes two Snug keys. Select only the additional key you need if hardware is already printed.
-2. **U1.** Print one vent foot from plate 3, or the low foot matching your board. Test the key, pin and pusher in the foot.
-3. **U1.** Use the revised top plate from plate 2. Check through-pin alignment with the key fully seated and 12.60 mm projecting below the plate.
-4. **First corner.** Reuse the printed leg. Assemble one foot, one leg, one top plate, two keys and four pins. Try the plate at all four rim corners, then lift the tote and check that the foot stays in place.
-5. **Remaining corners.** Once the first corner passes, print three more sets. On the Mini, print one leg at a time with its saved diagonal orientation and 5 mm brim. Fit the cardboard after checking the whole frame.
+1. **U1:** Print two matching legs on plate 9 (2.75 mm stock) or plate 10 (1.75 mm stock).
+2. **Mini:** Plate 6 supplies two Snug keys and four Perfect pins per corner. Count what you already printed before selecting copies.
+3. **Bench check:** Seat a foot, leg and top plate and pin both joints. The top of the deck where the tote rests is 260.8 mm above the tabletop. The guides extend 15 mm above it.
+4. **Fit check:** Support the tote level at the intended height and check the feed gap, tube sweep and bed travel next to the actual dry boxes. Check that the taller corner stays square when handled.
+5. **Finish the frame:** After the fit check, repeat the chosen U1 leg plate for a four-leg set. Print any missing feet or top plates on the Mini. Fit the cardboard to the assembled frame.
 
 ## Digital checks
 
@@ -39,7 +39,7 @@ Insert a key into the foot and pin it. Slide the leg over the other half until i
 
 Two bare plates stack to **37.2 mm**. See the [stacked plates](cad/stacked-plates.png), [pinned plate section](cad/plate-pin-section.png), and [per-plate layout checks and object checks](validation/project-checks.json).
 
-The archived estimates for unchanged parts use the 0.4 mm Snapmaker PETG / 0.20 Quality preset (two walls, 15% infill). Earlier Mini estimates used 0.2 mm / 0.12 Draft with the saved PETG HF material overrides. Full legs use a 5 mm brim. Match shell and skin thickness, material and orientation for a nozzle comparison.
+The archived estimates for unchanged parts use the 0.4 mm Snapmaker PETG / 0.20 Quality preset (two walls, 15% infill). Earlier Mini estimates used 0.2 mm / 0.12 Draft with the saved PETG HF material overrides. Historical leg estimates and layer witnesses refer to the shorter 181.2 mm geometry. Slice the 232 mm pair for a current estimate. Match shell and skin thickness, material and orientation for a nozzle comparison.
 
 ## Reopening a rebuilt project
 

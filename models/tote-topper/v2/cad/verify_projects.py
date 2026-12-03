@@ -33,7 +33,6 @@ def check(printer, gcode_dir=None, baseline=None):
     mini = printer == "mini"
     label = "A1 Mini" if mini else "U1"
     side = 180 if mini else 270
-    suffix = "-mini" if mini else ""
     expected = {
         "Starter kit - pin fits and cardboard": [
             "pin-perfect",
@@ -50,14 +49,15 @@ def check(printer, gcode_dir=None, baseline=None):
         "One corner - Perfect hardware": ["key-snug"] * 2 + ["pin-perfect"] * 4,
         "One corner - Snug hardware": ["key-snug"] * 2 + ["pin-snug"] * 4,
         "One corner - Loose hardware": ["key-loose"] * 2 + ["pin-loose"] * 4,
-        "Leg - 2.75 mm board": ["leg-board-2p75" + suffix],
-        "Leg - 1.75 mm board": ["leg-board-1p75" + suffix],
-        "Pin width test": [
-            "pin-width-perfect-000",
-            "pin-width-snug-010",
-            "pin-width-loose-020",
-        ],
     }
+    if not mini:
+        expected["Leg pair - 2.75 mm board"] = ["leg-board-2p75"] * 2
+        expected["Leg pair - 1.75 mm board"] = ["leg-board-1p75"] * 2
+    expected["Pin width test"] = [
+        "pin-width-perfect-000",
+        "pin-width-snug-010",
+        "pin-width-loose-020",
+    ]
     expected["Pin interference and bump test"] = [
         "pin-test-1-interference-010",
         "pin-test-2-interference-020",

@@ -3,7 +3,6 @@
 from math import dist, sqrt
 import cadquery as cq
 
-SEAT = 210.0
 SLAB = 3.6
 GROUP = 25.2
 RIM_WIDTH = 16.0
@@ -14,7 +13,8 @@ PIN_Z = 7.2
 GROOVE_DEPTH = 3.4
 POST = 34.8
 KEY = 16.0
-LENGTH = SEAT - SLAB - GROUP
+LENGTH = 232.0
+SEAT = GROUP + LENGTH + SLAB
 CENTER = 35.0
 PANEL = -3.5
 PANELS = {"board-2p75": (2.75, 2.75), "board-1p75": (1.75, 1.70)}
