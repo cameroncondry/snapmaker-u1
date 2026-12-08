@@ -1,0 +1,109 @@
+{
+  "additional_cooling_fan_speed": [
+    "70"
+  ],
+  "close_fan_the_first_x_layers": [
+    "2"
+  ],
+  "cool_plate_temp": [
+    "55"
+  ],
+  "cool_plate_temp_initial_layer": [
+    "55"
+  ],
+  "enable_pressure_advance": [
+    "1"
+  ],
+  "fan_max_speed": [
+    "100"
+  ],
+  "fan_min_speed": [
+    "100"
+  ],
+  "filament_cooling_moves": [
+    "4"
+  ],
+  "filament_cost": [
+    "20"
+  ],
+  "filament_end_gcode": [
+    "\n"
+  ],
+  "filament_flow_ratio": [
+    "0.99"
+  ],
+  "filament_loading_speed": [
+    "28"
+  ],
+  "filament_max_volumetric_speed": [
+    "20"
+  ],
+  "filament_minimal_purge_on_wipe_tower": [
+    "15"
+  ],
+  "filament_multitool_ramming": [
+    "1"
+  ],
+  "filament_multitool_ramming_volume": [
+    "0.5"
+  ],
+  "filament_retract_length_toolchange": [
+    "nil"
+  ],
+  "filament_retraction_length": [
+    "0.8"
+  ],
+  "filament_retraction_speed": [
+    "nil"
+  ],
+  "filament_settings_id": [
+    "BBL PLA Basic 04 - CM"
+  ],
+  "filament_unloading_speed": [
+    "90"
+  ],
+  "filament_unloading_speed_start": [
+    "100"
+  ],
+  "filament_vendor": [
+    "Bambu Lab"
+  ],
+  "from": "User",
+  "hot_plate_temp": [
+    "65"
+  ],
+  "hot_plate_temp_initial_layer": [
+    "65"
+  ],
+  "inherits": "Generic PLA @U1 0.4 nozzle",
+  "is_custom_defined": "0",
+  "name": "BBL PLA Basic 04 - CM",
+  "nozzle_temperature": [
+    "220"
+  ],
+  "nozzle_temperature_range_high": [
+    "230"
+  ],
+  "overhang_fan_threshold": [
+    "50%"
+  ],
+  "pressure_advance": [
+    "0.0216"
+  ],
+  "slow_down_layer_time": [
+    "6"
+  ],
+  "slow_down_min_speed": [
+    "20"
+  ],
+  "temperature_vitrification": [
+    "45"
+  ],
+  "textured_plate_temp": [
+    "65"
+  ],
+  "textured_plate_temp_initial_layer": [
+    "65"
+  ],
+  "version": "2.2.46.2"
+}

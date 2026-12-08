@@ -1,0 +1,20 @@
+{
+  "fan_speedup_time": "2",
+  "from": "User",
+  "inherits": "Snapmaker U1 (0.4 nozzle)",
+  "is_custom_defined": "0",
+  "max_resonance_avoidance_speed": "110",
+  "min_resonance_avoidance_speed": "50",
+  "name": "Snapmaker U1 SnOrca - CM - 100%",
+  "printer_settings_id": "Snapmaker U1 SnOrca - CM - 100%",
+  "printer_structure": "corexy",
+  "resonance_avoidance": "1",
+  "retraction_length": [
+    "1.2",
+    "1.2",
+    "1.2",
+    "1.2"
+  ],
+  "support_multi_bed_types": "1",
+  "version": "2.2.46.2"
+}

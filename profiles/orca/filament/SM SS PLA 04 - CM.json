@@ -1,0 +1,106 @@
+{
+  "activate_air_filtration": [
+    "0"
+  ],
+  "adaptive_pressure_advance": [
+    "0"
+  ],
+  "adaptive_pressure_advance_bridges": [
+    "0"
+  ],
+  "adaptive_pressure_advance_model": [
+    "0,0,0\n0,0,0"
+  ],
+  "adaptive_pressure_advance_overhangs": [
+    "0"
+  ],
+  "close_fan_the_first_x_layers": [
+    "3"
+  ],
+  "complete_print_exhaust_fan_speed": [
+    "70"
+  ],
+  "dont_slow_down_outer_wall": [
+    "1"
+  ],
+  "during_print_exhaust_fan_speed": [
+    "70"
+  ],
+  "enable_pressure_advance": [
+    "1"
+  ],
+  "filament_cost": [
+    "23"
+  ],
+  "filament_density": [
+    "1.23"
+  ],
+  "filament_deretraction_speed": [
+    "nil"
+  ],
+  "filament_flow_ratio": [
+    "0.97"
+  ],
+  "filament_long_retractions_when_cut": [
+    "nil"
+  ],
+  "filament_retract_before_wipe": [
+    "nil"
+  ],
+  "filament_retract_lift_above": [
+    "nil"
+  ],
+  "filament_retract_lift_below": [
+    "nil"
+  ],
+  "filament_retract_lift_enforce": [
+    "nil"
+  ],
+  "filament_retract_restart_extra": [
+    "nil"
+  ],
+  "filament_retract_when_changing_layer": [
+    "nil"
+  ],
+  "filament_retraction_distances_when_cut": [
+    "nil"
+  ],
+  "filament_retraction_minimum_travel": [
+    "nil"
+  ],
+  "filament_retraction_speed": [
+    "nil"
+  ],
+  "filament_settings_id": [
+    "SM SS PLA 04 - CM"
+  ],
+  "filament_wipe": [
+    "nil"
+  ],
+  "filament_wipe_distance": [
+    "nil"
+  ],
+  "filament_z_hop": [
+    "0.4"
+  ],
+  "from": "User",
+  "inherits": "Snapmaker PLA SnapSpeed @U1",
+  "is_custom_defined": "0",
+  "name": "SM SS PLA 04 - CM",
+  "nozzle_temperature_range_high": [
+    "240"
+  ],
+  "nozzle_temperature_range_low": [
+    "190"
+  ],
+  "overhang_fan_threshold": [
+    "25%"
+  ],
+  "pressure_advance": [
+    "0.0252"
+  ],
+  "slow_down_layer_time": [
+    "6"
+  ],
+  "version": "2.2.50.2"
+}
