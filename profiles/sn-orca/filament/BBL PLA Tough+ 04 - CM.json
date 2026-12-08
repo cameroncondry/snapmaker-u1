@@ -1,0 +1,61 @@
+{
+  "close_fan_the_first_x_layers": [
+    "2"
+  ],
+  "cool_plate_temp": [
+    "45"
+  ],
+  "cool_plate_temp_initial_layer": [
+    "45"
+  ],
+  "enable_pressure_advance": [
+    "1"
+  ],
+  "filament_cost": [
+    "21"
+  ],
+  "filament_density": [
+    "1.21"
+  ],
+  "filament_flow_ratio": [
+    "0.95"
+  ],
+  "filament_max_volumetric_speed": [
+    "18"
+  ],
+  "filament_retract_length_toolchange": [
+    "nil"
+  ],
+  "filament_retraction_length": [
+    "0.8"
+  ],
+  "filament_settings_id": [
+    "BBL PLA Tough+ 04 - CM"
+  ],
+  "filament_vendor": [
+    "Bambu Lab"
+  ],
+  "from": "User",
+  "inherits": "Generic PLA",
+  "is_custom_defined": "0",
+  "name": "BBL PLA Tough+ 04 - CM",
+  "nozzle_temperature": [
+    "240"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "240"
+  ],
+  "nozzle_temperature_range_high": [
+    "250"
+  ],
+  "nozzle_temperature_range_low": [
+    "220"
+  ],
+  "pressure_advance": [
+    "0.0347"
+  ],
+  "slow_down_layer_time": [
+    "14"
+  ],
+  "version": "2.2.46.2"
+}

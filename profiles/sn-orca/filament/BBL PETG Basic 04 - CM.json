@@ -1,0 +1,70 @@
+{
+  "complete_print_exhaust_fan_speed": [
+    "100"
+  ],
+  "cool_plate_temp": [
+    "75"
+  ],
+  "cool_plate_temp_initial_layer": [
+    "75"
+  ],
+  "dont_slow_down_outer_wall": [
+    "1"
+  ],
+  "during_print_exhaust_fan_speed": [
+    "40"
+  ],
+  "enable_pressure_advance": [
+    "1"
+  ],
+  "fan_max_speed": [
+    "40"
+  ],
+  "fan_min_speed": [
+    "20"
+  ],
+  "filament_cost": [
+    "18"
+  ],
+  "filament_flow_ratio": [
+    "0.965"
+  ],
+  "filament_max_volumetric_speed": [
+    "16"
+  ],
+  "filament_minimal_purge_on_wipe_tower": [
+    "8"
+  ],
+  "filament_retract_length_toolchange": [
+    "nil"
+  ],
+  "filament_settings_id": [
+    "BBL PETG Basic 04 - CM"
+  ],
+  "filament_vendor": [
+    "Bambu Lab"
+  ],
+  "from": "User",
+  "inherits": "Generic PETG",
+  "is_custom_defined": "0",
+  "name": "BBL PETG Basic 04 - CM",
+  "nozzle_temperature": [
+    "250"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "250"
+  ],
+  "nozzle_temperature_range_high": [
+    "260"
+  ],
+  "pressure_advance": [
+    "0.032"
+  ],
+  "slow_down_layer_time": [
+    "6"
+  ],
+  "temperature_vitrification": [
+    "71"
+  ],
+  "version": "2.3.0.5"
+}

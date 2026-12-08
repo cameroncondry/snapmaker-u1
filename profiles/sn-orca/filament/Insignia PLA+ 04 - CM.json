@@ -1,0 +1,79 @@
+{
+  "close_fan_the_first_x_layers": [
+    "2"
+  ],
+  "complete_print_exhaust_fan_speed": [
+    "100"
+  ],
+  "cool_plate_temp": [
+    "60"
+  ],
+  "cool_plate_temp_initial_layer": [
+    "60"
+  ],
+  "dont_slow_down_outer_wall": [
+    "1"
+  ],
+  "during_print_exhaust_fan_speed": [
+    "60"
+  ],
+  "enable_pressure_advance": [
+    "1"
+  ],
+  "fan_min_speed": [
+    "80"
+  ],
+  "filament_density": [
+    "1.21"
+  ],
+  "filament_flow_ratio": [
+    "0.995"
+  ],
+  "filament_max_volumetric_speed": [
+    "18"
+  ],
+  "filament_minimal_purge_on_wipe_tower": [
+    "8"
+  ],
+  "filament_retract_length_toolchange": [
+    "nil"
+  ],
+  "filament_settings_id": [
+    "Insignia PLA+ 04 - CM"
+  ],
+  "filament_type": [
+    "PLA+"
+  ],
+  "filament_vendor": [
+    "Insignia"
+  ],
+  "from": "User",
+  "inherits": "Generic PLA",
+  "is_custom_defined": "0",
+  "name": "Insignia PLA+ 04 - CM",
+  "nozzle_temperature": [
+    "210"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "210"
+  ],
+  "nozzle_temperature_range_high": [
+    "220"
+  ],
+  "nozzle_temperature_range_low": [
+    "205"
+  ],
+  "pressure_advance": [
+    "0.0208"
+  ],
+  "slow_down_layer_time": [
+    "6"
+  ],
+  "slow_down_min_speed": [
+    "10"
+  ],
+  "temperature_vitrification": [
+    "54"
+  ],
+  "version": "2.2.46.2"
+}
