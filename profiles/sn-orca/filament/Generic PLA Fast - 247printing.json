@@ -1,0 +1,40 @@
+{
+  "additional_cooling_fan_speed": [
+    "100"
+  ],
+  "dont_slow_down_outer_wall": [
+    "1"
+  ],
+  "filament_deretraction_speed": [
+    "100"
+  ],
+  "filament_max_volumetric_speed": [
+    "25"
+  ],
+  "filament_retract_when_changing_layer": [
+    "0"
+  ],
+  "filament_retraction_length": [
+    "1"
+  ],
+  "filament_retraction_speed": [
+    "100"
+  ],
+  "filament_settings_id": [
+    "Generic PLA Fast - 247printing"
+  ],
+  "filament_wipe": [
+    "0"
+  ],
+  "filament_z_hop": [
+    "0"
+  ],
+  "from": "User",
+  "inherits": "Generic PLA",
+  "is_custom_defined": "0",
+  "name": "Generic PLA Fast - 247printing",
+  "slow_down_layer_time": [
+    "4"
+  ],
+  "version": "2.2.49.2"
+}

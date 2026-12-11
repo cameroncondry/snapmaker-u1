@@ -53,3 +53,19 @@ Open the [standalone generator](tools/gradient_pattern_generator.html) in a brow
 ## CAD models
 
 Follow [CAD design and validation](CAD_GUIDE.md). The [model index](models/README.md) identifies current revisions and their next physical checks. Run each changed model generator with its pinned requirements, inspect its validation report and previews, and check preservation hashes before staging. Record unavailable slicing or physical checks explicitly.
+
+## Slicer profile backups
+
+The JSON files under [profiles](profiles/) are point-in-time copies of local machine, process and filament presets. Run these commands from this repository on the Mac after saving preset edits.
+
+```sh
+# Show differences (exit 1 means the saved presets changed).
+scripts/slicer-profiles check
+# Refresh the selected slicer's snapshot and review the Git diff.
+scripts/slicer-profiles sync
+# Once Orca becomes primary, select it and sync its separate snapshot.
+scripts/slicer-profiles set-primary orca
+scripts/slicer-profiles sync
+```
+
+SnOrca is initially primary. Each snapshot uses the local default user. System presets come from the slicer installation. Physical printer connections, application preferences, cloud metadata and Sunlu presets are excluded.

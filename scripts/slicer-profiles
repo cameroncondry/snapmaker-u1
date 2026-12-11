@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Maintain portable JSON presets from the primary macOS slicer."""
+import argparse
+import json
+import os
+from pathlib import Path
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent / "profiles"
+APPS = {"sn-orca": "Snapmaker_Orca", "orca": "OrcaSlicer"}
+TYPES = ("machine", "process", "filament")
+PRIVATE = ("password", "passwd", "api_key", "apikey", "token", "credential",
+           "printhost", "print_host", "client_cert", "private_key", "authorization")
+
+
+def replace(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+        file.write(content)
+    os.replace(file.name, path)
+
+
+def portable(path):
+    data = json.loads(path.read_bytes())
+    if not isinstance(data, dict) or not data.get("inherits"):
+        raise SystemExit(f"Unexpected preset format: {path.name}")
+    if any(word in key.lower() for key in data for word in PRIVATE):
+        raise SystemExit(f"Review connection fields outside the backup: {path.name}")
+    return (json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("check", "sync", "set-primary"))
+    parser.add_argument("source", choices=list(APPS), nargs="?")
+    args = parser.parse_args()
+    if args.action == "set-primary":
+        if not args.source:
+            parser.error("set-primary requires a slicer")
+        replace(ROOT / "primary", (args.source + "\n").encode())
+        return
+    source = args.source or (ROOT / "primary").read_text().strip()
+    live = Path.home() / "Library/Application Support" / APPS[source] / "user/default"
+    dest = ROOT / source
+    expected = {}
+    for kind in TYPES:
+        paths = sorted((live / kind).glob("*.json"))
+        if not paths:
+            raise SystemExit(f"No {kind} presets in {live}. Snapshot preserved.")
+        for path in paths:
+            if "sunlu" not in path.name.lower():
+                expected[path.relative_to(live)] = portable(path)
+    changed = [key for key, value in expected.items()
+               if not (dest / key).exists() or (dest / key).read_bytes() != value]
+    stale = [p for kind in TYPES for p in (dest / kind).glob("*.json")
+             if p.relative_to(dest) not in expected]
+    print(f"{source}: {len(expected)} presets, {len(changed)} new/changed, {len(stale)} removed")
+    for key in changed:
+        print("+", key)
+    for path in stale:
+        print("-", path.relative_to(dest))
+    if args.action == "check":
+        raise SystemExit(int(bool(changed or stale)))
+    for key in changed:
+        replace(dest / key, expected[key])
+    for path in stale:
+        path.unlink()
+
+
+if __name__ == "__main__":
+    main()
