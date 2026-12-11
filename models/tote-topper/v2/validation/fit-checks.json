@@ -1,0 +1,331 @@
+{
+  "print_packages": 24,
+  "exported_slots": {
+    "board-2p75": {
+      "stock_mm": 2.75,
+      "slot_mm": 2.75,
+      "mesh_width_range_mm": {
+        "gauge": [
+          2.75,
+          2.75
+        ],
+        "leg-board-2p75": [
+          2.75,
+          2.75
+        ],
+        "foot-low-board-2p75": [
+          2.75,
+          2.75
+        ]
+      }
+    },
+    "board-1p75": {
+      "stock_mm": 1.75,
+      "slot_mm": 1.7,
+      "mesh_width_range_mm": {
+        "gauge": [
+          1.7,
+          1.7
+        ],
+        "leg-board-1p75": [
+          1.7,
+          1.7
+        ],
+        "foot-low-board-1p75": [
+          1.7,
+          1.7
+        ]
+      }
+    }
+  },
+  "detent_pins": {
+    "pin-trial-000": {
+      "land_width_mm": 4.8,
+      "peak_width_mm": 5.2,
+      "pocket_relief_per_face_mm": 0.18,
+      "slit_mm": 0.85,
+      "head_marks": 1,
+      "relaxed_seating": true,
+      "compressed_path_angle_deg": 1.45
+    },
+    "pin-interference-005": {
+      "land_width_mm": 4.9,
+      "peak_width_mm": 5.3,
+      "pocket_relief_per_face_mm": 0.13,
+      "slit_mm": 0.85,
+      "head_marks": 2,
+      "relaxed_seating": true,
+      "compressed_path_angle_deg": 1.45
+    },
+    "pin-interference-010": {
+      "land_width_mm": 5.0,
+      "peak_width_mm": 5.4,
+      "pocket_relief_per_face_mm": 0.08,
+      "slit_mm": 0.85,
+      "head_marks": 3,
+      "relaxed_seating": true,
+      "compressed_path_angle_deg": 1.45
+    }
+  },
+  "width_trials": {
+    "pin-width-perfect-000": {
+      "total_clearance_mm": 0.0,
+      "shank_mm": 4.8,
+      "shoulder_mm": 5.12,
+      "peak_mm": 5.56,
+      "height_mm": 3.6,
+      "compressed_path_angle_deg": 1.45
+    },
+    "pin-width-snug-010": {
+      "total_clearance_mm": 0.1,
+      "shank_mm": 4.7,
+      "shoulder_mm": 5.02,
+      "peak_mm": 5.46,
+      "height_mm": 3.6,
+      "compressed_path_angle_deg": 1.45
+    },
+    "pin-width-loose-020": {
+      "total_clearance_mm": 0.2,
+      "shank_mm": 4.6,
+      "shoulder_mm": 4.92,
+      "peak_mm": 5.36,
+      "height_mm": 3.6,
+      "compressed_path_angle_deg": 1.45
+    }
+  },
+  "interference_trials": {
+    "pin-test-1-interference-010": {
+      "dots": 1,
+      "shank_mm": 4.9,
+      "shoulder_mm": 5.22,
+      "peak_mm": 5.66,
+      "peak_over_pocket_mm": 0.1,
+      "min_local_slit_after_throat_closure_mm": 0.061
+    },
+    "pin-test-2-interference-020": {
+      "dots": 2,
+      "shank_mm": 5.0,
+      "shoulder_mm": 5.32,
+      "peak_mm": 5.76,
+      "peak_over_pocket_mm": 0.2,
+      "min_local_slit_after_throat_closure_mm": 0.061
+    },
+    "pin-test-3-snug-bump-150": {
+      "dots": 3,
+      "shank_mm": 4.7,
+      "shoulder_mm": 5.02,
+      "peak_mm": 5.68,
+      "peak_over_pocket_mm": 0.12,
+      "min_local_slit_after_throat_closure_mm": 0.061
+    },
+    "pin-test-4-snug-bump-200": {
+      "dots": 4,
+      "shank_mm": 4.7,
+      "shoulder_mm": 5.02,
+      "peak_mm": 5.9,
+      "peak_over_pocket_mm": 0.34,
+      "min_local_slit_after_throat_closure_mm": 0.061
+    }
+  },
+  "pin_identification": {
+    "pin-width-perfect-000": {
+      "face": "outward (-X)",
+      "mark": "line",
+      "count": 1,
+      "depth_mm": 0.42
+    },
+    "pin-width-snug-010": {
+      "face": "outward (-X)",
+      "mark": "line",
+      "count": 2,
+      "depth_mm": 0.42
+    },
+    "pin-width-loose-020": {
+      "face": "outward (-X)",
+      "mark": "line",
+      "count": 3,
+      "depth_mm": 0.42
+    },
+    "pin-test-1-interference-010": {
+      "face": "outward (-X)",
+      "mark": "dot",
+      "count": 1,
+      "depth_mm": 0.42
+    },
+    "pin-test-2-interference-020": {
+      "face": "outward (-X)",
+      "mark": "dot",
+      "count": 2,
+      "depth_mm": 0.42
+    },
+    "pin-test-3-snug-bump-150": {
+      "face": "outward (-X)",
+      "mark": "dot",
+      "count": 3,
+      "depth_mm": 0.42
+    },
+    "pin-test-4-snug-bump-200": {
+      "face": "outward (-X)",
+      "mark": "dot",
+      "count": 4,
+      "depth_mm": 0.42
+    },
+    "pin-perfect": {
+      "face": "outward (-X)",
+      "mark": "line",
+      "count": 1,
+      "depth_mm": 0.54
+    },
+    "pin-snug": {
+      "face": "outward (-X)",
+      "mark": "line",
+      "count": 2,
+      "depth_mm": 0.54
+    },
+    "pin-loose": {
+      "face": "outward (-X)",
+      "mark": "line",
+      "count": 3,
+      "depth_mm": 0.54
+    },
+    "pin-trial-000": {
+      "face": "outward (-X)",
+      "mark": "dot",
+      "count": 1,
+      "depth_mm": 0.32
+    },
+    "pin-interference-005": {
+      "face": "outward (-X)",
+      "mark": "dot",
+      "count": 2,
+      "depth_mm": 0.32
+    },
+    "pin-interference-010": {
+      "face": "outward (-X)",
+      "mark": "dot",
+      "count": 3,
+      "depth_mm": 0.32
+    }
+  },
+  "families": {
+    "board-2p75-vent-snug": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 25.2,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.895,
+      "tabletop_margin_mm": 5.68,
+      "assembly_pairs": 36
+    },
+    "board-2p75-vent-loose": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 25.2,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.895,
+      "tabletop_margin_mm": 5.58,
+      "assembly_pairs": 36
+    },
+    "board-2p75-low-snug": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 3.6,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.895,
+      "tabletop_margin_mm": 5.68,
+      "assembly_pairs": 36
+    },
+    "board-2p75-low-loose": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 3.6,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 8.895,
+      "tabletop_margin_mm": 5.58,
+      "assembly_pairs": 36
+    },
+    "board-1p75-vent-snug": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 25.2,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.267,
+      "tabletop_margin_mm": 5.68,
+      "assembly_pairs": 36
+    },
+    "board-1p75-vent-loose": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 25.2,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.267,
+      "tabletop_margin_mm": 5.58,
+      "assembly_pairs": 36
+    },
+    "board-1p75-low-snug": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 3.6,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.267,
+      "tabletop_margin_mm": 5.68,
+      "assembly_pairs": 36
+    },
+    "board-1p75-low-loose": {
+      "rim_seat_mm": 260.8,
+      "gap_mm": 3.6,
+      "panel_top_mm": 257.2,
+      "tested_groove_backing_mm": 5.0,
+      "groove_to_socket_mm": 5.5,
+      "groove_to_pin_mm": 9.267,
+      "tabletop_margin_mm": 5.58,
+      "assembly_pairs": 36
+    }
+  },
+  "production": {
+    "rim_width_mm": 16.0,
+    "key_stop_depth_mm": 12.6,
+    "key_stop_contact_mm2": {
+      "snug": 8.478,
+      "loose": 5.934
+    },
+    "stop_bridge_span_mm": 3.696,
+    "pins": {
+      "perfect": {
+        "shaft_mm": 4.9,
+        "peak_mm": 5.76,
+        "pocket_interference_mm": 0.2,
+        "local_slit_margin_mm": 0.061,
+        "pusher_contact_per_tip_mm2": 2.053
+      },
+      "snug": {
+        "shaft_mm": 4.7,
+        "peak_mm": 5.76,
+        "pocket_interference_mm": 0.2,
+        "local_slit_margin_mm": 0.061,
+        "pusher_contact_per_tip_mm2": 2.053
+      },
+      "loose": {
+        "shaft_mm": 4.6,
+        "peak_mm": 5.56,
+        "pocket_interference_mm": 0.0,
+        "local_slit_margin_mm": 0.151,
+        "pusher_contact_per_tip_mm2": 2.053
+      }
+    }
+  },
+  "stack": {
+    "height_mm": 18.6,
+    "two_plates_mm": 37.2,
+    "contact_patches": 5,
+    "contact_area_mm2": 682.55,
+    "centroid_margin_mm": 12.44
+  }
+}

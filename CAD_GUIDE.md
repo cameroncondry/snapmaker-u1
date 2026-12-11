@@ -28,6 +28,6 @@ These instructions apply to original models and authorized local adaptations. Pr
 
 ## Review and iteration
 
-Use the independent review required by AGENTS.md. Preserve the baseline and record what changed, which checks passed, and the next smallest physical test. Do not recommend a full batch before fit and assembly tests pass.
+Apply the [FDM design review skill](skills/fdm-design-review/SKILL.md) to new and revised printable models. Use the independent review required by AGENTS.md. Preserve the baseline and record what changed, which checks passed, and the next smallest physical test. Do not recommend a full batch before fit and assembly tests pass.
 
 These project-specific instructions adopt general CAD verification practices; no third-party skill is installed. Research reference: https://github.com/ColinE0/cad-parts (published checks and physical outcome records; its Windows runner is not adopted here).

@@ -1,0 +1,6 @@
+# Tote Topper V1
+Sterilite 2248N4, 210 mm rim seat. This is the frozen first-generation release. Start with [common housing parts](common), [line-to-line hardware](fit-0p00) (historical default), or the [0.10 mm per-face hardware](fit-0p10). Each corner uses one plate, foot, leg, top key, bottom key and three matching pins. Print one shared pusher. The two leg files are different bed orientations of the same part. Keys print upright; pins and pusher lie flat.
+
+The tested rim fit and support-free prints were successful. The user split a PETG HF leg while forcing the upper key and later broke another leg easily along the panel grooves. Test one coupon and one corner before batching. The remaining black stock is reserved for small parts. See the [assembly](assembled.png), [upper joint](upper-joint.png), [lower joint](lower-joint.png) and [pusher alignment](pin-and-pusher.png).
+
+Run `bash models/tote-topper/tools/setup.sh` from the repository root. Rebuild with `.tmp/skill-trials/cq/bin/python models/tote-topper/v1/build.py .tmp/tote-v1`. The builder compares regenerated meshes against the frozen print files and checks their release hashes. Each fit folder includes an assembled STEP with the final service hardware. [U1 reference slices](slices.json).

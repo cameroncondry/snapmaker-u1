@@ -52,6 +52,22 @@ Open the [standalone generator](tools/gradient_pattern_generator.html) in a brow
 
 ## CAD models
 
+### FDM review skill
+
+The [canonical skill](skills/fdm-design-review/SKILL.md) serves both agents. Project-local links under `.agents/skills` and `.claude/skills` load it in this checkout. For use in other projects, run the [registration helper](scripts/skills) from the repository root.
+
+```sh
+# Register the repo-owned skills for Codex and Claude, leaving existing targets intact.
+scripts/skills install
+
+# Check the registered targets against this checkout.
+scripts/skills doctor
+```
+
+On a Skillshare-managed machine, link this source with `skillshare link "$PWD/skills/fdm-design-review" --name fdm-design-review -g`. Inspect the sync preview before applying workspace-wide changes. A new Codex chat can invoke `$fdm-design-review`, and a new Claude Code session can invoke `/fdm-design-review`.
+
+### Model checks
+
 Follow [CAD design and validation](CAD_GUIDE.md). The [model index](models/README.md) identifies current revisions and their next physical checks. Run each changed model generator with its pinned requirements, inspect its validation report and previews, and check preservation hashes before staging. Record unavailable slicing or physical checks explicitly.
 
 ## Slicer profile backups

@@ -1,0 +1,187 @@
+{
+  "u1/01-corner-fit-saddle": {
+    "grams": 26.78,
+    "height_mm": 17.05,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/foot": {
+    "grams": 23.62,
+    "height_mm": 25.05,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/leg-side": {
+    "grams": 72.99,
+    "height_mm": 40.45,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Brim",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/lower-leg-coupon": {
+    "grams": 14.5,
+    "height_mm": 40.45,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/pin-pusher": {
+    "grams": 1.65,
+    "height_mm": 3.85,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/upper-leg-coupon": {
+    "grams": 13.23,
+    "height_mm": 40.45,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/bottom-key-0p00": {
+    "grams": 7.73,
+    "height_mm": 43.05,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/pin-0p00": {
+    "grams": 0.86,
+    "height_mm": 4.85,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/top-key-0p00": {
+    "grams": 6.05,
+    "height_mm": 26.05,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/bottom-key-0p10": {
+    "grams": 7.62,
+    "height_mm": 43.05,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/pin-0p10": {
+    "grams": 0.8,
+    "height_mm": 4.65,
+    "features": [
+      "Bottom surface",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  },
+  "u1/top-key-0p10": {
+    "grams": 5.99,
+    "height_mm": 26.05,
+    "features": [
+      "Bottom surface",
+      "Bridge",
+      "Custom",
+      "Inner wall",
+      "Internal Bridge",
+      "Internal solid infill",
+      "Outer wall",
+      "Overhang wall",
+      "Sparse infill",
+      "Top surface"
+    ]
+  }
+}

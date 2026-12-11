@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Link this repo's skills (skills/<name>/SKILL.md) into the user-level folders that Claude Code
+# (~/.claude/skills) and Codex (~/.agents/skills) load, so they work in every repo.
+#   scripts/skills install | doctor | uninstall
+# Bash, like scripts/gateway: it only manages symlinks.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+targets=("$HOME/.claude/skills" "$HOME/.agents/skills")
+status=0
+action="${1:-}"
+case "$action" in install|doctor|uninstall) ;; *) echo 'usage: scripts/skills install|doctor|uninstall' >&2; exit 2 ;; esac
+
+for dir in "$root"/skills/*/; do
+  name="$(basename "$dir")"
+  src="${dir%/}"
+  for target in "${targets[@]}"; do
+    link="$target/$name"
+    if [[ -L "$link" && "$(readlink "$link")" == "$src" ]]; then
+      if [[ "$action" == uninstall ]]; then rm "$link"; echo "removed  $link"
+      else echo "ok       $link (repo link)"; fi
+    elif [[ -e "$link" || -L "$link" ]]; then
+      if [[ "$action" == uninstall ]]; then continue; fi
+      if [[ -d "$link" ]] && diff -qr "$src/" "$link/" >/dev/null; then
+        echo "ok       $link (external copy matches checkout)"
+      else
+        echo "stale    $link (inspect and refresh through its owner; preserved)" >&2
+        status=1
+      fi
+    elif [[ "$action" == install ]]; then
+      mkdir -p "$target"
+      ln -s "$src" "$link"
+      echo "linked   $link -> $src"
+    elif [[ "$action" == doctor ]]; then
+      echo "missing  $link (configure the target in Skillshare or run scripts/skills install)"
+      status=1
+    fi
+  done
+done
+exit "$status"
